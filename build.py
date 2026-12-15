@@ -1,0 +1,52 @@
+from pathlib import Path
+import argparse,base64,hashlib,json
+root=Path(__file__).resolve().parent
+parser=argparse.ArgumentParser()
+parser.add_argument('--web',action='store_true',help='Build a static site with separately cached media')
+web=parser.parse_args().web
+out=root/('site' if web else 'release')
+out.mkdir(exist_ok=True)
+def data(name):
+ raw=(root/'art'/name).read_bytes()
+ if not raw:
+  raise ValueError(f'Empty asset: {name}')
+ if web:
+  target=out/'art'/name
+  target.parent.mkdir(parents=True,exist_ok=True)
+  target.write_bytes(raw)
+  return f'art/{name}?v={hashlib.sha256(raw).hexdigest()[:12]}'
+ return 'data:'+('audio/mpeg' if name.endswith('mp3') else 'font/woff2' if name.endswith('woff2') else 'image/webp')+';base64,'+base64.b64encode(raw).decode()
+def read(name):return (root/'src'/name).read_text()
+css=read('atlas.css').replace('__terrain__',data('terrain.webp'))+'\n'+read('style.css').replace('__brush__',data('brush.woff2')).replace('__button__',data('button.webp')).replace('__cover__',data('cover.webp'))
+assets={str(i):data('xiang.webp' if i==1 else f'{i}.webp') for i in range(12)}
+assets['trace']=[data(f'trace/{i}.webp') for i in range(12)]
+assets['preview']=[data('viewXiang.webp' if i==1 else f'view{i}.webp') for i in range(12)]
+css+='\n'+read('field.css')
+assets['audio']=[data(f'sound/{i}.mp3') for i in range(35)]
+assets['folio']={p.stem:data('folio/'+p.name) for p in sorted((root/'art/folio').glob('*.mp3'))}
+assets['score']={p.stem:data('score/'+p.name) for p in sorted((root/'art/score').glob('*.mp3'))}
+assets['now']=[data(f'now{i}.webp') for i in [10,11,14,13]]
+assets['terrain']=data('terrain.webp')
+assets['threelicense']=(root/'art/THREE-LICENSE.txt').read_text()
+css+='\n'+read('living.css')
+css+='\n'+read('chronicle.css')
+assets.update({name:data(name+'.webp') for name in ('dawn','pass')})
+assets['tour']=json.loads(read('tour.json'))
+assets['thumbs']={}
+for row in assets['tour']:
+ name=row[1]
+ if isinstance(name,str):
+  assets[name]=data(f'tour/{name}.webp')
+  assets['thumbs'][name]=data(f'tour/pre-{name}.webp')
+assets['guide']=[data(f'tour/story{i}.mp3') for i in range(len(assets['tour']))]
+css+='\n'+read('tour.css')+'\n'+read('chishui.css').replace('__chishui__',data('chishui.webp'))
+css+='\n'+read('screen.css')+'\n'+read('progress.css')+'\n'+read('folio.css')
+assets['title']=data('title.webp')
+assets['license']=(root/'art/OFL.txt').read_text()
+code='\n'.join(read(f+'.js') for f in ['three.min','depth','voices','living','story','panorama','videos','atlas','field','trials','chronicle','folio','tour','learning','screen','progress','demo','score','chishui','app'])
+html=read('base.html').replace('/*CSS*/',css).replace('/*CODE*/',code).replace('/*ASSETS*/',json.dumps(assets))
+if web:
+ (out/'app.webmanifest').write_text(read('app.webmanifest'))
+ for size in (192,512):data(f'icon-{size}.png')
+ html=html.replace('<!--MOBILE-->','<link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="'+data('icon-180.png')+'">')
+(out/'index.html').write_text(html)

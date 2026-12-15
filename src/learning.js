@@ -1,0 +1,78 @@
+function promptCard(i){
+ const c=chapters[i],open=!reasons[i].length
+ return `<div class="kind">${open?'自由书写 · 任选一项，没有标准答案，不扣生命值':'情境判断 · 选对一项才能过站'}</div>
+ <p class="questionText">${c.question}</p>
+ <div class="choices">${c.options.map(([name],j)=>`<button class="option" onclick="choose(${j})"><b>${'甲乙丙'[j]}</b>${name}</button>`).join('')}</div>
+ <details class="support"><summary>了解当时的处境</summary><p>${contextNotes[i][1]}</p></details>
+ ${open?'':`<div class="footnote">答错可重答，保留本站全景和寻迹进度。</div>`}`
+}
+function responseCard(i,pick){
+ const a=assessment(i,pick),c=chapters[i]
+ const chosen=c.options[pick][0]
+ return `<section class="answerNote ${a.open?'personal':a.valid?'right':'wrong'}">
+ <strong>${a.summary}</strong><div>你选了「${chosen}」</div>
+ ${a.open?'':`<p>${a.why}</p>${a.valid?'':`<div class="better"><b>更合适的选择 · ${'甲乙丙'[a.best]}</b><br>${c.options[a.best][0]}<p>${reasons[i][a.best]}</p></div>`}`}
+ </section>`
+}
+function reportChoice(i,pick){
+ const a=assessment(i,pick)
+ return a.summary+'　'+a.why+(!a.open&&!a.valid?'\n更合适的选择 · '+chapters[i].options[a.best][0]+'　'+reasons[i][a.best]:'')
+}
+function readOnlyComparison(){
+ const c=current(),saved=entry()
+ modal(c.place+' · 回看这道题','三种做法，各有什么影响？',
+ `<p class="questionText">${c.question}</p>${c.options.map(([label],j)=>`<section class="compareItem"><b>${'甲乙丙'[j]}　${label}</b>
+ <small>${j===saved.pick?'你的选择　':''}${assessment(state.i,j).valid?'推荐做法':''}</small><p>${reasons[state.i][j]}</p></section>`).join('')}
+ <button class="minor" onclick="result()">返回结果</button>`)
+}
+const lastPage={
+ title:'走过长征路，今天的路怎么走？',
+ history:'1935年10月，中央红军抵达陕北。1936年10月，红军三大主力胜利会师。长征保存了革命力量，也为北上抗日创造了条件。',
+ message:'于都的乡亲卸下自家的门板，湘江东岸的战士把过江的机会留给别人。湘江一战的惨痛教训促使人们反思。到了遵义，党独立自主地纠正错误，重新寻找前进的方向。',
+ question:'今天，发现原来的办法行不通，我们有没有勇气讲出实情、一起改正？看见有人掉队，愿不愿意停下来，扶他一把？',
+ line:'坚定理想，实事求是，和人民走在一起。我们怎样回答，长征精神就怎样活在今天。'
+}
+let finalVoice=null
+function stopFinal(){
+ if(finalVoice){finalVoice.pause();finalVoice=null}
+}
+function playFinal(id=34){
+ stopFinal();silence()
+ const el=$('finalRead')
+ if(!el)return
+ const a=finalVoice=presenting?demoPlayer:new Audio()
+ a.src=assets.audio[id]
+ el.textContent='暂停旁白'
+ a.onended=()=>{
+  if(finalVoice!==a)return
+  if(id===13&&dlg.open&&el.isConnected)return playFinal()
+  el.textContent='重听尾声';finalVoice=null
+ }
+ playSpeech(a).catch(()=>{if(finalVoice===a){finalVoice=null;el.textContent='听尾声'}})
+}
+function toggleFinal(){
+ if(!finalVoice)return playFinal()
+ if(finalVoice.paused){playSpeech(finalVoice).catch(stopFinal);$('finalRead').textContent='暂停旁白'}
+ else{finalVoice.pause();$('finalRead').textContent='继续旁白'}
+}
+function finalPage(kind,read=false){
+ const journey=kind==='journey'
+ const image=journey?assets.thumbs.letter:assets.thumbs.torches
+ const memory=journey?current().options[entry().pick][2]:''
+ const f=lastPage
+ modal('尾声　·　从于都到陕北',f.title,`
+ <div class="finalImage" style="background-image:linear-gradient(0deg,#11151ed9,transparent),url(${image})">
+ <span>1934　—　1936</span><button id="finalRead" onclick="toggleFinal()">听尾声</button></div>
+ ${journey?`<p class="lastMemory"><b>我的手记　</b>${memory}</p>`:''}
+ <p>${f.history}</p><p>${f.message}</p>
+ <div class="todayQuestion">${f.question}</div>
+ <p class="lastLine">${f.line}</p>
+ ${journey?`<button class="eat" onclick="reflection()">写给一九三四年的你　·　学习报告　→</button>
+ <div class="row"><button class="minor" onclick="home()">回到封面</button><button class="minor" onclick="journal()">翻阅手记</button>${mainBtn('保存手记','download()')}</div>`:
+ kind==='reel'?`<div class="row"><button class="minor" onclick="demoExit()">回到封面</button>${mainBtn('重新播放','demoStart()')}</div>`:
+ `<div class="row"><button class="minor" onclick="${touring?'leaveTour()':'home()'}">${tourOrigin?'返回行军':'回到封面'}</button>${touring?'<button class="minor" onclick="tourCatalogue()">回看全景</button>':''}${mainBtn('从头再看',touring?'goView(0)':'enterTour(0)')}</div>`}`,true)
+ dlg.classList.add('finalPage')
+ if(read)playFinal(journey?13:34)
+ syncScore()
+}
+dlg.addEventListener('close',()=>{if(!dlg.open)stopFinal()})

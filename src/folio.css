@@ -1,0 +1,122 @@
+/* In landscape the plate stays in sight while the reader scrolls the text. */
+.illustrated .chronBody{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:4vw;align-items:start}
+.illustrated .chronShade{background:linear-gradient(90deg,#0c1015fb,#101318bf 46%,#15192244 80%),linear-gradient(#100b1266,transparent 36%,#090d15a8)}
+.illustrated .chronBody>*:not(.folio){grid-column:1}
+.illustrated .citations{margin-top:1em;font-size:13px;line-height:1.8}
+.illustrated .citations a{display:inline-block;text-underline-offset:3px}
+#chronicle.illustrated .chronBody h2{font-size:clamp(33px,3.85vw,64px)}
+.illustrated .verse b{font-size:clamp(17px,1.65vw,30px)}
+.illustrated .chronBottom{gap:14px;flex-wrap:wrap}
+.folio{grid-column:2;grid-row:1 / span 3;align-self:center;min-width:0;position:sticky;top:24px;padding:0 16px;background:linear-gradient(118deg,#18191bf7,#0e1217f2);box-shadow:0 18px 60px #07070877;border:1px solid #f4c07c66;border-top:2px solid #d49b59;color:#f6e7d1;text-shadow:none}
+.folioTop,.folioRail{display:flex;align-items:center;justify-content:space-between}
+.folioTop{min-height:53px;gap:6px;color:#ffdb9c;font:700 clamp(16px,1.32vw,25px) var(--serif)}
+.folioTop span{font:400 13px system-ui;color:#decbb1}
+.folioArt{position:relative;isolation:isolate;width:100%;aspect-ratio:16/9;cursor:ew-resize;overflow:hidden;touch-action:pan-y;outline-offset:2px;background:#090d14}
+.folioArt:focus-visible{outline:2px solid #ffca85}
+.folioArt *{pointer-events:none}
+.folioArt img,.folioArt svg,.rainSide{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none}
+.folioArt img{object-fit:cover}
+.folioArt svg{stroke:none;fill:none}
+.folioRail{margin:10px 0 0;gap:4px}
+.folioRail button{flex:1;min-height:44px;font:600 clamp(14px,1.15vw,20px) var(--serif);letter-spacing:0;border-bottom:2px solid #ab926754;color:#eadbc5;white-space:nowrap}
+.folioRail button[aria-pressed=true]{border-color:#ecb671;background:linear-gradient(#8b342528,#9d3c28ad);color:#ffe6b2}
+.folioRail .platePlay{flex:none;min-width:5em;font:600 14px system-ui;color:#ffd493;border:1px solid #eabe7c70}
+.folioCaption{min-height:6.8em;padding:.9em 0;font:500 clamp(15px,1.2vw,21px)/1.7 var(--serif);text-align:justify}
+.folioCaption b{color:#ffcf82;margin-right:.75em}
+.demoFolio{color:#ffd389}
+.folio.plate-lamps .folioArt img{opacity:.38;filter:grayscale(.66)}
+.folio.plate-lamps svg{inset:28% 6% 8%;width:88%;height:64%}
+.wick{transition:opacity .65s var(--lag)}
+.plate-lamps[data-frame="1"] .wick:nth-of-type(n+31){opacity:.09}
+.headcount,.dayMark{position:absolute;color:#fff0cd;letter-spacing:.09em;text-shadow:0 2px 7px #080603}
+.headcount{inset:3% 0 73%;display:grid;place-content:center;font:700 clamp(22px,2.4vw,50px) var(--serif)}
+.plate-trail img{transform:scaleX(-1);filter:brightness(.58);object-fit:fill}
+.torch{opacity:0;transition:opacity .55s}
+.torch.lit{opacity:1}
+.lit circle{animation:fireGlow .82s var(--delay) infinite alternate}
+@keyframes fireGlow{from{opacity:.5}to{opacity:1}}
+.dayView{opacity:0;transition:opacity .95s}
+.dayView.exposed{opacity:1}
+.dayMark{left:0;right:0;bottom:0;padding:9% 5% 4%;font:700 clamp(16px,1.5vw,28px) var(--serif);background:linear-gradient(transparent,#0e1015dc)}
+.mist{position:absolute;inset:-20% -45%;background:radial-gradient(ellipse 40% 17% at 28% 41%,#ebedf4b3,transparent),radial-gradient(ellipse 37% 18% at 58% 55%,#e8e4e7cc,transparent);opacity:.28;animation:mistDrift 12s ease-in-out infinite alternate;transition:opacity 1.2s}
+.plate-pass[data-frame="2"] .mist{opacity:.91}
+.plate-pass[data-frame="4"] .mist{opacity:.05}
+@keyframes mistDrift{from{transform:translate(-12%,4%)}to{transform:translate(20%,-4%)}}
+.folio.plate-sky{--divide:50%}
+.rainSide{clip-path:inset(0 0 0 var(--divide))}
+.splitHair{position:absolute;left:var(--divide);height:100%;width:2px;background:#fff0c5;box-shadow:0 0 8px #221106}
+.splitHair span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-content:center;line-height:1;font:700 20px system-ui;width:34px;height:34px;border:1px solid #ffdd99;background:#531c15ec;border-radius:50%}
+.plate-sky[data-frame="0"] .splitHair span{left:19px}
+.plate-sky[data-frame="2"] .splitHair span{left:-19px}
+.narrating .torch{transition-delay:calc((1s + var(--delay)) * .6)}
+.narrating .rainSide{transition:clip-path 1.6s ease-in-out}
+.narrating .splitHair{transition:left 1.6s ease-in-out}
+.narrating .platePlay{background:#6f281b}
+.narrating .folioRail button[aria-pressed=true]{animation:readingPulse 1.3s alternate infinite}
+@keyframes readingPulse{to{border-color:#ffc77970}}
+.presentation #top button{white-space:nowrap}
+.presentation #top .demoFolio{min-height:38px;min-width:42px;background:#431e19aa;border:1px solid #e0ae6b85;padding:0 6px}
+@media(max-width:470px){
+ .presentation #top:has(.demoFolio) .tourStamp{display:none}
+ .presentation #top nav{gap:6px}
+ .presentation #top button{font-size:14px}
+}
+@media(max-width:355px){.presentation #top .expand span{display:none}}
+.rainStrokes{stroke:#e5edfc;stroke-width:1;animation:storm .4s linear infinite}
+@keyframes storm{to{transform:translate(-14px,42px)}}
+.flock{stroke:#1b1a1b;stroke-width:1.8;animation:flySouth 15s linear infinite;transform:translate(316px,55px)}
+@keyframes flySouth{from{transform:translate(530px,42px)}to{transform:translate(-85px,84px)}}
+@media(min-width:701px) and (max-width:1000px),(max-height:540px) and (orientation:landscape){
+ .illustrated .chronBody{column-gap:2vw;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr)}
+ .illustrated .chronBottom{gap:10px;font-size:14px}
+ #chronicle.illustrated .cta{font-size:15px;min-width:0;height:44px;padding:0 1em}
+ .folio{padding:0 9px}
+ .folioTop{min-height:35px;font-size:15px}.folioTop span{font-size:12px}
+ .folioRail{margin-top:5px;gap:2px}
+ .folioRail button,.folioRail .platePlay{min-height:38px;font-size:13px}
+ .folioRail .platePlay{min-width:4.3em}
+ .folioCaption{font-size:14px;line-height:1.5;padding:.55em 0;min-height:5.6em}
+}
+@media(max-width:700px) and (orientation:portrait),(max-width:619px){
+ .illustrated .chronBody{display:flex;flex-direction:column;align-items:stretch;padding-top:4vh}
+ .illustrated .chronShade{background:linear-gradient(#1311129e,#141315f2 33%,#0a0f15 42%)}
+ .illustrated .chronHead{background:#12141bb8}
+ .folio{align-self:stretch;position:relative;top:0;margin-top:1.2em;padding:0 10px}
+ .folioTop{font-size:15px;min-height:38px}.folioTop span{font-size:12px}
+ .folioRail{gap:2px;margin-top:6px}
+ .folioRail button,.folioRail .platePlay{font-size:13px}
+ .folioRail .platePlay{min-width:4em}
+ .folioCaption{font-size:15px;padding:.5em 0}
+}
+@media(max-width:350px),(orientation:landscape) and (max-width:710px){
+ .folioTop{font-size:13px}.folioTop span{font-size:11px}
+ .folioRail button,.folioRail .platePlay{font-size:12px}
+}
+@media(orientation:landscape) and (min-width:620px) and (max-height:540px){
+ #chronicle.illustrated .chronBody{width:100%;padding-top:3px}
+ #chronicle.illustrated .chronBody h2{font-size:29px;margin:3px 0}
+ .illustrated .chronDate{font-size:12px;letter-spacing:.05em}
+ .illustrated .verse{padding-left:10px;margin:5px 0}
+ .illustrated .verse div{font-size:12px;margin-bottom:4px}
+ #chronicle.illustrated .verse b{font-size:16px;line-height:1.45}
+ #chronicle.illustrated .chronBody p,.illustrated .unfold{font-size:14px;line-height:1.6}
+ .illustrated .chronBottom{font-size:13px}
+ .illustrated .turns button{font-size:14px;min-height:38px}
+ .illustrated .citations{margin-top:.5em;font-size:12px}
+ .folio{align-self:start;top:calc(46px + var(--safeT))}
+ .folioTop{min-height:31px}
+ .folioArt{max-height:calc(100dvh - var(--safeB) - 215px)}
+ .headcount{font-size:18px}
+ .dayMark{font-size:15px;padding:4% 3% 2%}
+ .folioCaption{font-size:13px;line-height:1.45;min-height:5.15em;padding:.4em 0}
+}
+@media(orientation:landscape) and (min-width:620px) and (max-height:335px){
+ .folioTop{min-height:25px;font-size:14px}
+ .folioRail{margin-top:2px}
+ .folioRail button,.folioRail .platePlay{min-height:35px}
+ .folioCaption{font-size:12px;padding:3px 0;min-height:4.9em}
+ .folioArt{max-height:max(70px,calc(100dvh - var(--safeB) - 181px))}
+ .headcount{font-size:16px}
+ .illustrated .chronHead button{min-height:34px}
+}
+@media(prefers-reduced-motion:reduce){.folio *{transition:none!important}}

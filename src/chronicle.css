@@ -1,0 +1,88 @@
+#chronicle{background:#131316;color:#fff1d9;max-width:none;max-height:none;margin:0;border:none;outline:0;width:100%;height:100dvh;padding:0;overflow:auto;isolation:isolate;font-family:var(--serif)}
+#chronicle::backdrop{background:#151417}
+#chronicle button:hover,#chronicle a{color:#ffce84}
+#chronicle button:disabled{filter:grayscale(1);opacity:.48;cursor:default}
+.sceneStill,.chronShade,#sparks{inset:0;position:fixed;pointer-events:none;z-index:-3}
+.sceneStill{background:center center/cover no-repeat;animation:filmFade .8s ease-out}
+#sparks{z-index:-2}
+.chronShade{z-index:-1;background:linear-gradient(90deg,#0c0e12f7 0%,#131218de 25%,#13131bb0 46%,transparent 73%),linear-gradient(0deg,#0d1016b5,transparent 45%,#13101777)}
+.hush .sceneStill{filter:grayscale(.93) brightness(.37)}
+.hush .chronShade{background:linear-gradient(90deg,#100f13ed,#1314198f)}
+.hush .chronBody{animation-duration:1.6s}
+.chronContent{min-height:100dvh;display:flex;flex-direction:column;padding:0 6vw 4vh}
+.chronHead,.chronBottom,.turns,.honour{display:flex;align-items:center;gap:20px}
+.chronHead{justify-content:space-between;padding:3vh 0;font:500 15px system-ui;letter-spacing:.12em;color:#ffe5bd;text-shadow:0 1px 5px #000}
+.chronHead button{min-height:38px}
+.chronBody{width:min(610px,53vw);margin:auto 0;outline:0;text-shadow:0 2px 7px #110907;animation:filmFade .6s ease-out}
+.chronDate{color:#ffce92;letter-spacing:.14em;font:600 15px/1.8 system-ui}
+.chronDate:before{display:inline-block;content:"";width:35px;height:2px;background:#e7442c;margin:0 13px 5px 0}
+#chronicle h2{font:normal clamp(42px,5.5vw,96px)/1.18 brush,var(--serif);letter-spacing:.05em;margin:1.5vh 0 2vh;text-wrap:balance}
+#chronicle .chronBody p{margin:1.7vh 0;font-size:clamp(17px,1.32vw,23px);text-align:left;line-height:1.85}
+#chronicle .chronBody .ask,.dispatch{color:#ffd89c}
+.chronBody small,.citations{font:13px/1.8 system-ui;color:#dbc6ae}
+.chronBottom{margin:3.4vh 0 1vh;font-size:15px;color:#ffebd1}
+#chronicle .cta{min-width:9em;letter-spacing:.1em;font:700 18px var(--serif);height:54px;padding-inline:1.6em}
+.chronBottom button+button{margin-right:8px}
+.dispatch{font:600 22px/1.8 var(--serif);margin-top:1vh}
+.honour{gap:2em;letter-spacing:.15em;font:normal clamp(21px,2vw,29px) var(--serif);margin:4vh 0 1em}
+.honour b{font-weight:500;animation:filmFade 1.5s both}
+.honour b:nth-child(2){animation-delay:.5s}.honour b:nth-child(3){animation-delay:1s}
+.verse{padding-left:20px;border-left:3px solid #bd4c37;margin:2vh 0}
+.verse div{color:#f3c892;font-size:14px;margin-bottom:.7em}
+.verse b{display:block;font:600 clamp(19px,1.84vw,31px)/1.7 var(--serif);letter-spacing:.05em;text-wrap:balance}
+.verse b+b{animation:filmFade .85s .4s both}
+.turns{gap:10px;flex-wrap:wrap;margin:2vh 0 1.4vh}
+.turns button{padding:.45em 1.3em;background:#1310157d;border:1px solid #f1d7a958;min-height:42px;min-width:5em;font-weight:bold}
+.turns button[aria-pressed=true]{color:#ffdfac;background:#79291fde;border-color:#da9767}
+.unfold{color:#fae6c8;line-height:1.8;font-size:clamp(15px,1.16vw,19px);min-height:3.6em}
+.unfold:empty{display:none}
+.unfold div{border-top:1px solid #d3a16d77;padding-top:.7em;margin-top:.7em}
+.unfold b{color:#ffcb81}
+.study-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.study-grid button{align-items:start;flex-direction:column;color:#ffebc6;padding:16px;background:linear-gradient(0deg,#0c0d10ef,transparent),var(--view) center/cover;height:125px;justify-content:end;gap:3px;text-align:left;text-shadow:0 1px 5px #000}
+.study-grid b{font:700 21px var(--serif)}
+.study-grid button:hover{color:white;filter:brightness(1.15)}
+.verseEntry{display:flex;align-items:center;gap:9px;padding:8px 0;margin-top:1.25vh;font-size:15px;color:#ffe1ad;letter-spacing:.09em}
+.verseEntry:before{content:"";background:#f95035;width:19px;height:2px}
+.teach{border-left:3px solid #ad3926;background:#9038160c;padding:9px 14px;line-height:1.8;font:500 16px/1.78 var(--serif)}
+.teach b{color:#9b311c}
+@keyframes filmFade{from{opacity:0}to{opacity:1}}
+@media(max-width:1000px){.chronBody{width:63vw}.chronShade{background:linear-gradient(90deg,#101016f2,#0e1018ba 56%,transparent),linear-gradient(#0b102075,transparent)}}
+@media(max-width:700px){
+ .verseEntry{margin:1vh auto 0;font-size:14px}
+ .chronHead{font-size:13px;letter-spacing:0;gap:4px;padding:10px 0}.chronHead button{font-size:13px}
+ .sceneStill{bottom:62%;background-position:center 56%}
+ .chronContent{padding:0 5.6vw 3vh}
+ .chronShade,.hush .chronShade{background:linear-gradient(#0e0c11a8,transparent 14%,#11111566 23%,#111115 37%)}
+ .chronBody{width:100%;margin:auto 0;padding-top:19vh}
+ #chronicle h2{font-size:clamp(32px,9vw,44px);margin:1.1vh 0}
+ .chronDate{font-size:13px;letter-spacing:.06em}
+ #chronicle .chronBody p{font-size:16px;line-height:1.73;margin:1vh 0}
+ .chronBottom{gap:12px;font-size:14px;margin:2vh 0 1vh}
+ #chronicle .chronBottom button{margin:0}
+ #chronicle .cta{font-size:15px;height:46px;padding:0 1em;min-width:0}
+ .honour{gap:1.4em}.dispatch{font-size:18px}
+ .verse{padding-left:11px;margin:1.4vh 0}
+ .verse b{font-size:clamp(16px,4.7vw,21px);letter-spacing:.02em}
+ .verse div,.verse div small{font-size:12px}
+ .turns button{font-size:15px;padding:.35em .7em}
+ .plans button{width:100%}
+ .chronBody .credit{font-size:11px}
+ .study-grid button{height:106px;padding:10px}.study-grid b{font-size:17px}.study-grid small{font-size:11px}
+}
+@media(max-height:510px) and (orientation:landscape){
+ .chronHead{padding:5px 0;font-size:13px}.chronBody{width:72vw;padding-top:4px}
+ #chronicle h2{font-size:34px}#chronicle .chronBody p,.unfold{font-size:15px;line-height:1.6}
+ .verseEntry{margin:0;font-size:13px;padding:3px}
+}
+@media(prefers-reduced-motion:reduce){#chronicle *{animation:none!important}}
+.crossings{position:absolute;top:50%;right:5vw;transform:translateY(-50%);width:min(39vw,520px);padding:24px 20px;background:linear-gradient(90deg,#11191cfa,#221f20eb);border:1px solid #ebd7a15e;box-shadow:0 14px 60px #15111377}
+#chronicle:has(.crossings) .chronBody{width:min(610px,47vw)}
+#chronicle:has(.crossings) .chronBody h2{font-size:clamp(32px,4.2vw,67px)}
+@media(max-width:1050px),(max-height:620px){
+ .crossings{position:static;width:100%;margin:18px auto;transform:none;padding:14px 10px}
+ #chronicle:has(.crossings) .chronBody{width:min(100%,620px)}
+}
+@media(min-width:701px){
+ #chronicle .chronBody h2{font-size:min(4.85vw,65px)}
+}

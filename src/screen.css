@@ -1,0 +1,214 @@
+.kind,.readType{font:600 14px/1.65 system-ui;color:#814425}
+.readType{color:#efcca2;font-size:13px}
+#dialog .questionText{font:600 18px/1.76 var(--serif);text-align:left;margin:.8em 0}
+#dialog .option{min-height:50px;line-height:1.65}
+.answerNote{border-left:3px solid var(--tone);background:#fffcf379;padding:12px 15px;line-height:1.7;--tone:#865126}
+.answerNote.wrong{--tone:#a03222}
+.answerNote.right{--tone:#315941}
+.answerNote strong{display:block;color:var(--tone);font:800 20px/1.6 var(--serif);margin-bottom:4px}
+#dialog .answerNote p,#dialog .compareItem p{font-size:15px;text-align:left;line-height:1.75;margin:.3em 0}
+.better{border-top:1px solid #73422744;margin-top:10px;padding-top:9px}
+.better b,.compareItem small{color:#395a3f;font-weight:700}
+#dialog .health{margin:13px 0 5px}
+.explain{font-size:15px;font-weight:600;color:#913022;min-height:36px}
+.compareItem{margin:15px 0;border-top:1px solid #ad875860;padding-top:10px}
+.compareItem small{display:block}
+#dialog.outcome h2{font-size:25px}
+.unfold strong{color:#ffe0a5;display:block;font-size:1.04em;margin-bottom:.3em}
+#dialog.finalPage h2{font-size:clamp(22px,3.5vw,30px);line-height:1.45;text-wrap:balance;letter-spacing:.02em}
+.finalImage{height:clamp(110px,19dvh,195px);background:center 52%/cover;display:flex;align-items:end;justify-content:space-between;padding:14px;color:#ffedd3;font:500 16px Georgia,serif}
+.finalImage button{font:14px system-ui;color:#ffeaca;padding:8px 12px;border:1px solid #e6cd9fa8;background:#10121788}
+#dialog.finalPage p{font:500 16px/1.82 var(--serif);margin:12px 0;text-align:left}
+.todayQuestion{border-left:3px solid #9a3423;padding-left:14px;color:#622b1f;font:600 17px/1.85 var(--serif)}
+#dialog.finalPage .lastLine{font-weight:bold;color:#86281e}
+.expand span{display:none}
+.stageTools{display:flex;align-items:center;gap:14px}
+.stageTools .expand{height:38px;width:38px}
+#chronicle .stageTools .expand{padding:0;border-radius:50%}
+#chronicle .stageTools .expand span{display:none}
+#dialog #close:focus-visible,#riverMap #closeRiver:focus-visible{outline-offset:-6px}
+#screenHelp{z-index:1000;width:min(90vw,430px);padding:27px}
+#screenHelp h2{font-size:22px}
+#screenHelp .minor{padding:10px 18px;background:#812519;color:white}
+:root{--safeB:env(safe-area-inset-bottom,0px);--safeT:env(safe-area-inset-top,0px);--safeL:env(safe-area-inset-left,0px);--safeR:env(safe-area-inset-right,0px)}
+html,body{height:100%;height:100dvh;overscroll-behavior:none}
+body{touch-action:manipulation}
+html:fullscreen,html:-webkit-full-screen{background:#111519}
+#top{top:max(calc(var(--safeT) + 8px),clamp(22px,4.2dvh,58px));left:max(var(--edge),var(--safeL));right:max(var(--edge),var(--safeR))}
+dialog:where(:not(#intro,#field,#chronicle)){max-height:min(92dvh,calc(100dvh - var(--safeT) - var(--safeB) - 12px));max-width:calc(100vw - var(--safeL) - var(--safeR) - 8px);inset:var(--safeT) var(--safeR) var(--safeB) var(--safeL);margin:auto}
+.chronContent{padding-top:var(--safeT);padding-bottom:max(4vh,var(--safeB));padding-left:max(6vw,var(--safeL));padding-right:max(6vw,var(--safeR))}
+.tourLower,.viewTitle,.narrative,.review{left:max(var(--edge),var(--safeL));right:max(var(--edge),var(--safeR))}
+aside{right:max(var(--edge),var(--safeR))}
+@media(pointer:coarse),(max-width:950px){
+ .cover .expand,.touring .expand{width:auto;border-radius:5px;padding:0 9px;gap:5px;font-size:13px}
+ .cover .expand span,.touring .expand span{display:inline}
+ .cover .expand svg,.touring .expand svg{width:15px}
+ .trail{bottom:max(3dvh,calc(var(--safeB) + 3px))}
+ .touring #top{top:max(2.5dvh,calc(var(--safeT) + 6px))}
+ .touring .viewTitle,.location{top:max(calc(3dvh + 53px),calc(var(--safeT) + 56px))}
+ .touring .tourLower,.narrative,.review{bottom:max(2.2dvh,calc(var(--safeB) + 4px))}
+ .touring .tourFoot{display:none}
+ #intro>button{bottom:max(3dvh,calc(var(--safeB) + 8px))}
+ .fieldbox{padding-top:max(1.2dvh,var(--safeT));padding-bottom:max(1.2dvh,var(--safeB))}
+ .stageTools{gap:8px}.chronHead{gap:4px;letter-spacing:0}
+ #chronicle .stageTools .round{height:34px;width:34px;min-height:34px}
+}
+@media(max-width:450px){
+ #dialog .questionText{font-size:17px}
+ #dialog .option{font-size:16px;padding:10px}
+ #dialog .answerNote{padding:10px 12px}
+ .cover .brand b{font-size:16px}
+ .cover .gallery{font-size:13px}
+ .touring .catalog{margin-right:0}
+ .chronHead #readStep{font-size:12px;gap:3px}
+ .chronHead>span{font-size:12px;letter-spacing:0}
+ .touring .tourStamp{font-size:14px}
+ .cover .hero{bottom:max(21dvh,calc(127px + var(--safeB)))}
+}
+@media(max-width:375px){.cover .logo,.tourStamp,.chronHead #readStep svg{display:none}.cover nav{gap:6px}.cover .brand b{margin:0}.chronHead>span{font-size:11px}}
+@media(orientation:landscape) and (max-height:520px){
+ #top{top:max(8px,var(--safeT))}.cover .hero{width:50vw;left:max(7vw,var(--safeL))}
+ .touring .viewTitle,.location{top:calc(46px + var(--safeT))}
+ .trail{left:max(4vw,var(--safeL));right:max(4vw,var(--safeR))}
+ .cover .hero{top:43dvh}.cover .hero h1{width:min(40vw,85dvh)}
+ .cover .hero p{font-size:12px;line-height:1.4;margin:0 0 1.5dvh}
+ .cover .brand b{font-size:16px}
+ .game .tourLower .guideText p{font-size:13px}
+ .touring .viewTitle h2{font-size:26px}
+ .location .moreViews{display:none}
+}
+
+/* Compact reading panels. Keep desktop dimensions for roomy windows. */
+@media(max-width:600px),(orientation:landscape) and (max-height:540px){
+ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+ #dialog:not(.mapDialog,.decision,.outcome,.packing){
+  width:min(87vw,362px);padding:18px;outline-offset:-6px;font-size:14px;
+  max-height:min(84dvh,calc(100dvh - var(--safeT) - var(--safeB) - 24px));
+  overflow-wrap:anywhere;scroll-padding:10px
+ }
+ #dialog #close{width:44px;height:44px;right:5px;top:4px;z-index:3}
+ #dialog:not(.mapDialog)>.eyebrow{font-size:12px;line-height:1.5;gap:5px;letter-spacing:.03em;padding-right:30px}
+ #dialog:not(.mapDialog)>h2{font-size:21px;line-height:1.35;letter-spacing:.045em;margin:5px 0 11px}
+ #dialog:not(.mapDialog,.decision,.outcome,.packing) :is(p,.fact,.teach){font-size:14px;line-height:1.63;margin:8px 0;letter-spacing:.012em;text-align:left}
+ #dialog:not(.mapDialog) h3{font-size:16px;line-height:1.45;margin:11px 0 4px}
+ #dialog:not(.mapDialog) :is(.footnote,.photoCredit){font-size:12px;line-height:1.55;margin:6px 0 0}
+ #dialog:not(.mapDialog) :is(.fact,.teach){padding:7px 10px}
+ #dialog:not(.mapDialog) :is(summary,#response summary){font-size:13px;line-height:1.5;margin:0;padding:8px 0}
+ #dialog:not(.mapDialog) .row{margin-top:9px;gap:5px}
+ #dialog:not(.mapDialog) .row button{font-size:14px;min-height:44px;letter-spacing:0;white-space:nowrap}
+ #dialog:not(.mapDialog) .row .cta{height:44px;min-width:0;letter-spacing:.04em;padding:0 1.25em}
+ #dialog .watch{font-size:13px;margin-top:8px;padding:7px;gap:8px}
+ #dialog .watch small{font-size:12px}
+ #dialog .sceneplate{height:clamp(115px,20dvh,165px);padding:9px}
+ #dialog .sceneplate button{min-height:40px}
+ .exhibitMedia,.exhibitText{min-width:0}
+ .exhibitMedia .compare{aspect-ratio:1.74}
+ .compare b{font-size:12px;top:7px;left:7px;padding:2px 6px}
+ .compare .nowView b{right:7px}
+ .compare:before{width:2px}
+ .compare:after{width:34px;height:34px;font:21px/34px system-ui}
+ #dialog .photoCredit summary{font-size:12px;margin:0;color:#80502c}
+ #dialog.exhibit .row{border-top:1px solid #a5824545;padding-top:6px;margin-top:3px}
+ #dialog.exhibit .objects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}
+ .objects button{min-height:40px;padding:3px 6px}
+ .objects .chosen{font-weight:600;color:#8e271a}
+ .spin{font-size:12px;padding:0;gap:4px;min-height:38px}
+ .spin input{min-width:0;flex:auto;height:32px}
+ #dialog .exhibits{gap:8px}
+ #dialog .exhibits button{font-size:12px;min-width:0;height:clamp(76px,13dvh,99px);padding:8px;gap:2px}
+ #dialog .exhibits button b{font-size:17px}
+ #dialog.museumPage .row{margin-top:6px;border-bottom:1px solid #a5824545}
+ #dialog.museumPage .freestyle{font-size:13px;margin:3px 0 0;min-height:38px}
+ #dialog .memory{font-size:14px;min-height:42px;padding:6px 0;letter-spacing:0}
+ #dialog .loadout{gap:7px}
+ #dialog .loadout b{font-size:16px}
+ #dialog .loadout small{font-size:12px}
+ #dialog .query,#dialog #myWords{font-size:16px;padding:7px;line-height:1.5}
+ #dialog #myWords{min-height:95px}
+ #dialog.finalPage .finalImage{height:clamp(87px,15dvh,125px);padding:10px}
+ .todayQuestion{font-size:15px;line-height:1.65;padding-left:10px}
+ #dialog .todayQuestion+.lastLine{font-weight:bold}
+ #dialog .arcade-grid button{padding:8px;min-height:78px}
+ #dialog .arcade-grid strong{font-size:18px}
+}
+@media(max-width:370px){
+ #dialog:not(.mapDialog,.decision,.outcome,.packing){width:90vw;padding:16px}
+ #dialog:not(.mapDialog) .row button{font-size:13px}
+ #dialog:not(.mapDialog) .row .cta{padding:0 .9em}
+}
+/* In short, wide viewports the image stays visible while the text scrolls. */
+@media(orientation:landscape) and (min-width:560px) and (max-height:540px){
+ #dialog:not(.mapDialog,.decision,.outcome,.packing){
+  width:min(82vw,664px);padding:15px 18px;
+  max-height:min(88dvh,calc(100dvh - var(--safeT) - var(--safeB) - 18px))
+ }
+ #dialog.exhibit[open],#dialog.museumPage[open]{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 18px;
+  height:clamp(250px,79dvh,284px);grid-template-rows:auto auto minmax(0,1fr) auto
+ }
+ #dialog.exhibit .exhibitMedia,#dialog.museumPage .exhibits{grid-area:1/1/5/2;align-self:center}
+ #dialog.exhibit .exhibitText{overflow:auto;overscroll-behavior:contain}
+ #dialog.exhibit .exhibitText>:first-child{margin-top:0}
+ #dialog.exhibit>h2,#dialog.museumPage>h2{font-size:19px;margin:4px 0 7px}
+ #dialog.exhibit .compare{aspect-ratio:1.55;max-height:calc(74dvh - 36px)}
+ #dialog.exhibit .sceneplate{height:clamp(120px,46dvh,200px)}
+ #dialog.exhibit .row button,#dialog.museumPage .row button{font-size:13px}
+ #dialog.exhibit .row .cta{padding:0 1em}
+ #dialog.museumPage .exhibits button{height:clamp(72px,26dvh,102px)}
+ #dialog.museumPage[open]{grid-template-rows:auto auto auto auto minmax(0,1fr)}
+ #dialog.museumPage .exhibits{grid-row-end:6}
+ #dialog.museumPage details{overflow:auto}
+ #dialog.museumPage:has(details[open]){height:88dvh}
+ #dialog.museumPage .row{margin-top:0}
+ #dialog .spin{min-height:32px;white-space:nowrap}
+ #dialog.finalPage .finalImage{height:94px}
+ /* Reserve the upper right for the camera controls, above captions and thumbnails. */
+ .game aside{display:flex;gap:7px;top:calc(var(--safeT) + 54px)}
+ .game .location{left:max(var(--edge),var(--safeL))}
+ #dialog.exhibit:has(.objects){height:min(88dvh,315px)}
+ #dialog.exhibit .objects{gap:4px;margin:4px 0}
+ #dialog.exhibit .objects button{min-height:36px}
+ #dialog.exhibit .exhibitText:has(.objects) p{font-size:13px;line-height:1.45;margin-bottom:3px}
+ #dialog.exhibit .exhibitText:has(.objects){display:flex;flex-direction:column}
+ #dialog.exhibit .exhibitText .objects{order:-1}
+ #dialog.bagPage[open]{display:grid;grid-template-columns:1fr 1fr;column-gap:18px}
+ #dialog.bagPage .companions{grid-area:1/2/5/3;padding-top:3px}
+ #dialog.bagPage .companions h3{margin:0}
+ #dialog.bagPage .memory{min-height:39px}
+ #dialog.bagPage .row{margin-top:0}
+ #dialog.bagPage .loadout>div{padding:5px}
+ #dialog.bagPage .loadout small{line-height:1.35}
+ #dialog.bagPage .bagContents p{margin:4px 0}
+ #dialog.bagPage .bagContents button{margin:0;min-height:30px}
+ #dialog.mapDialog[open]{padding:13px 20px;max-height:calc(100dvh - var(--safeT) - var(--safeB) - 12px)}
+ #dialog.mapDialog .eyebrow,#dialog.mapDialog .mapfine{display:none}
+ #dialog.mapDialog h2{font-size:18px;margin:0 0 6px}
+ #dialog.mapDialog .atlas-layout{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:16px}
+ #dialog.mapDialog .profile{max-height:calc(100dvh - var(--safeT) - var(--safeB) - 78px);overflow:auto;font-size:14px;overscroll-behavior:contain}
+ #dialog.mapDialog .chart{width:min(100%,calc((100dvh - var(--safeT) - var(--safeB) - 78px)*1.06))}
+ #dialog.mapDialog .pager{font-size:16px;padding-right:15px}
+ #dialog.mapDialog .date{margin-top:3px;font-size:12px}
+ #dialog.mapDialog p{font-size:14px;line-height:1.52;margin:6px 0}
+ #dialog.mapDialog .journey h3{font-size:23px}
+ #dialog.mapDialog .row .cta{height:40px;font-size:14px;min-width:0}
+ #dialog.searchPage[open]{display:grid;grid-template-columns:42% 1fr;gap:0 20px}
+ #dialog.searchPage #response{grid-area:1/2/6/3;max-height:calc(84dvh - var(--safeT) - var(--safeB) - 32px);overflow:auto;padding-right:25px}
+ #dialog.searchPage .query{margin:3px 0;height:44px}
+ #dialog.searchPage .row{grid-column:1}
+ #dialog.finalPage .finalImage{float:left;width:38%;height:124px;margin:0 16px 6px 0}
+ #dialog.finalPage .row{clear:both}
+ #dialog.finalPage .todayQuestion{clear:both;font-size:14px}
+ #dialog .study-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ #dialog .study-grid button{font-size:12px;padding:9px;height:clamp(78px,24dvh,104px)}
+ #dialog .study-grid button b{font-size:16px}
+ #dialog .study-grid button small{font-size:11px}
+}
+@media(orientation:landscape) and (max-height:350px){
+ .cover .hero{top:42dvh}
+ .cover .hero h1{width:min(34vw,62dvh)}
+ #dialog.exhibit .row{padding-top:1px;margin-top:1px}
+ #dialog.exhibit .row button{min-height:38px}
+ #dialog.exhibit .row .cta{height:38px}
+ #dialog.exhibit>h2{margin:2px 0 4px}
+ .narrative .reading p{font-size:13px;line-height:1.4}
+}

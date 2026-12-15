@@ -1,0 +1,8 @@
+# Generated packages and local preview
+/release/
+/site/
+/*.zip
+__pycache__/
+node_modules/
+.DS_Store
+/work/

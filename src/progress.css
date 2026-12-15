@@ -1,0 +1,171 @@
+/* Keep the two paths equally easy to reach on a projector and on a phone. */
+.cover .actions button{flex-direction:column;width:clamp(158px,15vw,260px);min-width:0;gap:3px;padding:0 6px;height:clamp(65px,5.4vw,94px);font-size:clamp(18px,1.5vw,26px);letter-spacing:.12em}
+.cover .actions .quick{background:#211c19a1;height:clamp(60px,5vw,87px);border-color:#efc386b0}
+.cover .quick:hover{background:#693722ac}
+.cover .actions small{font:normal clamp(12px,1vw,16px)/1.55 system-ui;letter-spacing:.045em}
+.cover .secondary button{gap:.35em;white-space:nowrap}
+.cover .secondary svg{width:1.1em;color:#f0b97c}
+.location h2{font-family:brush,var(--serif)}
+.narrative .task{flex-direction:column;align-items:center;gap:10px;flex-shrink:0}
+.journeySteps,.journeySteps span,.journeySteps b{display:flex;align-items:center;justify-content:center}
+.journeySteps{font:500 14px/1.5 system-ui;gap:8px;white-space:nowrap;color:#f4ca8e}
+.journeySteps span{gap:5px}
+.journeySteps b{font:600 12px/1 system-ui;height:19px;width:19px;border:1px solid;border-radius:50%}
+.journeySteps i{width:20px;height:1px;background:#f0cd9869}
+.journeySteps .now{color:#ffe1a7}
+.journeySteps .now b{background:#ab3424;color:#fff3dc;border-color:#f59773}
+.journeySteps .locked{color:#d6cdbdc9}
+.journeySteps .done b{background:#f0c585;color:#422715;text-shadow:none}
+.primaryTask .cta{font-size:clamp(16px,1.28vw,21px);height:clamp(46px,4vw,68px);letter-spacing:.1em}
+.primaryTask .cta:disabled,.demoControls :disabled{opacity:.45;cursor:default}
+#dialog .skipstory{color:#8c271b;margin:0;font-size:15px;min-height:40px}
+.demoLower{position:absolute;bottom:max(4dvh,calc(var(--safeB) + 6px));left:max(var(--edge),var(--safeL));right:max(var(--edge),var(--safeR));max-width:900px;margin:auto;text-shadow:0 2px 9px #070608}
+.demoLower p{font:500 clamp(18px,1.45vw,26px)/1.85 var(--serif);margin:0 auto;letter-spacing:.04em;text-wrap:pretty;text-align:center}
+.demoTrack,.demoControls{display:flex;align-items:center;justify-content:space-between;max-width:570px;margin:auto}
+.demoTrack button{flex:1;height:40px}
+.demoTrack i{height:3px;width:88%;background:#ffe4bd54}
+.demoTrack .past i{background:#d8b380}
+.demoTrack .active i,.demoTrack button:hover i{background:#ef533d;height:5px}
+.demoControls button{font:600 17px var(--serif);min-height:44px;gap:6px}
+#demoPlay{background:#982e24ed;border:1px solid #eb976880;padding:0 1.4em;color:#fff2d9}
+.demoList{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.demoList button{font-size:15px;min-height:44px;border:1px solid #8a613953;letter-spacing:0}
+.demoList button:hover{background:#d3b98e42}
+@media(max-width:950px){
+ .cover .secondary{gap:14px}
+ .journeySteps{font-size:13px;gap:6px}
+ .journeySteps i{width:13px}
+ .narrative .task{gap:6px}
+ .primaryTask .cta{padding:0 1.35em;min-width:11.5em}
+ .demoLower p{font-size:17px;text-align:left}
+ .demoControls button{font-size:15px}
+}
+@media(orientation:portrait){
+ .cover .actions button{width:min(41vw,195px);height:63px;font-size:17px}
+ .cover .actions .quick{height:57px}
+ .cover .actions small{font-size:12px;letter-spacing:0}
+ .cover .secondary{justify-content:center;gap:4.4vw}
+ .cover .secondary button{font-size:clamp(12px,3.35vw,16px);letter-spacing:.015em;min-height:36px}
+ .game:not(.touring) #veil{background:linear-gradient(0deg,#080d11fc,#090d12df 19%,#090d129c 32%,transparent 52%,transparent 68%,#060913be)}
+ .reading p{font-size:clamp(15px,3.9vw,19px);letter-spacing:.015em;line-height:1.65}
+ .task .cta{font-size:16px;height:46px}
+ .demoLower p{font-size:clamp(15px,4.1vw,20px);line-height:1.7}
+ .demoLower{bottom:max(2.7dvh,calc(var(--safeB) + 4px))}
+ .demoList{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px),(orientation:landscape) and (max-height:520px){
+ #dialog:is(.decision,.outcome,.packing){width:min(89vw,366px);padding:19px 18px;outline-offset:-6px;font-size:14px;line-height:1.5}
+ #dialog:is(.decision,.outcome,.packing) #close{top:5px;right:6px;width:40px;height:40px}
+ #dialog:is(.decision,.outcome,.packing) .eyebrow{font-size:12px;letter-spacing:.04em}
+ #dialog:is(.decision,.outcome,.packing) h2{font-size:21px;margin:5px 0 7px;line-height:1.36;letter-spacing:.055em}
+ #dialog .kind{font-size:13px;line-height:1.5}
+ #dialog:is(.decision,.outcome,.packing) p,#dialog.outcome .fact{font-size:14px;line-height:1.55;margin:7px 0;letter-spacing:.01em}
+ #dialog.decision .questionText{font-size:15px;line-height:1.6;margin:8px 0}
+ #dialog.decision .option{min-height:44px;font-size:14px;line-height:1.45;padding:6px 8px;margin:3px 0;gap:8px;letter-spacing:0}
+ #dialog.decision .footnote{font-size:12px;margin:2px 0 0}
+ #dialog:is(.decision,.outcome) summary{font-size:13px;margin:3px 0 0;padding:7px 0}
+ #dialog.outcome .answerNote{padding:7px 9px}
+ #dialog.outcome .answerNote strong{font-size:17px;margin:0}
+ #dialog.outcome .better{margin-top:6px;padding-top:6px}
+ #dialog.outcome .health{margin-top:8px;font-size:13px}
+ #dialog.outcome .hpbar{margin:5px 0 0}
+ #dialog.outcome .explain{font-size:14px;min-height:35px}
+ #dialog:is(.outcome,.packing) .row{margin-top:7px;gap:5px}
+ #dialog:is(.outcome,.packing) .cta{font-size:14px;min-width:0;padding:0 1em;height:44px;letter-spacing:.05em}
+ #dialog:is(.outcome,.packing) .minor{font-size:13px;letter-spacing:0;min-height:44px}
+ .packing .loadout{gap:7px}
+ .packing .loadout button{padding:7px;gap:1px;font-size:13px}
+ .packing .loadout b{font-size:16px}
+ .packing .loadout small{font-size:12px}
+ #chronicle .plans{gap:6px}
+ #chronicle .plans button{font-size:14px;min-height:44px;padding:6px 10px}
+}
+@media(max-height:740px) and (orientation:portrait){
+ .cover .hero{bottom:max(23dvh,calc(141px + var(--safeB)))}
+ .cover .hero h1{width:min(74vw,44dvh)}
+ .cover .secondary{margin:0}
+ .narrative .reading p{font-size:14px;line-height:1.5;margin:3px 0 0}
+ .journeySteps{gap:4px;font-size:12px}
+ .narrative .task{gap:4px}
+ .game .narrative{gap:6px}
+ .demoTrack button{height:31px}
+}
+@media(max-width:360px){
+ #demoPlay{padding:0 .8em}
+ .demoControls button{font-size:14px}
+ .presentation nav button{font-size:13px}
+ .cover .secondary svg{display:none}
+ .cover .actions small{font-size:11px}
+ .cover .actions button{height:58px}
+ .cover .actions .quick{height:52px}
+}
+@media(orientation:landscape) and (max-height:520px){
+ .cover .actions button{width:clamp(132px,22vw,188px);font-size:15px;height:48px;gap:0}
+ .cover .actions .quick{height:44px}
+ .cover .actions small{font-size:11px}
+ .cover .secondary button{padding:4px 0;letter-spacing:0}
+ .cover .hero .dates{display:none}
+ .cover .hero h1{width:min(36vw,70dvh)}
+ .cover .hero p{margin-bottom:1dvh}
+ .narrative .task{gap:4px}
+ .journeySteps{font-size:12px;gap:4px}
+ .journeySteps i{width:9px}
+ .task .cta{font-size:14px;height:40px}
+ .demoLower{bottom:max(2dvh,var(--safeB));display:grid;grid-template-columns:1fr 285px;column-gap:18px;align-items:center}
+ .demoLower p{font-size:13px;line-height:1.6;grid-row:span 2}
+ .demoTrack,.demoControls{width:100%}
+ .demoTrack button{height:26px}
+ .demoControls button{font-size:14px;min-height:38px}
+ #demoPlay{padding:0 .65em}
+ #dialog:is(.decision,.outcome,.packing){width:min(77vw,550px);padding:14px 20px}
+ #dialog.decision .kind{position:absolute;right:55px;top:14px}
+ #dialog.decision .option{min-height:39px;margin:2px 0}
+ #dialog.decision .footnote{display:none}
+ #dialog.decision .questionText{margin:4px 0}
+}
+.demoLower p small{display:block;font:500 .84em/1.6 system-ui;color:#ffda9e;margin-top:4px}
+@media(max-width:600px),(orientation:landscape) and (max-height:520px){
+ #dialog.outcome .row{position:sticky;bottom:-12px;background:#f5e6c9;box-shadow:0 -2px 7px 3px #f5e6c9}
+}
+@media(orientation:landscape) and (max-height:520px){
+ #dialog.outcome{width:min(87vw,680px);padding-bottom:16px}
+ #dialog.outcome .answerNote{font-size:13px;line-height:1.4}
+ #dialog.outcome .answerNote p{font-size:13px;margin:3px 0}
+ #dialog.outcome .answerNote.wrong{display:grid;grid-template-columns:1fr 1fr;column-gap:10px}
+ #dialog.outcome .better{grid-column:2;grid-row:1/span 3;border:none;border-left:1px solid #73422744;margin:0;padding:0 0 0 10px}
+ #dialog.outcome .moreHistory:not([open]){float:right}
+ #dialog.outcome .row{clear:both}
+ .demoLower p small{font-size:12px}
+}
+/* Keep the three choices together even with the landscape browser bars open. */
+@media(orientation:landscape) and (min-width:660px) and (max-height:520px){
+ #dialog.decision[open]{
+  width:min(81vw,652px);padding:15px 20px;display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);column-gap:20px;
+  grid-template-rows:auto auto auto 1fr
+ }
+ #dialog.decision .kind{grid-area:1/2;position:static;margin-right:24px;font-size:12px}
+ #dialog.decision .choices{grid-area:2/2/5;align-self:center;margin-top:6px}
+ #dialog.decision .option{min-height:44px}
+ #dialog.decision h2,#dialog.decision .questionText,#dialog.decision .support{grid-column:1}
+ #dialog.decision .support{align-self:start}
+ #dialog.decision .support[open]{max-height:calc(100dvh - var(--safeB) - 200px);overflow:auto}
+ #dialog.outcome[open]{
+  display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto minmax(0,1fr) auto;
+  gap:5px 16px;padding:12px 20px
+ }
+ #dialog.outcome .eyebrow{padding-right:0}
+ #dialog.outcome h2{margin:0 30px 0 0;font-size:18px}
+ #dialog.outcome .outcomeBody{grid-column:1/-1;overflow:auto;overscroll-behavior:contain}
+ #dialog.outcome .health{margin:5px 0}
+ #dialog.outcome .row{grid-column:1/-1;position:static;box-shadow:none;background:none;margin:0;border-top:1px solid #a5824545}
+ #dialog.outcome .row button{min-height:39px}
+ #dialog.outcome .row .cta{height:39px}
+}
+
+/* Keep the pointed-at object clear while the camera centres on a clue. */
+.spot[data-prompt] span{display:none}
+.spot[data-prompt]::after{content:attr(data-prompt);position:absolute;left:105%;top:50%;transform:translateY(-50%);white-space:nowrap;pointer-events:none;min-width:0;background:#131416dc;color:#ffe4b2;text-shadow:none;padding:6px 10px;font:500 14px/1.48 var(--serif);border-left:2px solid #ca834e}
+@media(max-width:680px){
+ .spot[data-prompt]::after{width:calc(50vw - 68px);white-space:normal;font-size:13px}
+}

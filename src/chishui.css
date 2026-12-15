@@ -1,0 +1,132 @@
+/* The map action sits with the lower controls, clear of the scene title. */
+.riverEntry{
+ display:flex;gap:10px;align-items:center;justify-content:center;white-space:nowrap;
+ width:100%;min-height:56px;padding:8px 14px;pointer-events:auto;
+ font:700 clamp(18px,1.35vw,23px)/1.3 var(--serif);letter-spacing:.04em;
+ background:linear-gradient(105deg,#f0bf76,#ffe3a6 50%,#efbd73);
+ color:#651e16;border:1px solid #ffebbd;border-radius:4px;
+ box-shadow:inset 0 0 0 3px #ffdd98,inset 0 0 0 4px #9d542a73,0 4px 15px #13080066
+}
+.riverEntry span{font:600 .85em/1.1 var(--serif);border-left:1px solid #9c603e8c;padding-left:10px}
+.riverEntry svg:last-child{width:1em;height:1em}
+#chronicle .riverEntry:hover{color:#410c06;filter:brightness(1.07)}
+.riverEntry:active{filter:brightness(.9)}
+@media(max-width:950px),(max-height:540px){
+ .riverEntry{min-height:46px;padding:6px 10px;font-size:17px;gap:8px}
+ .riverEntry span{padding-left:8px}
+}
+#riverMap{
+ width:min(94vw,1160px,calc(100vw - var(--safeL) - var(--safeR) - 16px));
+ max-height:calc(100dvh - var(--safeT) - var(--safeB) - 14px);
+ padding:clamp(14px,2.1vw,28px);background:linear-gradient(115deg,#292625,#14191c);
+ color:#f4ead5;outline:1px solid #cfa56977;outline-offset:-6px;
+ --mapHeight:calc(100dvh - var(--safeT) - var(--safeB) - 110px)
+}
+#riverMap[open]{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(295px,1fr);align-items:center;gap:clamp(15px,2vw,28px)}
+#riverMap::backdrop{background:#07080bd9}
+.riverVisual{min-width:0}
+.riverCanvas{display:block;background:#f4dfac url(__chishui__) center/100% 100%;width:100%;height:auto;max-height:var(--mapHeight);aspect-ratio:68/43;margin:auto;max-width:calc(var(--mapHeight)*1.5814);stroke:none;fill:none;text-anchor:middle;font:700 25px var(--serif)}
+.riverWater{stroke:#43818c;stroke-width:9}
+.riverWater path+path{stroke-width:6}
+.riverRegion{fill:#805d36;font-weight:500;font-size:29px;letter-spacing:5px}
+.waterLabels{fill:#24586b;font-size:24px}
+.riverNorth{fill:#514232;font-size:22px}
+.oldLeg,.redLeg,.pursuit,.riverArrow{stroke-linejoin:round;stroke-linecap:round}
+.oldLeg{stroke:#995947;stroke-width:5;opacity:.42}
+.redLeg{stroke:#b71e13;stroke-width:8}
+.pursuit{stroke:#344b69;stroke-width:7;stroke-dasharray:12 13}
+.riverStop circle{fill:#f7e4b9;stroke:#5c3927;stroke-width:4}
+.riverStop text,.waterLabels text{paint-order:stroke;stroke:#fae5b9;stroke-width:6;stroke-linejoin:round}
+.riverStop text{fill:#3d281b}
+.riverStop.ford text,.riverStop.ford circle{fill:#a51e13}
+.riverStop.ford circle{stroke:#fff1d3;stroke-width:4;r:11px}
+.riverArrow{stroke:#fff6de;stroke-width:2}
+.riverLegend{display:flex;justify-content:space-around;gap:5px;color:#ead7b6;font-size:14px;margin-top:12px}
+.riverLegend span{display:flex;align-items:center;gap:6px}
+.riverLegend span:before{content:'';width:22px;border-top:3px solid #ff6341}
+.riverLegend span:nth-child(2):before{border-top:3px dashed #98b5d9}
+.riverLegend span:last-child:before{border-color:#af8977}
+.riverPanel header,.riverControls,.riverTabs{display:flex;align-items:center;justify-content:space-between}
+#riverMap h2{color:#ffedcc;margin:0;font:normal clamp(28px,3vw,45px) brush,var(--serif)}
+#riverMap button{color:#f5dfb9;min-height:42px;letter-spacing:0}
+#riverMap button:hover{color:white}
+#closeRiver{width:42px}
+.riverTabs{margin:16px 0;border-block:1px solid #dec59a52}
+.riverTabs button{flex:1;padding:0 4px}
+.riverTabs [aria-pressed=true]{background:#973026;color:white}
+#riverCaption h3{margin:0;color:#ffcc83;font-size:21px}
+#riverCaption small{color:#d5b78b}
+#riverCaption p{color:#f7ebd8;line-height:1.78;font-size:16px;margin:8px 0;min-height:7.12em;text-align:left}
+.riverFoot{font-size:12px;color:#ccbea6}
+.riverFoot a{color:#ffd694}
+.riverControls{margin-top:12px}
+.riverControls button{min-width:6em}
+#riverPlay{border:1px solid #ddb9808c}
+#riverNext{background:#922e21}
+@media(orientation:landscape) and (min-width:560px) and (max-height:540px){
+ #riverMap[open]{width:min(96vw,calc(100vw - var(--safeL) - var(--safeR) - 14px));grid-template-columns:minmax(0,1.35fr) minmax(265px,1fr);padding:12px 16px;gap:17px;--mapHeight:calc(100dvh - var(--safeT) - var(--safeB) - 77px)}
+ .riverLegend{font-size:12px;margin-top:6px}
+ .riverLegend span:before{width:17px}
+ #riverMap h2{font-size:25px}
+ #riverMap button{font-size:14px;min-height:37px}
+ .riverTabs,.riverControls{margin:4px 0}
+ #riverCaption h3{font-size:16px;display:inline}
+ #riverCaption small{margin-left:10px;font-size:11px}
+ #riverCaption p{font-size:14px;line-height:1.54;margin:5px 0;min-height:0}
+ .riverFoot{font-size:11px}
+}
+@media(orientation:portrait),(max-width:559px){
+ #riverMap[open]{width:min(92vw,610px);grid-template-columns:minmax(0,1fr);gap:12px;padding:15px;--mapHeight:35dvh}
+ .riverLegend{font-size:12px;margin-top:6px}
+ .riverLegend span:before{width:15px}
+ #riverMap h2{font-size:27px}
+ .riverTabs,.riverControls{margin:6px 0}
+ #riverCaption h3{font-size:17px;display:inline}
+ #riverCaption small{margin-left:9px;font-size:12px}
+ #riverCaption p{min-height:0;font-size:14px;line-height:1.6;margin:5px 0}
+}
+#chronicle .crossings{display:grid;grid-template-columns:22% minmax(0,1fr);gap:0 10px;text-shadow:none}
+.crossTabs{display:grid;grid-template-rows:repeat(4,1fr)}
+.crossTabs button{min-height:42px;gap:5px;border-top:1px solid #e9d6bd3b;letter-spacing:0}
+.crossTabs button[aria-pressed=true]{background:#892d21;color:#fff2d5}
+.crossTabs b{color:#ffbd79}
+.crossNote{grid-column:1/-1;color:#ffddaf;margin:8px 0 0;font-size:16px}
+.riverPreview{display:flex;min-width:0;background:#2c2220}
+.crossings .enlargeRiver{grid-column:1/-1;margin-top:9px}
+.riverPreview .riverCanvas{font-size:29px;max-height:none;max-width:none}
+.riverPreview .riverRegion{display:none}
+@media(max-width:760px),(max-height:540px){
+ .riverPreview .riverStop:not(.ford) text{display:none}
+ .riverPreview .riverCanvas{font-size:33px}
+ .riverPreview .waterLabels{font-size:28px}
+ .crossTabs button{font-size:14px}
+ .crossNote{font-size:14px}
+}
+@media(orientation:landscape) and (max-height:540px){
+ #chronicle .chronHead{position:sticky;top:0;z-index:3;background:linear-gradient(90deg,#101316ee,#161719bf);padding:3px 6px}
+ #chronicle .chronBody{padding-top:8px}
+ #chronicle .chronBody:has(.crossings){width:100%;display:grid;grid-template-columns:1.1fr 1fr;column-gap:16px}
+ #chronicle .chronBody:has(.crossings)>*{grid-column:1}
+ #chronicle .chronBody .crossings{grid-column:2;grid-row:1/span 10;align-self:start;margin:0;padding:7px 10px;position:sticky;top:50px}
+ #chronicle .crossTabs button{font-size:13px;min-height:35px}
+ #chronicle .crossNote{font-size:13px;margin:4px 0 0;line-height:1.4}
+ #chronicle .enlargeRiver{margin-top:5px}
+ #chronicle .chronBody:has(.crossings) h2{font-size:29px}
+ #chronicle .verse b{font-size:16px}
+}
+@media(orientation:landscape) and (min-width:560px) and (max-height:330px){
+ #riverMap[open]{padding:9px 13px;gap:10px;grid-template-columns:minmax(0,1.2fr) minmax(265px,1fr)}
+ #riverMap button{min-height:34px}
+ #riverMap .riverTabs,#riverMap .riverControls{margin:2px 0}
+ #riverCaption p{font-size:13px;line-height:1.45;margin:4px 0}
+ #riverMap h2{font-size:23px}
+ #chronicle .chronBody .crossings{
+  padding:4px 9px;top:46px;gap:0 7px;
+  --previewHeight:clamp(120px,calc(100dvh - var(--safeB) - 140px),152px);
+  grid-template-rows:var(--previewHeight) auto auto
+ }
+ #chronicle .chronBody:has(.crossings){padding-top:2px}
+ #chronicle .riverPreview .riverCanvas{max-height:var(--previewHeight);max-width:calc(var(--previewHeight)*1.5814)}
+ #chronicle .crossNote{font-size:12px}
+ #chronicle .crossTabs button{min-height:0}
+}

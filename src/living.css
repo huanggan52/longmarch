@@ -1,0 +1,86 @@
+.view3{display:block;width:100%;height:100%;position:absolute;inset:0;pointer-events:none}
+.real3 #board{position:relative;z-index:1}
+.real3 #callout{z-index:2}
+@media(min-width:900px) and (min-height:640px){
+ .real3 .fieldbody{width:min(96vw,1160px,calc(163dvh - 402px))}
+ .real3 .fieldbox{padding:1.2vh 0;gap:6px}
+}
+#weather{pointer-events:none;position:fixed;inset:0;overflow:hidden}
+#weather i{position:absolute;animation:fall linear infinite;background:#fff}
+#weather.snow i{width:4px;height:4px;border-radius:50%;box-shadow:0 0 6px white}
+#weather.rain i{width:1px;height:29px;transform:rotate(12deg);background:linear-gradient(transparent,#ced6e2aa)}
+#weather.embers i{width:3px;height:3px;background:#ffa250;box-shadow:0 0 9px #ff8929;animation-name:rise}
+#weather.mist i{width:38vw;height:12vh;background:radial-gradient(ellipse,#ffe9c244,transparent 65%);animation-name:float}
+@keyframes fall{to{translate:-24vw 111vh}}
+@keyframes rise{to{translate:5vw -70vh;opacity:0}}
+@keyframes float{from{translate:-50vw 0}to{translate:30vw 10vh}}
+#intro{width:100%;height:100dvh;max-width:100%;max-height:100%;border:0;padding:0;outline:none;background:#080808;color:#ffeccc}
+.introwall{position:absolute;inset:0;background-size:cover;background-position:center;animation:emerge 11s ease-out forwards}
+@keyframes emerge{from{opacity:0;transform:scale(1.13)}to{opacity:.54;transform:scale(1)}}
+.introcopy{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-shadow:0 2px 13px #000;letter-spacing:.11em}
+.introcopy h2{font-size:clamp(25px,4vw,66px);animation:appear 2.2s 1.6s both}
+.introcopy p{font-size:clamp(17px,1.75vw,31px);text-align:center;animation:appear 2s 4s both}
+.introcopy span{font:600 clamp(16px,1.5vw,26px) var(--serif);color:#ffce83}
+.introcopy small{position:absolute;bottom:12%;letter-spacing:.03em;font-size:13px}
+@keyframes appear{from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}
+#intro button{position:absolute;bottom:4%;right:4%;border:1px solid #fce39c99;padding:7px 18px}
+.loadout,.exhibits{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.loadout>*{display:flex;align-items:start;flex-direction:column;background:#ffecc780;gap:3px;padding:13px;border:1px solid #bca078;text-align:left}
+.loadout button[aria-pressed=true],.loadout button:hover,.objects .chosen{border-color:#962111;background:#93251012}
+.loadout button[aria-pressed=true] b:after{content:'　✓'}
+.loadout b{font:700 20px var(--serif);color:#912919}
+.loadout small{font-size:14px;letter-spacing:0}
+dialog button:disabled{opacity:.5;cursor:default}
+dialog .eat{border-bottom:1px solid;color:#902413;padding:5px;margin:10px 0 0}
+.memory{display:flex;justify-content:space-between;width:100%;border-bottom:1px solid #a3855166;padding:10px 0;text-align:left}
+.gallery,.kit{font-size:15px;color:var(--gold);font-weight:bold}
+.extras{display:flex;gap:1em;letter-spacing:0;margin-left:auto}
+.extras button{font:14px system-ui;color:#ffe1aa;letter-spacing:.015em;background:#2117099e;padding:5px 10px;border-radius:3px;border:1px solid #f5db9747}
+.extras button:hover{background:#813323}
+.exhibits button,.sceneplate{position:relative;display:flex;flex-direction:column;align-items:start;justify-content:end;height:150px;padding:15px;background-size:cover;background-position:center;color:#ffecbc;letter-spacing:.05em;text-shadow:0 2px 8px black;font-size:14px}
+.exhibits button:hover{color:white;filter:brightness(1.13)}
+.exhibits button b{font:700 23px var(--serif)}
+.sceneplate{height:clamp(145px,29vh,280px)}
+.sceneplate>*{padding:4px 12px;background:#170c0aae;color:#ffeace}
+.sceneplate button:hover{color:white}
+.compare{position:relative;aspect-ratio:1.55;overflow:hidden}
+.compare img,.compare input{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;cursor:ew-resize}
+.compare .nowView,.compare .pastView{position:absolute;inset:0}
+.compare .nowView{clip-path:inset(0 0 0 var(--cut))}
+.compare .pastView{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+.compare input{opacity:0;margin:0;touch-action:pan-y}
+.compare b{position:absolute;top:12px;left:12px;background:#000a;color:white;font-size:13px;padding:4px 8px}
+.compare .nowView b{left:auto;right:12px}
+.photoCredit{font-size:14px;color:#775b40;line-height:1.65}
+.photoCredit summary{margin:0;padding:5px 0}
+.compare:after,.compare:before{content:'';position:absolute;left:var(--cut);transform:translate(-50%,-50%);pointer-events:none;top:50%;background:#f6e9c6;z-index:2;height:100%;width:3px}
+.compare:after{content:'↔';width:42px;height:42px;text-align:center;border-radius:50%;font:25px/42px sans-serif}
+.compare:focus-within{outline:2px solid #a33a26}
+.query,#myWords{font:16px/1.7 system-ui;background:#fffbef;border:1px solid #c39960;padding:10px;width:100%;border-radius:2px;user-select:text}
+#myWords{min-height:130px}
+#response summary{font-size:16px}
+.objects{display:flex;gap:10px;flex-wrap:wrap}
+.objects button{border:1px solid #bc9964;padding:5px 12px}
+@media(max-width:750px){
+ .gallery,.kit{font-size:13px}
+ .cover .brand b{font-size:16px}
+ .speaker{gap:5px}
+ .extras{gap:5px}
+ .extras button{padding:4px;font-size:12px}
+ .memory{font-size:15px}
+ .loadout>*{padding:9px}
+ .exhibits button{height:115px}
+ .exhibits button b{font-size:19px}
+ .exhibits button{padding:9px}
+ .stat i{width:42px}
+}
+@media(max-width:420px){.speaker small{display:none}.brand b{letter-spacing:.05em}.cover .brand b{margin-left:3px}.cover nav{gap:7px}}
+@media(max-width:355px){.stat i,.cover .logo{display:none}.round{width:32px;height:32px}}
+@media(prefers-reduced-motion:reduce){.introwall{opacity:.4}}
+#dialog .cta:hover,.arcade-grid button:hover{transform:none}
+#dialog .cta{transition:filter .2s}
+@media(max-width:415px){.stat i{width:30px}.kit{margin-left:4px}}
+.showpiece{display:block;width:100%;aspect-ratio:2;touch-action:none;cursor:grab}
+.showpiece:active{cursor:grabbing}
+.spin{display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;color:#854826;padding:7px 0}
+.spin input{accent-color:#a53d1f;width:min(120px,24vw)}
