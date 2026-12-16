@@ -6,7 +6,7 @@ function setupLandscape(template){
  gate.innerHTML=`<small class="edition">__VERSION__</small><div class="gateCopy">
   <div class="years">1934　★　1935</div>
   <img alt="重走长征路" src="__title__">
-  <p>请横拿手机，点击下方按钮</p>
+  <div class="byline">浙江中医药大学　林佳静</div><p>请横拿手机，点击下方按钮</p>
   <button class="cta" type="button">
    <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="6" width="24" height="16" rx="3"/><path d="M21 12v4"/></svg>
    全屏进入（横屏）

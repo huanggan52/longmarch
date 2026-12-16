@@ -18,6 +18,23 @@ function changeScenery(pic){
  layer.replaceChildren()
  sceneFx={site,pic,kind,sound,angle:pic==='home'?-12:pic==='boats'?20:0}
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
+ if(kind==='water'){
+  for(let j=0;j<8;j++){
+   const ripple=document.createElement('b')
+   ripple.style.cssText='left:'+(7+j*12)+'%;top:'+(58+j*7%17)+'%;animation-delay:-'+j*.71+'s'
+   layer.append(ripple)
+  }
+ }
+ if(pic==='geese'||pic==='loess'||pic===11){
+  const flock=document.createElement('div')
+  flock.className='flock'
+  for(let j=-3;j<=3;j++){
+   const bird=document.createElement('b')
+   bird.style.cssText='left:'+(80-Math.abs(j)*24)+'%;top:'+(50+13*j)+'%'
+   flock.append(bird)
+  }
+  layer.append(flock)
+ }
  const amount={glow:1,water:35,smoke:7,reed:24,spark:35,paper:9,mist:7,sun:1,snow:55,rain:52}[kind]
  layer.className=kind
  for(let j=0;j<amount;j++){
@@ -34,8 +51,8 @@ function locateScenery(){
  const layer=$('sceneFx'),a=normal(sceneFx.angle*rad-yaw)
  const y=sceneFx.pic==='home'?-.22:sceneFx.kind==='sun'?.12:-.08
  if(['glow','sun'].includes(sceneFx.kind)){
-  layer.hidden=Math.abs(a)>1.4
-  layer.style.transform='translate('+Math.tan(a)*scale()+'px,'+Math.tan(pitch-y)*scale()+'px)'
+  layer.hidden=Math.abs(a)>1.4&&sceneFx.kind!=='sun'
+  layer.style.transform='translate('+Math.sin(a)*scale()+'px,'+Math.tan(pitch-y)*scale()+'px)'
  }else{
   layer.hidden=false
   layer.style.transform=['snow','rain','paper','mist'].includes(sceneFx.kind)?'':'translate('+(-Math.sin(yaw)*6)+'vw,'+(pitch+.08)*scale()+'px)'

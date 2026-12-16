@@ -44,6 +44,9 @@ function readAloudGuide(n){
  silence()
  const a=rec=new Audio(assets.guide[n])
  a.volume=.91
+ a.onended=()=>{
+  if(rec===a&&!muted&&playing&&!touring&&!presenting&&needsViews()&&currentView().n===n&&!document.querySelector('dialog[open]'))converse(state.i,false,null,a)
+ }
  playSpeech(a).catch(()=>{if(a===rec&&!encounter)notify('点击讲解按钮可重听')})
 }
 function confirmView(){
@@ -100,6 +103,6 @@ function stationPanel(){
  return `<div class="location"><div>${pad(i+1)} <small>/ 12</small>　${chapters[i].place} · 本站全景</div><h2>${v.title}</h2><span>${tourDates[v.picture]||chapters[i].date}</span></div>
  ${controls()}
  <div class="narrative"><div class="reading"><div class="speaker">${star}${v.place}<div class="extras">${conversationButton(i)}<button onclick="readAloudGuide(${v.n})">▷ 讲解</button></div></div>
- <p>${v.story}</p></div>
+ <p>${assets.brief[v.n]}</p></div>
  <div class="task">${stepLine()}<div class="primaryTask">${mainBtn(stepName(),'stationAction()')}</div></div></div>`
 }

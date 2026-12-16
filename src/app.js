@@ -70,7 +70,7 @@ function home(){
  reviewing=null;dlg.close();playing=false;ready=false;sensor=false;document.body.className='cover';tools();syncScore()
  $('ui').innerHTML='<div class="hero"><div class="dates"><i></i>1934 <s></s> 1935<i></i></div>'+
  '<h1><img alt="重走长征路" src="'+assets.title+'"><em>长征<br>行记</em></h1>'+
- '<p>十二站，三十九幅全景。沿着中央红军的足迹，从于都到陕北。</p>'+
+ '<div class="byline">浙江中医药大学　林佳静</div><p>十二站，三十九幅全景。从于都到陕北。</p>'+
  '<div class="actions"><button class="cta character" onclick="embark()">'+(state.stage==='end'?'查看结局':state.started?'继续行军':'互动行军')+'<small>看全景 · 寻迹 · 抉择</small></button><button class="ghost quick" onclick="demoStart()">快速模式<small>十二站连播 · 免答题</small></button></div>'+
  '<div class="secondary"><button class="guideEntry" onclick="enterTour()">'+icon('view')+'全景导览</button><button class="routeEntry" onclick="route()">'+icon('map')+'行军路线</button><button class="verseEntry" onclick="selection()">诗词里的长征</button></div>'+
  (state.started?'<div class="resume">'+(state.stage==='end'?'已抵达陕北':'第 '+pad(state.i+1)+' 站 · '+current().place)+'　<button onclick="restart()">重新出发</button></div>':'')+'</div>'+trail()

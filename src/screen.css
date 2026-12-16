@@ -233,3 +233,10 @@ aside{right:max(var(--edge),var(--safeR))}
 .edition{display:inline-block;color:#ffdfa3;background:#25130ed9;border:1px solid #ffd18c66;border-radius:4px;font:600 12px/20px system-ui;padding:0 6px;white-space:nowrap}
 #phoneGate .edition{position:absolute;right:max(16px,var(--safeR));top:calc(12px + var(--safeT))}
 @media(max-width:700px){.cover #top nav{gap:5px}.cover .brand b{margin-left:3px;letter-spacing:.05em}}
+.byline{color:#ffdb9e;font:600 clamp(14px,1.3vw,22px)/1.45 var(--serif);letter-spacing:.12em;margin:0 0 1vh 4px;text-shadow:0 2px 5px #170d04}
+#phoneGate .byline{margin:12px 0}
+@media(orientation:landscape) and (max-height:480px){
+ .hero .byline{font-size:14px;margin:3px 0 8px}
+ .cover .hero p{display:none}
+ #phoneGate .byline{margin:5px 0}
+}

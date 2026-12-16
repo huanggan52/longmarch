@@ -4,23 +4,29 @@ const storyStops=Array.from({length:12},(_,i)=>i)
 function conversationButton(i){
  return storyStops.includes(i)?'<button class="voices" onclick="converse('+i+')">听对话</button>':''
 }
-function converse(site,quick=false){
+function converse(site,quick=false,after=null,player=null){
  if(encounter||session)return
- const lines=quick?assets.dialogue[site].slice(0,3):assets.dialogue[site]
+ const n=(touring||(quick?demoReel[demoIndex]:currentView()))?.n
+ const script=assets.viewTalk[n]||assets.dialogue[site]
+ const lines=quick?script.slice(0,3):script
  const box=document.createElement('dialog')
- const soundTrack=new Audio()
+ const soundTrack=player||new Audio()
  const scene=encounter={site,box,quick}
- const previous=rec
+ const previous=player?null:rec
  const resume=previous&&!previous.ended&&!previous.paused
- if(resume)previous.pause()
+ if(resume){
+  previous.onended=null
+  previous.pause()
+ }
  box.className='conversation'
  box.innerHTML=`<div class="caption"><small>情境创作　·　${chapters[site].place}</small>
  <strong></strong><p aria-live="polite"></p><div class="lineCount"></div></div>
  <button class="skipScene">跳过 ›</button>`
- box.insertAdjacentHTML("afterbegin",encounterArt(site))
+ box.insertAdjacentHTML("afterbegin",encounterArt(site,n))
  box.dataset.site=site
  document.body.append(box)
- box.showModal()
+ box.show()
+ box.querySelector('.skipScene').focus({preventScroll:true})
  let timer,serial=0
  function stop(advance=true){
   if(scene!==encounter)return
@@ -31,6 +37,7 @@ function converse(site,quick=false){
   soundTrack.pause()
   box.close();box.remove()
   syncScore()
+  if(advance&&after)after()
   if(advance&&quick&&presenting&&!demoPaused)demoScene(demoIndex+1)
   if(advance&&resume&&previous===rec&&!muted)playSpeech(previous).catch(()=>{})
  }
@@ -54,12 +61,12 @@ function converse(site,quick=false){
    clearTimeout(timer)
    soundTrack.pause()
    const last=j===lines.length-1
-   if(last&&site===7&&!quick)return offerHand(box,()=>stop())
-   if(last&&site===11&&!muted)doorSound()
-   if(last&&site===1){box.querySelector('.caption').hidden=true;box.querySelector('.storyArt').style.opacity=0}
-   timer=setTimeout(()=>speak(j+1),last&&site===1?3000:last?950:420)
+   if(last&&n===16&&!quick&&!touring)return offerHand(box,()=>stop())
+   if(last&&n===26&&(!muted||touring))doorSound()
+   if(last&&n===5){box.querySelector('.caption').hidden=true;box.querySelector('.storyArt').style.opacity=0}
+   timer=setTimeout(()=>speak(j+1),last&&n===5?3000:last?950:420)
   }
-  if(!quick&&muted){timer=setTimeout(finished,duration);return}
+  if(!quick&&!touring&&muted){timer=setTimeout(finished,duration);return}
   soundTrack.src=url
   soundTrack.onended=finished
   const fallback=()=>{
@@ -71,14 +78,14 @@ function converse(site,quick=false){
   timer=setTimeout(finished,Math.max(15000,duration*2))
   playSpeech(soundTrack).catch(fallback)
  }
- if(site===0&&!muted)doorSound()
+ if(n===0&&(!muted||touring))doorSound()
  speak(0)
 }
 
 // Cut-paper figures share a pin at the shoulder and face each other.
-function encounterArt(site){
+function encounterArt(site,n){
  function figure(hero){
-  const elder=site===0&&!hero,boat=site===5&&!hero
+  const elder=n===0&&!hero,boat=(n===12||n===1)&&!hero
   const head=elder?'<path d="M-15-48Q-23-82 4-78Q23-75 17-59L0-64L-14-35Z"/><circle cx="-17" cy="-67" r="9"/>':
    boat?'<path d="M-32-61L-4-86L35-61Z"/>':
    '<path d="M-18-61L-17-73L-9-79L12-76L17-67L27-64L18-60Z"/><path fill="#bb5137" d="M9-74L10-71L14-71L11-69L12-65L9-68L6-66L7-69L4-71L8-71Z"/>'
@@ -109,7 +116,7 @@ function encounterArt(site){
  return `<svg class="storyArt" aria-hidden="true" viewBox="0 0 440 160" fill="#211b19">
  <circle cx="220" cy="95" r="76" fill="#fbd29a" opacity=".82"/>
  <path d="M0 148L57 115L87 126L155 86L168 94L213 62L253 94L285 78L347 120L369 105L440 148Z" fill="#725448" opacity=".57"/>
- ${figure(false)}${figure(true)}${objects[site]}
+ ${figure(false)}${figure(true)}${objects[n===1?5:n===2||n===17||n===26?7:site]}
  <path d="M0 151Q111 144 202 149T440 150L383 155H58Z"/></svg>`
 }
 function offerHand(box,complete){

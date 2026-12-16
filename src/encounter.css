@@ -30,3 +30,8 @@ body:has(.conversation[open]) :is(#top,#ui){visibility:hidden}
 svg.storyArt{fill:#211b19;stroke:none;overflow:visible}
 [data-site="7"]:has(.helpUp) .storyArt{height:34%}
 .conversation .helpUp:disabled{opacity:1;color:#fff2cf;background:#692016}
+dialog.conversation[open]{z-index:60;pointer-events:none;background:linear-gradient(transparent 35%,#110b06bf 82%,#100904eb)}
+.conversation button{pointer-events:auto}
+.conversation .storyArt{height:36%;top:auto;bottom:39%;filter:drop-shadow(0 3px 6px #170c07a8)}
+.conversation[data-actor=hero] .actorGuest,.conversation[data-actor=other] .actorHero{opacity:.74}
+@media(max-height:475px){.conversation .storyArt{height:32%;bottom:44%}.conversation:has(.helpUp) .storyArt{bottom:56%}}

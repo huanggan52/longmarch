@@ -43,6 +43,7 @@ function resetView(){
  $('gyro')?.classList.remove('on')
 }
 function loadScene(n,onReady,source=assets[n]){
+ encounter?.stop(false)
  changeScenery(n)
  syncScore()
  ready=false;world.classList.remove('ready');resetView()

@@ -39,7 +39,7 @@ function demoScene(k){
  <div class="tourStamp">快速模式</div><nav><button onclick="demoMenu()">${icon('map')}选站</button>${plate?'<button class="demoFolio" onclick="demoFolio()">图解</button>':''}${scoreButton()}${fullButton()}</nav>`
  $('ui').innerHTML=`<section class="viewTitle"><div class="viewDate">${tourDates[v.picture]||chapters[v.site].date}</div>
  <h2>${v.title}</h2><div class="viewScene">${pad(k+1)} / 12　${chapters[k].place}　·　${tourLabels[k]}</div></section>
- <section class="demoLower"><p>${v.story}${k===1?'<small>于都出发约 8.6 万人，湘江战役后余 3 万多人。</small>':''}</p>
+ <section class="demoLower"><p>${assets.brief[v.n]}${k===1?'<small>于都出发约 8.6 万人，湘江战役后余 3 万多人。</small>':''}</p>
  <div class="demoTrack">${demoReel.map((el,i)=>`<button class="${i===k?'active':i<k?'past':''}" aria-label="${chapters[i].place}" onclick="demoScene(${i})"><i></i></button>`).join('')}</div>
  <div class="demoControls"><button onclick="demoScene(${k-1})" ${k?'':'disabled'}>${icon('back')}上一站</button><button id="demoPlay" onclick="demoToggle()"></button><button onclick="demoScene(${k+1})">${k===11?'尾声':'下一站'}${icon('arrow')}</button></div></section>`
  loadScene(v.picture,()=>{demoReady=true;demoControls()})
@@ -59,7 +59,7 @@ function demoSpeak(){
   }
  }
  demoAudio=a
- a.onended=()=>{if(presenting&&!demoPaused&&token===demoToken){if([7,11].includes(demoIndex))converse(demoIndex,true);else demoScene(demoIndex+1)}}
+ a.onended=()=>{if(presenting&&!demoPaused&&token===demoToken){converse(demoIndex,true,null,a)}}
  playSpeech(a).catch(()=>{if(token===demoToken){demoPaused=true;demoControls();notify('请点播放按钮继续讲解')}})
 }
 function demoControls(){

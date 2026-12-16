@@ -36,6 +36,11 @@ for i,lines in assets['dialogue'].items():
  for j,line in enumerate(lines):line.append(data(f'dialogue/{i}-{j}.mp3'))
 css+='\n'+read('encounter.css')+'\n'+read('landscape.css')
 assets['tour']=json.loads(read('tour.json'))
+assets['brief']=json.loads(read('brief.json'))
+assert len(assets['brief'])==len(assets['tour'])
+assets['viewTalk']=json.loads(read('viewTalk.json'))
+for i,lines in assets['viewTalk'].items():
+ for j,line in enumerate(lines):line.append(data(f'dialogue/t{i}-{j}.mp3'))
 assets['thumbs']={}
 for row in assets['tour']:
  name=row[1]

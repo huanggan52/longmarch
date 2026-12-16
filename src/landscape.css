@@ -18,3 +18,16 @@
 @keyframes riverFog{0%,100%{opacity:0;transform:translateX(-35vw)}50%{opacity:.87;transform:translateX(-8vw)}}
 @keyframes riseAsh{0%,100%{opacity:0}30%{opacity:.8}100%{transform:translate(6vw,-35vh) scale(var(--s))}}
 @keyframes reedWind{0%,100%{transform:rotate(var(--r))}50%{transform:rotate(calc(var(--r) + 16deg))}}
+@media(prefers-reduced-motion:no-preference){
+ .game #world.ready{animation:lightCycle 14s ease-in-out infinite}
+ #sceneFx.water b{position:absolute;width:7vw;height:1.2vw;border-radius:50%;border:1px solid #f2deaf91;box-shadow:0 2px 0 #25191142;animation:surfaceRing 4s ease-out infinite}
+ #sceneFx .flock{position:absolute;top:26%;left:0;width:18vw;height:12vh;animation:south 26s linear infinite}
+ #sceneFx .flock b{position:absolute;width:1.4vw;height:1vw}
+ #sceneFx .flock b:before,#sceneFx .flock b:after{content:"";position:absolute;width:60%;height:2px;background:#31231d;transform-origin:right;border-radius:80%;animation:wing .95s ease-in-out infinite alternate}
+ #sceneFx .flock b:after{left:60%;transform-origin:left;animation-name:wingR}
+}
+@keyframes lightCycle{0%,100%{filter:brightness(.97)}50%{filter:brightness(1.065)}}
+@keyframes surfaceRing{0%{opacity:0;transform:scale(.1)}20%{opacity:.9}100%{opacity:0;transform:scale(1.5)}}
+@keyframes south{from{transform:translateX(-24vw)}to{transform:translateX(115vw)}}
+@keyframes wing{from{transform:rotate(36deg)}to{transform:rotate(-15deg)}}
+@keyframes wingR{from{transform:rotate(-36deg)}to{transform:rotate(15deg)}}

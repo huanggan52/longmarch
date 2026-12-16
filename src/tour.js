@@ -43,6 +43,11 @@ function guideAudio(){
  a.volume=.91
  a.onended=()=>{
   if(tourAudio!==a)return
+  if(session||document.querySelector('dialog[open]'))return afterTalk()
+  converse(touring.site,false,afterTalk,a)
+ }
+ function afterTalk(){
+  if(tourAudio!==a)return
   if(autoGuide&&touring.n===exhibits360.length-1){
    nextTimer=setTimeout(()=>{if(tourAudio===a&&autoGuide)tourClosePage()},1500)
    b.innerHTML=icon('audio')+'即将进入尾声'
@@ -95,7 +100,7 @@ function goView(n){
  <div class="tourLower">
  <section class="guideText">
  <div class="listenLine"><button id="tourVoice" onclick="flipVoice()"></button><button id="continuous" onclick="flipGuide()"></button><button id="readPanel" onclick="tourDetails()">细读 · ${v.item} ${icon('book')}</button></div>
- <p>${v.story}</p>
+ <p>${assets.brief[v.n]}</p>
  </section>
  <section class="filmStrip"><div class="viewSet">${group.map(tourThumb).join('')}</div>
  <div class="stepLine"><button onclick="goView(${n-1})" class="prevScene" ${n?'':'disabled'}>${icon('back')} 上一景</button><span>${pad(n+1)} <small>/ ${exhibits360.length}</small></span>
@@ -130,7 +135,7 @@ function tourDetails(){
   s===4?references(folios.pass.sources):s===10?references(folios.sky.sources):
   s===5||v.picture===3?references([['陈昌奉《跟随毛主席长征》',mainSource]]):'党史参阅《中国共产党简史》第三章'
  const poem=campaign[s]?.steps.filter(step=>step.poem)
- modal(v.place+'　·　'+(tourDates[v.picture]||chapters[s].date),'细读 · '+v.item,`<p>${v.detail}</p>
+ modal(v.place+'　·　'+(tourDates[v.picture]||chapters[s].date),'细读 · '+v.item,`<p>${v.story}</p><p>${v.detail}</p>
  ${s===1?'<div class="tourNumbers"><b>于都出发　约 8.6 万人</b><i></i><b>湘江战役后　3 万余人</b><i></i></div>':''}
  <div class="teach"><b>放回历史中看　</b>${chapters[s].fact}</div>
  ${poem?.length?`<details><summary>沿途配读　·　毛泽东诗词</summary>${poem.map(p=>'<h3>'+p.poem+'</h3><p>'+p.lines.join('<br>')+'</p>').join('')}<small>${poemSource}</small></details>`:''}
