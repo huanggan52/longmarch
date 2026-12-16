@@ -45,7 +45,11 @@ function guideAudio(){
   if(tourAudio!==a)return
   if(session||document.querySelector('dialog[open]'))return afterTalk()
   const n=touring.n,site=touring.site
-  nextTimer=setTimeout(()=>{if(tourAudio===a&&touring?.n===n)converse(site,false,afterTalk,a)},520)
+  nextTimer=setTimeout(()=>{
+   if(tourAudio!==a||touring?.n!==n)return
+   if(dialogueStops.has(n))converse(site,false,afterTalk,a)
+   else afterTalk()
+  },520)
  }
  function afterTalk(){
   if(tourAudio!==a)return

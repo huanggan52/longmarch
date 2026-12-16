@@ -1,12 +1,14 @@
 // Dialogue is a separate optional layer. It never advances a checkpoint.
 let encounter=null
-const storyStops=Array.from({length:12},(_,i)=>i)
+// One panorama per station, shared by the walk, tour and quick reel.
+const dialogueStops=new Set([1,3,7,9,11,12,14,16,18,20,23,25])
 function conversationButton(i){
- return storyStops.includes(i)?'<button class="voices" onclick="converse('+i+')">听对话</button>':''
+ return dialogueStops.has(currentView()?.n)?'<button class="voices" onclick="converse('+i+')">听对话</button>':''
 }
 function converse(site,quick=false,after=null,player=null){
  if(encounter||session)return
  const n=(touring||(quick?demoReel[demoIndex]:currentView()))?.n
+ if(!dialogueStops.has(n))return after?.()
  const script=assets.viewTalk[n]||assets.dialogue[site]
  // Keep the outstretched hand on the snowfield and the reflection at Wuqi.
  const lines=!assets.viewTalk[n]&&site===7?script.slice(1,3)

@@ -45,7 +45,7 @@ function readAloudGuide(n){
  const a=rec=new Audio(assets.guide[n])
  a.volume=.91
  a.onended=()=>{
-  if(rec!==a||muted||!playing||touring||presenting||!needsViews()||currentView().n!==n||document.querySelector('dialog[open]'))return
+  if(rec!==a||muted||!playing||touring||presenting||!needsViews()||currentView().n!==n||document.querySelector('dialog[open]')||!dialogueStops.has(n))return
   setTimeout(()=>{if(rec===a&&!muted&&playing&&!touring&&!presenting&&needsViews()&&currentView().n===n&&!document.querySelector('dialog[open]'))converse(state.i,false,null,a)},520)
  }
  playSpeech(a).catch(()=>{if(a===rec&&!encounter)notify('点击讲解按钮可重听')})

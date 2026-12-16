@@ -1,5 +1,5 @@
 // Quick playback uses a representative scene at each stop. It never calls save().
-const demoReel=[2,3,7,9,11,12,14,16,18,20,23,25].map(n=>exhibits360[n])
+const demoReel=Array.from(dialogueStops,n=>exhibits360[n])
 const demoPlayer=new Audio()
 let presenting=false,demoIndex=0,demoAudio=null,demoPaused=true,demoReady=false,demoToken=0
 function demoStop(){
@@ -59,7 +59,12 @@ function demoSpeak(){
   }
  }
  demoAudio=a
- a.onended=()=>{if(presenting&&!demoPaused&&token===demoToken){const index=demoIndex;setTimeout(()=>{if(presenting&&!demoPaused&&token===demoToken&&demoIndex===index)converse(index,true,null,a)},520)}}
+ a.onended=()=>{
+  const index=demoIndex
+  setTimeout(()=>{
+   if(presenting&&!demoPaused&&token===demoToken&&demoIndex===index)converse(index,true,null,a)
+  },520)
+ }
  playSpeech(a).catch(()=>{if(token===demoToken){demoPaused=true;demoControls();notify('请点播放按钮继续讲解')}})
 }
 function demoControls(){
