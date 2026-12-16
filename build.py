@@ -40,13 +40,23 @@ for row in assets['tour']:
   assets['thumbs'][name]=data(f'tour/pre-{name}.webp')
 assets['guide']=[data(f'tour/story{i}.mp3') for i in range(len(assets['tour']))]
 css+='\n'+read('tour.css')+'\n'+read('chishui.css').replace('__chishui__',data('chishui.webp'))
-css+='\n'+read('screen.css')+'\n'+read('progress.css')+'\n'+read('folio.css')
+css+='\n'+read('screen.css').replace('__gateCover__',data('cover.webp'))+'\n'+read('progress.css')+'\n'+read('folio.css')
 assets['title']=data('title.webp')
 assets['license']=(root/'art/OFL.txt').read_text()
 code='\n'.join(read(f+'.js') for f in ['three.min','depth','voices','living','story','panorama','videos','atlas','field','trials','chronicle','folio','tour','learning','screen','progress','demo','score','chishui','app'])
 html=read('base.html').replace('/*CSS*/',css).replace('/*CODE*/',code).replace('/*ASSETS*/',json.dumps(assets))
 if web:
+ # Keep the same HTML payload for desktop and mobile without a second network request.
  (out/'app.webmanifest').write_text(read('app.webmanifest'))
  for size in (192,512):data(f'icon-{size}.png')
  html=html.replace('<!--MOBILE-->','<link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="'+data('icon-180.png')+'">')
+ # Only phones defer the game. Use a template so dialogs and scripts cannot start before entry.
+ html=html.replace('<body>',"""<body>
+<script>
+if(navigator.maxTouchPoints && (matchMedia('(pointer:coarse)').matches || /iPhone|Android|Mobile/i.test(navigator.userAgent)) && Math.min(screen.width,screen.height,innerWidth,innerHeight)<768){
+ document.write('<template id="phoneGame">')
+}
+</script>""",1)
+ html=html.rsplit('</body>',1)[0]
+ html+='</template><script>'+read('phone.js').replace('__title__',assets['title'])+'\n</script></body></html>'
 (out/'index.html').write_text(html)

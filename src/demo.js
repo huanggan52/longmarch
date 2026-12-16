@@ -8,7 +8,7 @@ function demoStop(){
 }
 function demoExit(){
  demoStop();stopFinal();presenting=false;dlg.close()
- if(location.hash==='#demo')history.replaceState(null,'',location.href.split('#')[0])
+ if(gameWindow.location.hash==='#demo')gameWindow.history.replaceState(null,'',gameWindow.location.href.split('#')[0])
  home()
 }
 function demoStart(auto=true){

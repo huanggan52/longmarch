@@ -1,6 +1,8 @@
 const standalone=()=>!!navigator.standalone||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches
 const activeFull=()=>document.fullscreenElement||document.webkitFullscreenElement
+const gameWindow=window.frameElement?.id==='phonePlayer'?parent:window
 function fullButton(){
+ if(gameWindow!==window)return '<button class="round expand" onclick="gameWindow.leaveWide()" aria-label="退出横屏" title="退出横屏">'+icon('exit')+'<span>退出</span></button>'
  const label=activeFull()?'退出全屏':standalone()?'全屏模式':'全屏'
  return `<button class="round expand" onclick="full()" title="${label}" aria-label="${label}">${icon(activeFull()?'exit':'full')}<span>${label}</span></button>`
 }

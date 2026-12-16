@@ -6,9 +6,9 @@ random.seed(4)
 f='/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc'
 p=Image.new('RGB',(800,1120),'#cdb78c');d=ImageDraw.Draw(p)
 d.rectangle((24,26,776,1088),outline='#403834',width=3)
-d.text((595,43),'報\n紙',fill='#302826',font=ImageFont.truetype(f,72,index=2))
-d.text((69,55),'行　軍　閱　報',fill='#43342a',font=ImageFont.truetype(f,54,index=2))
-d.text((91,146),'教學示意　非原件',fill='#59352a',font=ImageFont.truetype(f,30,index=2))
+d.text((595,43),'报\n纸',fill='#302826',font=ImageFont.truetype(f,72,index=2))
+d.text((69,55),'行　军　阅　报',fill='#43342a',font=ImageFont.truetype(f,54,index=2))
+d.text((91,146),'教学示意　非原件',fill='#59352a',font=ImageFont.truetype(f,30,index=2))
 for y,h in [(232,352),(600,475)]:
  d.line((26,y-5,775,y-5),fill='#4c3633',width=3)
  for x in range(40,754,24):
@@ -18,7 +18,7 @@ for y,h in [(232,352),(600,475)]:
    for k in range(5):
     a,b=random.randrange(14),random.randrange(14)
     d.line((x+a,i+b,x+random.randrange(16),i+random.randrange(16)),fill='#493d36',width=2)
-d.text((67,660),'陝\n北',fill='#3d3029',font=ImageFont.truetype(f,152,index=2))
+d.text((67,660),'陕\n北',fill='#3d3029',font=ImageFont.truetype(f,152,index=2))
 p.save('work/rooms/news.png')
 w=1080;h=800
 img=np.zeros((h,w,3),np.uint8)+np.uint8([143,191,213])

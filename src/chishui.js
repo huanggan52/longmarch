@@ -128,7 +128,7 @@ function closeRiver(){
  }
  if(lesson&&!document.hidden)sceneSound(campaign[lesson.i].steps[lesson.n])
  riverReturn=null
- if(location.hash==='#chishui')history.replaceState(null,'',location.href.split('#')[0])
+ if(gameWindow.location.hash==='#chishui')gameWindow.history.replaceState(null,'',gameWindow.location.href.split('#')[0])
 }
 riverBox.addEventListener('close',closeRiver)
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&riverBox.open)runRiver(false)})

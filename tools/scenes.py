@@ -186,7 +186,7 @@ def g9():
     u=a-j*w*.52
     beam(u,y-w*1.07,u-j*64,y-w*1.07,7)
     rect(u-j*58,y-w*1.07,u-j*7,y-w*.47,'903127' if j<0 else 'c39b60')
-    vertical('布莊' if j>0 else '茶' if n==4 else '雜貨',u-j*32,y-w*1.07+6,39,'34211e' if j>0 else 'f3cd85')
+    vertical('布庄' if j>0 else '茶' if n==4 else '杂货',u-j*32,y-w*1.07+6,39,'34211e' if j>0 else 'f3cd85')
  for u in [1220,1680,3138,3733,3960]:bare(u,1460,588,'322931')
  for j in range(17):
   a=C+U(-176,174);y=U(1300,1411)
@@ -333,7 +333,7 @@ def t3():
  # Street-side writing practice, no document facsimile.
  beam(1891,921,1891,1583,31)
  rect(1829,1022,1954,1276,'946d47')
- vertical('遵義',1894,1047,94,'36231e')
+ vertical('遵义',1894,1047,94,'36231e')
  walker(2168,1532,348,'141723',False,-1,.16)
 def t4():
  # Low on the boat: gunwales framing the river.
@@ -484,7 +484,7 @@ def t9():
   rect(x,y,x+120,y+280,mix('ad8d65','f7e7c7',U(.3,.78)))
   beam(x+42,969,x+42,1017,10)
   if j==2:
-   vertical('陝北',x+64,y+31,49,'372522')
+   vertical('陕北',x+64,y+31,49,'372522')
    rect(x+11,y+145,x+108,y+148,'573930')
   for n in range(11):
    for k in range(9):
