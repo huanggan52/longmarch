@@ -77,13 +77,42 @@ function setupLandscape(template){
   retry.hidden=false
  }
  button.onclick=retry.onclick=start
+ let current='__VERSION__'
+ let gameHTML
  async function enter(){
+  button.disabled=retry.disabled=true
+  prompt.textContent='正在检查版本…'
+  const controller=new AbortController()
+  const timer=setTimeout(()=>controller.abort(),12000)
+  async function fresh(path){
+   const response=await fetch(path+'?t='+Date.now(),{cache:'no-store',signal:controller.signal})
+   if(!response.ok)throw Error()
+   return response.text()
+  }
+  try{
+   const version=(await fresh('version.txt')).trim()
+   if(!/^v[0-9]+[.][0-9]+$/.test(version))throw Error()
+   if(version!==current){
+    prompt.textContent='正在加载 '+version+'…'
+    const html=await fresh('game.html')
+    if(!html.includes('class="edition">'+version+'<'))throw Error()
+    gameHTML=html
+    current=version
+    gate.querySelector('.edition').textContent=current
+   }
+  }catch{
+   prompt.textContent='无法确认最新版本，请检查网络后重试。'
+   return
+  }finally{
+   clearTimeout(timer)
+   button.disabled=retry.disabled=false
+  }
   entered=true
   gate.hidden=true
   frame.hidden=false
   layout()
   if(!frame.isConnected){
-   frame.srcdoc='<!DOCTYPE html><html lang="zh-CN"><head>'+document.head.innerHTML+'</head><body>'+template.innerHTML+'</body></html>'
+   frame.srcdoc=gameHTML||'<!DOCTYPE html><html lang="zh-CN"><head>'+document.head.innerHTML+'</head><body>'+template.innerHTML+'</body></html>'
    document.body.append(frame)
   }
   if(entered)try{await screen.orientation.lock('landscape')}catch{}

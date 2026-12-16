@@ -50,6 +50,8 @@ if web:
  (out/'app.webmanifest').write_text(read('app.webmanifest'))
  for size in (192,512):data(f'icon-{size}.png')
  html=html.replace('<!--MOBILE-->','<link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="'+data('icon-180.png')+'">')
+ (out/"version.txt").write_text((root/"VERSION").read_text())
+ (out/"game.html").write_text(html.replace("__VERSION__",(root/"VERSION").read_text().strip()))
  # Only phones defer the game. Use a template so dialogs and scripts cannot start before entry.
  html=html.replace('<body>',"""<body>
 <script>
