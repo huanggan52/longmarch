@@ -35,7 +35,7 @@ function demoScene(k){
  demoStop()
  const v=demoReel[k],plate=folioScenes.find(page=>page.site===k)
  demoIndex=k;demoReady=false
- $('top').innerHTML=`<button class="return" onclick="demoExit()">${icon('back')}封面</button>
+ $('top').innerHTML=`<button class="return" onclick="askExit(demoExit)">${icon('back')}封面</button>
  <div class="tourStamp">快速模式</div><nav><button onclick="demoMenu()">${icon('map')}选站</button>${plate?'<button class="demoFolio" onclick="demoFolio()">图解</button>':''}${scoreButton()}${fullButton()}</nav>`
  $('ui').innerHTML=`<section class="viewTitle"><div class="viewDate">${tourDates[v.picture]||chapters[v.site].date}</div>
  <h2>${v.title}</h2><div class="viewScene">${pad(k+1)} / 12　${chapters[k].place}　·　${tourLabels[k]}</div></section>

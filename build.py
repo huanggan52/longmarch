@@ -40,10 +40,10 @@ for row in assets['tour']:
   assets['thumbs'][name]=data(f'tour/pre-{name}.webp')
 assets['guide']=[data(f'tour/story{i}.mp3') for i in range(len(assets['tour']))]
 css+='\n'+read('tour.css')+'\n'+read('chishui.css').replace('__chishui__',data('chishui.webp'))
-css+='\n'+read('screen.css').replace('__gateCover__',data('cover.webp'))+'\n'+read('progress.css')+'\n'+read('folio.css')
+css+='\n'+read('feedback.css')+'\n'+read('screen.css').replace('__gateCover__',data('cover.webp'))+'\n'+read('progress.css')+'\n'+read('folio.css')
 assets['title']=data('title.webp')
 assets['license']=(root/'art/OFL.txt').read_text()
-code='\n'.join(read(f+'.js') for f in ['three.min','depth','voices','living','story','panorama','videos','atlas','field','trials','chronicle','folio','tour','learning','screen','progress','demo','score','chishui','app'])
+code='\n'.join(read(f+'.js') for f in ['three.min','depth','voices','living','story','panorama','videos','atlas','field','trials','chronicle','folio','tour','learning','screen','feedback','progress','demo','score','chishui','app'])
 html=read('base.html').replace('/*CSS*/',css).replace('/*CODE*/',code).replace('/*ASSETS*/',json.dumps(assets))
 if web:
  # Keep the same HTML payload for desktop and mobile without a second network request.
@@ -60,3 +60,9 @@ if(navigator.maxTouchPoints && (matchMedia('(pointer:coarse)').matches || /iPhon
  html=html.rsplit('</body>',1)[0]
  html+='</template><script>'+read('phone.js').replace('__title__',assets['title'])+'\n</script></body></html>'
 (out/'index.html').write_text(html.replace('__VERSION__',(root/'VERSION').read_text().strip()))
+if web:
+ feedback=read('feedback.js')
+ styles=read('feedback.css')
+ (out/'feedback.html').write_text(('''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>长征行记 · 反馈</title>
+<style>body{background:#241510;color:#ffe9c2;text-align:center}dialog{background:#f8ebd1;border:0}.cta{background:#972718;color:white;border:0}'''+styles+'''</style><body>长征行记 · 反馈已结束，可关闭此页。<script>const gameWindow=window;'''+feedback+'''
+askExit(()=>window.close())</script></body></html>''').replace('__VERSION__',(root/'VERSION').read_text().strip()))

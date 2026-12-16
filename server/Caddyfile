@@ -1,0 +1,9 @@
+{
+ admin off
+}
+:80 {
+ root * /var/www/longmarch/current
+ encode gzip
+ reverse_proxy /feedback 127.0.0.1:18793
+ file_server
+}

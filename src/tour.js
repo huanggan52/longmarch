@@ -27,7 +27,7 @@ function leaveTour(){
  else home()
 }
 function tourBar(){
- $('top').innerHTML=`<button class="return" aria-label="离开导览" onclick="leaveTour()">${icon('back')}<span>${tourOrigin?'返回行军':'封面'}</span></button>
+ $('top').innerHTML=`<button class="return" aria-label="离开导览" onclick="tourOrigin?leaveTour():askExit(leaveTour)">${icon('back')}<span>${tourOrigin?'返回行军':'封面'}</span></button>
  <div class="tourStamp">全景导览</div><nav><button class="catalog" onclick="tourCatalogue()">${icon('book')}目录</button>
  ${roundBtn('路线图','map','tourMap()')}${scoreButton()}${fullButton()}</nav>`
 }

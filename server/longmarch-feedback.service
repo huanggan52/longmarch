@@ -1,0 +1,14 @@
+[Unit]
+Description=Longmarch feedback
+[Service]
+DynamicUser=yes
+StateDirectory=longmarch-feedback
+StateDirectoryMode=0700
+WorkingDirectory=/var/lib/longmarch-feedback
+ExecStart=/usr/bin/python3 /etc/longmarch/feedback.py
+Restart=on-failure
+UMask=0077
+ProtectHome=yes
+NoNewPrivileges=yes
+[Install]
+WantedBy=multi-user.target

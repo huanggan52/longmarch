@@ -54,7 +54,7 @@ function tools(){
  if(presenting)return
  if(touring)return tourBar()
  $('top').innerHTML=(playing?
- '<button class="return" title="回到封面" onclick="home()">'+icon('back')+'<span>封面</span></button><div class="stat">'+icon('heart')+'<b>'+state.hp+'</b><small>/ 100</small><i><u style="width:'+state.hp+'%"></u></i></div>':
+ '<button class="return" title="回到封面" onclick="askExit(home)">'+icon('back')+'<span>封面</span></button><div class="stat">'+icon('heart')+'<b>'+state.hp+'</b><small>/ 100</small><i><u style="width:'+state.hp+'%"></u></i></div>':
  '<div class="brand">'+logo+'<b>长征行记</b></div>')+
  '<nav>'+(playing?'<button class="kit" onclick="supplies()">行囊</button>'+roundBtn('行军路线','map','route()'):'<button class="gallery" onclick="museum()">展厅</button>')+
  '<button class="source" title="史料与说明" aria-label="史料与说明" onclick="info()">'+icon('book')+'<span>史料与说明</span></button>'+
