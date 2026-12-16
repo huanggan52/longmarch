@@ -66,6 +66,7 @@ function syncScore(){
  if(!ac)return
  const next=cueForPage(),t=ac.currentTime
  const speaking=!!encounter||[rec,tourAudio,demoAudio,finalVoice].some(a=>a&&!a.paused&&!a.ended)
+ syncScenery(speaking)
  const effectsMuted=document.hidden||muted||touring||presenting
  const effectsVolume=speaking ? .35 : .62
  const scoreVolume=encounter?.site===1?0:speaking ? .2 : .46

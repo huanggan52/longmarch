@@ -43,6 +43,7 @@ function resetView(){
  $('gyro')?.classList.remove('on')
 }
 function loadScene(n,onReady,source=assets[n]){
+ changeScenery(n)
  syncScore()
  ready=false;world.classList.remove('ready');resetView()
  const id=++loadNo
@@ -67,6 +68,7 @@ function render(rot,lens){
  gl.drawArrays(gl.TRIANGLE_STRIP,0,4)
 }
 function paint(){
+ locateScenery()
  if(!ready||session)return
  const w=innerWidth,h=innerHeight,f=scale(),x=Math.sin(yaw),z=Math.cos(yaw),s=Math.sin(pitch),c=Math.cos(pitch)
  if(gl){

@@ -1,6 +1,6 @@
 // Dialogue is a separate optional layer. It never advances a checkpoint.
 let encounter=null
-const storyStops=[0,1,7,8,11]
+const storyStops=Array.from({length:12},(_,i)=>i)
 function conversationButton(i){
  return storyStops.includes(i)?'<button class="voices" onclick="converse('+i+')">听对话</button>':''
 }

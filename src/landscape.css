@@ -1,0 +1,20 @@
+#sceneFx{display:none;position:fixed;inset:0;pointer-events:none}
+.game #world.ready+#sceneFx:not([hidden]){display:block}
+#sceneFx i{position:absolute;display:block;pointer-events:none}
+#sceneFx.glow i,#sceneFx.sun i{inset:50% auto auto 50%!important;width:36vmin;height:36vmin;margin:-18vmin;background:radial-gradient(ellipse,#ffcb7066,transparent 70%);animation:lampFlicker 2.9s infinite}
+#sceneFx.sun i{background:radial-gradient(ellipse,#fff2bd66,transparent 70%);animation:daybreak 13s ease infinite}
+#sceneFx.water i{height:2px;width:4vw;border-radius:50%;background:linear-gradient(90deg,transparent,#ffe7b28c,transparent);animation:glimmer 3.7s ease-in-out infinite}
+#sceneFx.smoke i,#sceneFx.mist i{width:44vw;height:33vh;background:radial-gradient(ellipse,#e0dac539,transparent 69%);animation:riverFog 16s infinite}
+#sceneFx.smoke i{background:radial-gradient(ellipse,#84766b78,transparent 66%);width:20vw;animation:riseAsh 10s infinite}
+#sceneFx.reed i{width:4px;height:16vh;background:#71663dcc;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);transform-origin:bottom;animation:reedWind 4s infinite}
+#sceneFx.paper i,#sceneFx.spark i{width:4px;height:4px;border-radius:50%;background:#ffdb8c;box-shadow:0 0 6px #ff9847;animation:riseAsh 5s infinite}
+#sceneFx.paper i{opacity:.5;animation-duration:11s;width:2px;height:2px}
+#sceneFx.snow i,#sceneFx.rain i{width:4px;height:4px;border-radius:50%;background:#fff9;animation:gust 4.6s linear infinite}
+#sceneFx.rain i{height:22px;width:1px;rotate:12deg;animation-duration:.86s;background:#effaff55}
+@keyframes gust{to{transform:translate(-24vw,115vh) scale(var(--s))}}
+@keyframes lampFlicker{0%,100%{opacity:.76}29%,49%,81%{opacity:.52;transform:scale(.89)}31%,64%{opacity:.98;transform:scale(1.08)}}
+@keyframes daybreak{50%{opacity:.5;transform:scale(2.7)}}
+@keyframes glimmer{0%,100%{opacity:0;transform:scaleX(.12)}50%{opacity:.83;transform:translate(3vw,3px) scaleX(var(--s))}}
+@keyframes riverFog{0%,100%{opacity:0;transform:translateX(-35vw)}50%{opacity:.87;transform:translateX(-8vw)}}
+@keyframes riseAsh{0%,100%{opacity:0}30%{opacity:.8}100%{transform:translate(6vw,-35vh) scale(var(--s))}}
+@keyframes reedWind{0%,100%{transform:rotate(var(--r))}50%{transform:rotate(calc(var(--r) + 16deg))}}
