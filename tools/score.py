@@ -20,26 +20,26 @@ cues={
  'D---F-G-|A-----GF|C---a-C-|G-----..|G---D-F-|a-----DC|G--FDC--|D-----..'),
  'yudu':(61,'dfcgdxfp','silk','0.12.1..','........',
  'a--CD---|F---DC..|G--FD-C-|D-----..|a-CDF--G|A---F-D-|C---a-G-|D-------'),
- 'xiang':(92,'dsxgdaxp','bow','01.001.0','9..5..64',
- 'd-----a-|e--d...e|f---D---|g--ag-f-|d---a-CD|C---a-g-|f-----g-|d-----..'),
- 'names':(45,'dxfcgdsp','bow','........','........',
- 'a-----..|..f-g---|a-----C-|g-------|..D---C-|a---g-f-|e-----..|d-----..'),
+ 'xiang':(78,'dxgdxcsp','horn','0...1...','9...6..3',
+ 'd---a-D-|F---D---|G---F-D-|a-----..|D-F-A---|G---D-C-|E---a---|d-----..'),
+ 'names':(44,'dxgfscad','air','........','........',
+ '..A---G-|F-----..|..D---C-|a-----..|..E---D-|C-----..|a---g-e-|d-----..'),
  'pass':(73,'pcxgdcsd','silk','0.1.02.1','6....3..',
  'd-a--ga-|C--DG---|F---D---|g--aD---|F--GF-D-|C----ag-|e--ga---|d-------'),
  'zunyi':(57,'saxgdxcf','reed','0...21..','........',
  '..a-D--E|G---E---|F-----D-|G-----..|F-D-a-C-|D---F-A-|G---D-C-|a-----..'),
- 'chishui':(98,'dcfgxdcp','reed','012.1021','8.3..64.',
- 'D-FGAFD-|G--DCD--|A-CA-GF-|D---..ga|D-F-A-i-|A--GF-DF|G-D-C-ag|D-----..'),
- 'loushan':(60,'dxcpfgds','horn','0..1..1.','6......4',
- 'a---D---|F-----D-|C---g-a-|D-----..|A--iA-G-|D--FG---|F---D-a-|D-------'),
+ 'chishui':(118,'dpcgxgsa','silk','01.201.2','8..5..64',
+ 'd.adF-D-|a.D.a.g.|g.CDG-C-|D--.ag..|f.aDF-A-|G.D.G.a.|e-a.D-E-|C---a...'),
+ 'loushan':(70,'dxfgdcsd','horn','0...1..2','8.....4.',
+ 'a---D-F-|A-----G-|F---C---|D-----..|a-D-F-A-|i---G---|E---D-a-|D-----..'),
  'jinsha':(75,'fcgdxfcp','silk','012.21..','........',
  'C-DFA---|G---D-C-|D--G..F-|a-----..|F-D-A--G|C---a-C-|D--CG---|D-----..'),
- 'luding':(101,'pdcgdaxs','horn','01.1.121','9.64.5.6',
- 'd-d---ga|a---D---|C--DG--D|g-g-a---|D---A--G|E---C---|D--FD--a|a-------'),
+ 'luding':(132,'psdxgdca','bow','00.100.1','9.46.574',
+ 'd.d.ad..|e.e.a-g-|f.a.D-a-|f--.D-C-|g.g.D-G-|a.a.F-D-|C-G-D-C-|a---..ga'),
  'snow':(48,'sgxpdsfp','air','....2...','........',
  'A-----..|..G---D-|F-------|..D-----|a---F-G-|A-----..|i---A---|G-----..'),
- 'grass':(52,'gpdaxgsp','bow','0....1..','5.......',
- 'g---..D-|a---g---|f-----..|e---C---|D---a---|g----ag-|e---a---|d-----..'),
+ 'grass':(50,'gxdsacgd','bow','....1...','........',
+ 'D---..C-|a-----..|..a-g-f-|e-----..|C---a---|g---..e-|d-f-g---|d-----..'),
  'paper':(69,'dfhcgxfc','silk','0.21..12','........',
  'a-CD..F-|C-a-F---|G-F-C--D|G-----..|D-G--FD-|F---A-F-|C--Da---|g-----..'),
  'liupan':(68,'xfgcdfhc','reed','0.1.2..1','6.......',
@@ -117,6 +117,15 @@ def render(key):
         strength=[.9,.84,1,.76,1,1.13,.96,.73][bar]
         for j,v in enumerate(tones):
             play(start+.1*j,v,7.88,'pad',[.28,.155,.14,.1][j]*strength,[0,-.38,.39,-.2][j])
+        if key in ('chishui','luding'):
+            # Alternating strings, with a breath before the phrase repeats.
+            for k in range(4 if bar in (3,7) else 8):
+                play(start+k,tones[k%2],.65,'bow',.21*strength,.36)
+        elif key in ('xiang','loushan'):
+            play(start,tones[1],5,'bow',.24*strength,-.4)
+            play(start+5,tones[2],3,'bow',.19*strength,.4)
+        elif key=='names' and bar%2:
+            play(start+3,tones[1],4,'bow',.19,-.28)
         for k,(a,b,m) in enumerate(zip(figure,drums,melody)):
             if a!='.':
                 play(start+k,tones[int(a)+1],2.8,'silk',(.43 if k==0 else .32)*strength,-.38)
