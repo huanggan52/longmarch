@@ -47,8 +47,8 @@ const campaign={
  3:{name:'小楼里的转折',steps:[
  {time:'1935.01.15 — 17　贵州 · 遵义',scene:'meeting',title:'谁来撑住这片天？',voice:23,poem:'十六字令三首 · 其三',year:'1934—1935',
  lines:['山，刺破青天锷未残。','天欲堕，赖以柱其间。'],
- text:'湘江的伤亡，让越来越多人追问行军指挥出了什么问题。遵义会议总结第五次反“围剿”和长征初期的教训，集中解决军事和组织问题。',question:'同一座山，为什么从挡在面前，变成了撑住天空？',
- tabs:[['读“柱”','“柱”在这里是支撑。可以把山读成在危局中挺身而出的人。回想湘江边，是谁为身后的队伍撑住了通路？'],['看转折','遵义会议体现了党独立自主解决中国革命实际问题的能力。敢于正视错误、改变决策，也是危急关头的一种担当。']]}
+ text:'湘江失利后，红军在遵义会议上总结教训，集中解决军事和组织问题。',question:'山为什么能撑住天？',
+ tabs:[['读“柱”','“柱”是支撑。山也像危难中挺身而出的人。'],['看转折','在危局中独立判断、纠正错误，也是一种担当。']]}
  ]},
  4:{name:'再越娄山关',steps:[
  {time:'1935年2月　川黔滇交界',scene:4,title:'要不要走回头路？',voice:24,
@@ -129,7 +129,7 @@ function showStep(n){
  if(!f)return closeLesson(true)
  lesson.unmount?.()
  lesson.n=n;syncScore()
- const items=f.tabs||f.choices,selected=notes[n]??(f.tabs?0:null)
+ const items=f.tabs||f.choices,selected=f.choices?(notes[n]??null):null
  stageFilm.className=(f.fx?'battle':f.quiet?'hush':f.poem?'readingVerse':'inquiry')+(f.folio?' illustrated':'')
  stageFilm.setAttribute('aria-label',c.name+' · '+f.title)
  stageFilm.innerHTML=`<div class="sceneStill"></div>${f.fx?'<canvas id="sparks" aria-hidden="true"></canvas>':''}
@@ -142,14 +142,16 @@ function showStep(n){
  ${f.quote?'<div class="dispatch">'+f.quote+'</div>':''}
  ${f.names?'<div class="honour">'+f.names.map(s=>'<b>'+s+'</b>').join('')+'</div>':''}
  ${f.credit?'<small>'+f.credit+'</small>':''}
+ ${f.poem?'<details class="verseMore"><summary>读背景与赏析</summary>':''}
  <p>${f.text}</p>
  ${f.question?'<p class="ask">'+f.question+'</p>':''}
- ${items?`<div class="readType">${f.choices?(practice?'史实判断 · 选一项，看历史记录，可改选':'史实判断 · 选对后继续，可重新选择'):'点按关键词读赏析 · 没有标准答案'}</div><div class="turns ${f.choices?'plans':''}">${items.map(([t],j)=>`<button aria-pressed="false" onclick="stepPick(${j})">${t}</button>`).join('')}</div><div class="unfold" role="status"></div>`:''}
+ ${items?`<div class="readType">${f.choices?(practice?'史实判断 · 选一项，看历史记录，可改选':'史实判断 · 选对后继续，可重新选择'):'点选赏析'}</div><div class="turns ${f.choices?'plans':''}">${items.map(([t],j)=>`<button aria-pressed="false" onclick="stepPick(${j})">${t}</button>`).join('')}</div><div class="unfold" role="status"></div>`:''}
+ ${f.poem?'</details>':''}
  ${f.folio?folioSources(f.folio)+'</div>'+folioMarkup(f.folio):''}
  ${f.route?riverDiagram():''}
  <div class="chronBottom">${n&&!reel?'<button onclick="showStep(lesson.n-1)">上一幕</button>':''}<button onclick="stepSound()">▷ 重听</button>
  ${reel?mainBtn('返回连播','closeLesson()'):mainBtn(f.next||(practice?'返回选章':i===1?'留下手记':'回到队伍'),'showStep(lesson.n+1)')}</div>
- <small class="credit">${f.poem?'沿途配读 · 赏析供讨论，配景不指创作地点':f.choices?'历史回望 · 不影响生命值':i===1?'史料据中央党校、中国军网、新华社 · 画面及声音为创作示意':''}</small>
+ <small class="credit">${f.poem?'配景仅供赏读':f.choices?'历史回望 · 不影响生命值':i===1?'史料据中央党校、中国军网、新华社 · 画面及声音为创作示意':''}</small>
  </div></div>`
  stageFilm.querySelector('.sceneStill').style.backgroundImage='url('+frameArt(f.scene)+')'
  if(selected!==null)stepPick(selected,false)

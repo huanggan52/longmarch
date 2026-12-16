@@ -86,3 +86,18 @@
 @media(min-width:701px){
  #chronicle .chronBody h2{font-size:min(4.85vw,65px)}
 }
+.verseMore summary{cursor:pointer;width:fit-content;padding:8px 0;color:#ffdb9c;font:500 15px system-ui}
+.verseMore .readType,.verseMore .unfold:empty{display:none}
+.verseMore .turns{margin-top:10px}
+#chronicle.readingVerse:not(.illustrated) .chronBottom{margin-top:1.3vh}
+@media(orientation:landscape) and (max-height:500px){
+ #chronicle.readingVerse:not(.illustrated) .chronContent{padding-bottom:5px}
+ #chronicle.readingVerse:not(.illustrated) .chronBody{padding-top:0}
+ #chronicle.readingVerse:not(.illustrated) h2{font-size:clamp(25px,8.4vh,40px);margin:2px 0}
+ #chronicle.readingVerse .verse{margin:5px 0}
+ #chronicle.readingVerse .verse div{margin:0 0 3px;font-size:13px}
+ #chronicle.readingVerse .verse b{font-size:17px;line-height:1.4}
+ #chronicle.readingVerse .chronDate{font-size:13px}
+ #chronicle.readingVerse .chronBottom{margin:3px 0}
+ #chronicle.readingVerse .cta{height:40px}
+}
