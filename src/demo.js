@@ -39,7 +39,7 @@ function demoScene(k){
  <div class="tourStamp">快速模式</div><nav><button onclick="demoMenu()">${icon('map')}选站</button>${plate?'<button class="demoFolio" onclick="demoFolio()">图解</button>':''}${scoreButton()}${fullButton()}</nav>`
  $('ui').innerHTML=`<section class="viewTitle"><div class="viewDate">${tourDates[v.picture]||chapters[v.site].date}</div>
  <h2>${v.title}</h2><div class="viewScene">${pad(k+1)} / 12　${chapters[k].place}　·　${tourLabels[k]}</div></section>
- <section class="demoLower"><p>${v.story}${k===1?'<small>于都出发约 8.6 万人，湘江战役后余 3 万多人。总减员包含此前的行军和战斗。</small>':''}</p>
+ <section class="demoLower"><p>${v.story}${k===1?'<small>于都出发约 8.6 万人，湘江战役后余 3 万多人。</small>':''}</p>
  <div class="demoTrack">${demoReel.map((el,i)=>`<button class="${i===k?'active':i<k?'past':''}" aria-label="${chapters[i].place}" onclick="demoScene(${i})"><i></i></button>`).join('')}</div>
  <div class="demoControls"><button onclick="demoScene(${k-1})" ${k?'':'disabled'}>${icon('back')}上一站</button><button id="demoPlay" onclick="demoToggle()"></button><button onclick="demoScene(${k+1})">${k===11?'尾声':'下一站'}${icon('arrow')}</button></div></section>`
  loadScene(v.picture,()=>{demoReady=true;demoControls()})

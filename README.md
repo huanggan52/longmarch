@@ -44,7 +44,7 @@
 封面的「诗词里的长征」及主线共用 `src/chronicle.js`、`src/chronicle.css`。主线六章记录研读选择，独立入口仅使用内存。网址片段 `#poetry` 打开六章目录，`#xiangjiang`、`#trial-2` 打开湘江纪念章，`#loushan` 打开四渡赤水与娄山关。浏览器限制自动播放时点右上角开启声音。
 
 四组图解可单独打开。点击图下的阶段，或在图上水平拖动。点「讲解」可跟随旁白逐段观看。快速模式到达相应站点时，右上角也可打开图解，返回后点继续播放。图解不会增加必答题。
-- [湘江人数对照](https://huanggan52.github.io/longmarch/#lamps) 展示两次统计之间的累计减员。
+- [湘江人数对照](https://huanggan52.github.io/longmarch/#lamps) 对比于都出发时和湘江战役后的队伍人数。
 - [老山界夜行](https://huanggan52.github.io/longmarch/#trail) 沿火把读栈道、露宿与回望。
 - [遵义战役五天](https://huanggan52.github.io/longmarch/#pass) 可在 2 月 24 至 28 日之间切换。
 - [六盘山对读](https://huanggan52.github.io/longmarch/#sky) 拖动分界线，对照陈昌奉的回忆和词中意境。
