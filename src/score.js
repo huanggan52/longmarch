@@ -69,7 +69,7 @@ function syncScore(){
  syncScenery(speaking)
  const effectsMuted=document.hidden||muted||touring||presenting
  const effectsVolume=speaking ? .35 : .62
- const scoreVolume=encounter?.site===1?0:speaking ? .2 : .46
+ const scoreVolume=encounter ? (encounter.site===1 ? .18 : .29) : speaking ? .2 : .46
  music.gain.setTargetAtTime(effectsMuted?0:effectsVolume,t,.055)
  scoreMix.gain.setTargetAtTime(scoreVolume,t,speaking ? .055 : .45)
  if(pendingCue?.name===next)return

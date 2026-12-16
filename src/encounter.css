@@ -11,27 +11,13 @@ dialog.conversation{position:fixed;inset:0;margin:0;padding:0;width:100%;height:
 .conversation .skipScene{position:absolute;top:max(12px,var(--safeT));right:max(4%,var(--safeR));padding:9px 18px;border:1px solid #ffdfac77;background:#19100ac9;color:#fff0cd;border-radius:5px}
 .extras .voices{background:#892a1d;color:#fff3ce;white-space:nowrap}
 body:has(.conversation[open]) :is(#top,#ui){visibility:hidden}
-.storyArt{position:absolute;top:10%;left:50%;transform:translateX(-50%);height:44%;width:90%;filter:drop-shadow(0 4px 12px #160c08a8)}
-.storyArt .reach{transform:rotate(26deg)}
-.conversation[data-actor=hero] .actorHero,.conversation[data-actor=other] .actorGuest{animation:storyNod 2.7s ease infinite;transform-origin:bottom;transform-box:fill-box}
-.storyArt .banner{transform-origin:225px 38px;animation:cloth 2s ease-in-out infinite}
-.storyArt .ember{animation:lampFlicker 1.7s infinite;transform-origin:center;transform-box:fill-box}
-.storyArt .reach{transform-origin:12px -23px;transition:transform 1s}
-[data-actor=hero] .actorHero .reach,[data-actor=other] .actorGuest .reach{transform:rotate(-3deg)}
-.together .storyArt .reach,.conversation:has(.holding) .reach{transform:rotate(0deg) scaleX(1.16)}
-.together .storyArt{transition:top 1s;top:5%}
-@keyframes cloth{50%{transform:skewY(5deg) scaleX(.93)}}
-@keyframes storyNod{50%{transform:rotate(3deg)}}
 .helpUp{display:inline-block;margin-top:8px;border:1px solid #efba78;background:#80261b;color:#fff2cf;padding:10px 22px;border-radius:5px;font-size:16px;touch-action:none;user-select:none;-webkit-touch-callout:none}
 .helpUp.holding{background:linear-gradient(#b74a26,#b74a26) left/0 100% no-repeat #80261b;animation:holdProgress .9s linear forwards}
 @keyframes holdProgress{to{background-size:100% 100%}}
-@media(max-height:475px){.storyArt{top:5%;height:40%}.conversation .caption{bottom:5%}.caption strong{margin:2px}.conversation .caption p{margin-bottom:6px}}
-@media(prefers-reduced-motion:reduce){.storyArt *,.conversation .storyArt{animation:none!important;transition:none!important}}
-svg.storyArt{fill:#211b19;stroke:none;overflow:visible}
-[data-site="7"]:has(.helpUp) .storyArt{height:34%}
-.conversation .helpUp:disabled{opacity:1;color:#fff2cf;background:#692016}
-dialog.conversation[open]{z-index:60;pointer-events:none;background:linear-gradient(transparent 35%,#110b06bf 82%,#100904eb)}
-.conversation button{pointer-events:auto}
-.conversation .storyArt{height:36%;top:auto;bottom:39%;filter:drop-shadow(0 3px 6px #170c07a8)}
-.conversation[data-actor=hero] .actorGuest,.conversation[data-actor=other] .actorHero{opacity:.74}
-@media(max-height:475px){.conversation .storyArt{height:32%;bottom:44%}.conversation:has(.helpUp) .storyArt{bottom:56%}}
+
+.conversation .caption{bottom:max(7%,calc(var(--safeB) + 10px));width:90%;left:5%}
+.conversation .caption small{display:block;opacity:.8;font-size:12px;letter-spacing:.14em}
+.conversation .caption strong{display:flex;align-items:center;justify-content:center;gap:12px}
+.conversation .caption strong::before,.conversation .caption strong::after{content:"";width:42px;height:1px;background:linear-gradient(90deg,transparent,#eabe79)}
+.conversation .caption strong::after{transform:rotate(180deg)}
+@media(max-height:475px){.conversation .caption{bottom:max(5%,var(--safeB))}.caption strong{margin:3px}.conversation .caption p{margin-bottom:9px}}

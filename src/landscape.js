@@ -76,9 +76,11 @@ function syncScenery(speaking){
   bed.gain.value=.14;src.buffer=fieldNoise;src.loop=true
   src.connect(fieldFilter).connect(bed).connect(fieldPan);src.start()
  }
- fieldMix.gain.setTargetAtTime(enabled?(speaking?.22:.39):0,ac.currentTime,.12)
- clearTimeout(fieldClock)
- if(enabled)fieldClock=setTimeout(soundDetail,520)
+ fieldMix.gain.setTargetAtTime(enabled ? (encounter ? .34 : speaking ? .22 : .39) : 0,ac.currentTime,.12)
+ if(!enabled||fieldClock?.scene!==sceneFx){
+  clearTimeout(fieldClock?.timer)
+  fieldClock=enabled?{scene:sceneFx,timer:setTimeout(soundDetail,520)}:null
+ }
 }
 function detailHit(hz,level,length,delay=0,noise=false){
  if(!fieldPan)return
@@ -122,5 +124,5 @@ function soundDetail(){
   detailHit(sound==='step'?1450:280,.27,.36,d,true)
   detailHit(99+n*3,.088,.19,d)
  }
- fieldClock=setTimeout(soundDetail,({ring:9600,drip:370,fire:900,step:3000,hoof:2450,paper:5500,bird:5600}[sound]||1900)+rnd*750)
+ fieldClock.timer=setTimeout(soundDetail,({ring:9600,drip:370,fire:900,step:3000,hoof:2450,paper:5500,bird:5600}[sound]||1900)+rnd*750)
 }
