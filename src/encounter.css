@@ -21,3 +21,6 @@ body:has(.conversation[open]) :is(#top,#ui){visibility:hidden}
 .conversation .caption strong::before,.conversation .caption strong::after{content:"";width:42px;height:1px;background:linear-gradient(90deg,transparent,#eabe79)}
 .conversation .caption strong::after{transform:rotate(180deg)}
 @media(max-height:475px){.conversation .caption{bottom:max(5%,var(--safeB))}.caption strong{margin:3px}.conversation .caption p{margin-bottom:9px}}
+
+dialog.conversation[open]{pointer-events:none;z-index:60}
+.conversation button{pointer-events:auto}

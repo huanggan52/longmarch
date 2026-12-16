@@ -26,9 +26,11 @@ function converse(site,quick=false,after=null,player=null){
  document.body.append(box)
  box.show()
  box.querySelector('.skipScene').focus({preventScroll:true})
+ const stopPan=panDuringTalk(n)
  let timer,serial=0
  function stop(advance=true){
   if(scene!==encounter)return
+  stopPan()
   encounter=null
   serial++
   clearTimeout(timer)
@@ -63,7 +65,7 @@ function converse(site,quick=false,after=null,player=null){
    if(last&&n===16&&!quick&&!touring)return offerHand(box,()=>stop())
    if(last&&n===26&&(!muted||touring))doorSound()
    if(last&&n===5){box.querySelector('.caption').hidden=true}
-   timer=setTimeout(()=>speak(j+1),last&&n===5?3000:last?850:site===1||site===8?760:site===7||site===6?260:440)
+   timer=setTimeout(()=>speak(j+1),last&&n===5?3000:last?850:n===0&&j===1?240:site===1||site===8?760:site===7||site===6?260:440)
   }
   if(!quick&&!touring&&muted){timer=setTimeout(finished,duration);return}
   soundTrack.src=url
@@ -102,4 +104,35 @@ function offerHand(box,complete){
  hand.oncontextmenu=e=>e.preventDefault()
  hand.onclick=e=>{if(e.detail===0)start()}
  hand.focus({preventScroll:true})
+}
+
+// Move gently until the player takes control. Keep their final view.
+function panDuringTalk(n){
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+ let frame,last=performance.now(),elapsed=0
+ const direction=n%2?-1:1
+ function cancel(){
+  cancelAnimationFrame(frame)
+  world.removeEventListener('pointerdown',cancel)
+  world.removeEventListener('wheel',cancel)
+  window.removeEventListener('keydown',key)
+ }
+ function key(e){if(e.key.startsWith('Arrow'))cancel()}
+ function tick(now){
+  if(sensor||session||drag||reduced.matches)return cancel()
+  const dt=Math.min(65,now-last)
+  last=now
+  if(ready&&!document.hidden){
+   elapsed+=dt
+   yaw=normal(yaw+direction*dt*.000024*Math.min(1,elapsed/850)/zoom)
+   paint()
+  }
+  if(elapsed<17500)frame=requestAnimationFrame(tick)
+  else cancel()
+ }
+ world.addEventListener('pointerdown',cancel)
+ world.addEventListener('wheel',cancel)
+ window.addEventListener('keydown',key)
+ frame=requestAnimationFrame(tick)
+ return cancel
 }
