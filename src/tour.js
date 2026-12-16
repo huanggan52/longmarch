@@ -44,7 +44,8 @@ function guideAudio(){
  a.onended=()=>{
   if(tourAudio!==a)return
   if(session||document.querySelector('dialog[open]'))return afterTalk()
-  converse(touring.site,false,afterTalk,a)
+  const n=touring.n,site=touring.site
+  nextTimer=setTimeout(()=>{if(tourAudio===a&&touring?.n===n)converse(site,false,afterTalk,a)},520)
  }
  function afterTalk(){
   if(tourAudio!==a)return
@@ -106,7 +107,7 @@ function goView(n){
  <div class="stepLine"><button onclick="goView(${n-1})" class="prevScene" ${n?'':'disabled'}>${icon('back')} 上一景</button><span>${pad(n+1)} <small>/ ${exhibits360.length}</small></span>
  <button class="nextScene" onclick="${last?'tourClosePage()':'goView('+(n+1)+')'}">${last?'走进尾声':exhibits360[n+1].site===s?'下一景':'前往'+chapters[s+1].place} ${icon('arrow')}</button></div>
  </section></div>
- <div class="tourFoot">拖动环视　·　场景复原示意　·　合成讲解</div>`
+ <div class="tourFoot">拖动环视</div>`
  loadScene(v.picture)
  guideAudio()
 }
@@ -139,7 +140,7 @@ function tourDetails(){
  ${s===1?'<div class="tourNumbers"><b>于都出发　约 8.6 万人</b><i></i><b>湘江战役后　3 万余人</b><i></i></div>':''}
  <div class="teach"><b>放回历史中看　</b>${chapters[s].fact}</div>
  ${poem?.length?`<details><summary>沿途配读　·　毛泽东诗词</summary>${poem.map(p=>'<h3>'+p.poem+'</h3><p>'+p.lines.join('<br>')+'</p>').join('')}<small>${poemSource}</small></details>`:''}
- <p class="footnote">${source}<br>画面为原创教学示意，非历史照片或文物原件。</p>
+ <p class="footnote">${source}</p>
  ${filmLink(s)}<div class="row"><button class="minor" onclick="tourMap()">路线图</button>${mainBtn('继续环视','dlg.close()')}</div>`,true)
 }
 function tourPoster(g,text,block,btn){

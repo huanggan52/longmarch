@@ -24,3 +24,14 @@ body:has(.conversation[open]) :is(#top,#ui){visibility:hidden}
 
 dialog.conversation[open]{pointer-events:none;z-index:60}
 .conversation button{pointer-events:auto}
+.riverAction{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);z-index:3;pointer-events:auto;border:1px solid #f7ddadbd;border-radius:50%;width:112px;height:112px;color:#fff2cd;background:radial-gradient(circle,#8e5c278c,#26180cd9 72%);box-shadow:0 0 0 7px #ecd39c28,0 0 30px #ffd17c75;font:600 15px/1.4 system-ui;touch-action:none;user-select:none;-webkit-user-select:none}
+.riverAction.holding{box-shadow:0 0 0 7px #ecd39c66,0 0 54px #ffd17c;scale:1.1}
+.riverLit::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 28% 33% at 52% 54%,#ffe7ae67,transparent 76%);animation:lampSweep 1.8s ease-out forwards}
+.riverLit .caption{z-index:2}
+.riverBeam{position:absolute;top:43%;left:50%;width:min(48vw,380px);height:4px;z-index:2;pointer-events:none;transform:translateX(-50%) rotate(6deg);transform-origin:left;background:linear-gradient(90deg,#fff2c9,#fbd173a8,transparent);filter:blur(5px);animation:beamSweep 2s ease-out forwards}
+.riverCue{position:absolute;top:29%;left:50%;z-index:3;transform:translateX(-50%);color:#fff0c8;text-shadow:0 2px 6px #160d06;font:600 16px system-ui;animation:cueFade 2s ease-out forwards;pointer-events:none}
+@keyframes lampSweep{0%{opacity:0;transform:translateY(0) scale(.7)}24%{opacity:1}100%{opacity:.62;transform:translateY(8vh) scale(1.3)}}
+@keyframes beamSweep{0%{opacity:0;rotate:-8deg}30%{opacity:.8}100%{opacity:0;rotate:13deg;transform:translateX(-50%) translateY(7vh)}}
+@keyframes cueFade{0%,70%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.riverLit::before,.riverBeam,.riverCue{animation:none!important}}
+@media(max-width:600px){.riverAction{top:39%;width:86px;height:86px;padding:9px;font-size:13px}.riverCue{top:26%;font-size:14px}}

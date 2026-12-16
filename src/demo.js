@@ -59,7 +59,7 @@ function demoSpeak(){
   }
  }
  demoAudio=a
- a.onended=()=>{if(presenting&&!demoPaused&&token===demoToken){converse(demoIndex,true,null,a)}}
+ a.onended=()=>{if(presenting&&!demoPaused&&token===demoToken){const index=demoIndex;setTimeout(()=>{if(presenting&&!demoPaused&&token===demoToken&&demoIndex===index)converse(index,true,null,a)},520)}}
  playSpeech(a).catch(()=>{if(token===demoToken){demoPaused=true;demoControls();notify('请点播放按钮继续讲解')}})
 }
 function demoControls(){

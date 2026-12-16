@@ -5,7 +5,7 @@ const equipment=[
  ['识字本','随行认字','遵义和哈达铺失误少扣 5 点，拼残报时额外复原两片。',[3,9]]
 ]
 const memories=[
- [0,'河边那盏灯','同行者 · 情境创作','一盏灯来回照，先让别人看清脚下，自己也能借光看清前路。',14],
+ [0,'河边那盏灯','同行者','一盏灯来回照，先让别人看清脚下，自己也能借光看清前路。',14],
  [5,'等着过江的人','陈昌奉 · 金沙江','他在回忆中写到，自己起先忙着烧水，被提醒后才找到木板。江边没有桌子，一块门板便成了办公桌。',15],
  [7,'班长的位置','胡长保 · 大渡河之后','胡长保是陈昌奉所在警卫班的班长。行军中遭遇空袭后，卫生员钟福昌赶来救护。班长牺牲后，陈昌奉递上夹被，毛泽东为他盖上。',16],
  [10,'山顶前的几步','曾先基、钟福昌 · 六盘山','陈昌奉因虚弱和寒冷倒下。毛泽东让警卫员曾先基去找卫生员钟福昌。陈昌奉醒来时，曾先基端着水，身上多了一件皮大衣。',17]
@@ -72,7 +72,7 @@ function embark(){
  if(muted&&!openedSound)sound()
  if(state.started)return play()
  const marker=$('intro')
- marker.innerHTML=`<div class="introwall" style="background-image:url(${assets.preview[0]})"></div><div class="introcopy"><span>一九三四年十月　·　江西于都</span><h2>那一年，我十九岁。</h2><p>临走时，背上两床毯子。<br>我不知道，这一走，就是两万五千里。</p><small>陈昌奉视角　·　情境创作　·　合成旁白</small></div><button onclick="packing()">跳过序章　→</button>`
+ marker.innerHTML=`<div class="introwall" style="background-image:url(${assets.preview[0]})"></div><div class="introcopy"><span>一九三四年十月　·　江西于都</span><h2>那一年，我十九岁。</h2><p>临走时，背上两床毯子。<br>我不知道，这一走，就是两万五千里。</p></div><button onclick="packing()">跳过序章　→</button>`
  marker.showModal();marker.oncancel=e=>{e.preventDefault();packing()}
  syncScore();atmosphere(0);readAloud(0);clearTimeout(openingTimer)
  if(rec){
@@ -119,7 +119,7 @@ function moment(j){
  exhibit(who,title,
  `<div class="sceneplate" style="background-image:url(${assets.preview[i]})"><button onclick="voiceAgain(${id})">▷　听这段往事</button></div>`,
  `<p>${readings[id]}</p><div class="fact">${detail}</div>
- <div class="footnote">第一人称旁白为文学改写，由合成声音朗读。${i?'<a href="'+mainSource+'" target="_blank" rel="noopener noreferrer">查看陈昌奉回忆原文 ↗</a>':''}</div>`,
+ <div class="footnote">${i?'<a href="'+mainSource+'" target="_blank" rel="noopener noreferrer">查看陈昌奉回忆原文 ↗</a>':''}</div>`,
  `<button onclick="supplies()">查看行囊</button>${mainBtn('继续行军','dlg.close()')}`)
  readAloud(id)
 }
@@ -130,7 +130,7 @@ function sceneLinks(i){
 function museum(){
  modal('长征行记 · 数字展厅','沿途见证',`<div class="exhibits">${today.map(([i,n,,a],k)=>`<button onclick="compareAt(${k})" style="background-image:linear-gradient(#15121211,#151515d9),url(${assets.now[k]})"><b>${chapters[i].place}</b>今昔对照　↗</button>`).join('')}</div>
  <div class="row"><button class="minor" onclick="objects()">行军物件</button><button class="minor" onclick="lookup()">史料问答</button><button class="minor" onclick="classroom(0)">课堂讨论</button></div>
- <button class="freestyle" onclick="arcade()">附加互动 · 分站体验 →</button><details><summary>创作说明与授权</summary><p>对照照片来自维基共享资源，各图作者、原图与许可在对照页标明。实景照片已缩放并转为 WebP。全景画和三维模型均为示意。中文版旁白由 Qwen3-TTS 的 Ryan 与 Uncle_Fu 音色合成，非当事人录音。实时三维使用 Three.js r160。</p><pre>${assets.threelicense}</pre></details>`,true)
+ <button class="freestyle" onclick="arcade()">附加互动 · 分站体验 →</button><details><summary>创作说明与授权</summary><p>对照照片来自维基共享资源，各图作者、原图与许可在对照页标明。实景照片已缩放并转为 WebP。实时三维使用 Three.js r160。</p><pre>${assets.threelicense}</pre></details>`,true)
  dlg.classList.add('museumPage')
 }
 function compareAt(k){
@@ -138,7 +138,7 @@ function compareAt(k){
  exhibit('今昔对照 · 左右拖动分界线',n,
  `<div class="compare" style="--cut:50%">
  <div class="nowView"><img alt="${n}" src="${assets.now[k]}"><b>${date} 年实景</b></div>
- <div class="pastView"><img alt="原创场景示意图" src="${assets.preview[i]}"><b>长征场景画</b></div>
+ <div class="pastView"><img alt="长征场景" src="${assets.preview[i]}"><b>长征场景画</b></div>
  <input type="range" min="0" max="100" value="50" aria-label="调整今昔对照" oninput="this.parentElement.style.setProperty('--cut',this.value+'%')"></div>`,
  `<p>${prompt}</p><details class="photoCredit"><summary>摄影 © ${author} · 图片来源与许可</summary>
  两幅图取景角度不同。<a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(url)}" target="_blank" rel="noreferrer">原图</a>　<a href="https://creativecommons.org/licenses/by-sa/${v}/" target="_blank" rel="noreferrer">CC BY-SA ${v}</a>，缩放、转码与显示裁切，图片沿用原许可。</details>`,
@@ -154,8 +154,8 @@ function objects(i=0){
  ['水缸','六盘山上的一碗水和一件大衣，帮助陈昌奉缓过劲来。游戏把这段记忆改编成了倒水的挑战。',10,'六盘山的雨']
  ]
  const [name,desc,id,caption]=exhibits[i]
- exhibit('物件与故事 · 场景示意',name,
- `<div id="modelspace"><div class="sceneplate" style="background-image:url(${assets.preview[id]})"><span>${caption}</span></div></div><label class="spin">拖动旋转 · 教学模型　近 <input type="range" id="zoomObject" min="31" max="72" value="47"> 远</label>`,
+ exhibit('物件与故事',name,
+ `<div id="modelspace"><div class="sceneplate" style="background-image:url(${assets.preview[id]})"><span>${caption}</span></div></div><label class="spin">拖动旋转　近 <input type="range" id="zoomObject" min="31" max="72" value="47"> 远</label>`,
  `<p>${desc}</p>
  <div class="objects">${exhibits.map(([n],j)=>`<button class="${j===i?'chosen':''}" onclick="objects(${j})" aria-pressed="${j===i}">${n}</button>`).join('')}</div>`,
  `<button onclick="museum()">回到展厅</button><button onclick="route(${id})">查看本站史料 →</button>`)

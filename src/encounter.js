@@ -19,7 +19,7 @@ function converse(site,quick=false,after=null,player=null){
   previous.pause()
  }
  box.className='conversation'
- box.innerHTML=`<div class="caption"><small>情境创作　·　${chapters[site].place}</small>
+ box.innerHTML=`<div class="caption"><small>${chapters[site].place}</small>
  <strong></strong><p aria-live="polite"></p><div class="lineCount"></div></div>
  <button class="skipScene">跳过 ›</button>`
  box.dataset.site=site
@@ -31,6 +31,7 @@ function converse(site,quick=false,after=null,player=null){
  function stop(advance=true){
   if(scene!==encounter)return
   stopPan()
+  scene.cancelLantern?.()
   encounter=null
   serial++
   clearTimeout(timer)
@@ -63,9 +64,19 @@ function converse(site,quick=false,after=null,player=null){
    soundTrack.pause()
    const last=j===lines.length-1
    if(last&&n===16&&!quick&&!touring)return offerHand(box,()=>stop())
+   if(n===1&&j===1&&!quick&&!touring){
+    const turn=serial
+    timer=setTimeout(()=>speak(j+1),4300)
+    offerLantern(box,()=>{
+     if(serial!==turn)return
+     clearTimeout(timer)
+     timer=setTimeout(()=>speak(j+1),2100)
+    })
+    return
+   }
    if(last&&n===26&&(!muted||touring))doorSound()
    if(last&&n===5){box.querySelector('.caption').hidden=true}
-   timer=setTimeout(()=>speak(j+1),last&&n===5?3000:last?850:n===0&&j===1?240:site===1||site===8?760:site===7||site===6?260:440)
+   timer=setTimeout(()=>speak(j+1),last&&n===5?3000:last?1050:n===0&&j===1?240:site===1||site===8?1050:site===7||site===6?550:750)
   }
   if(!quick&&!touring&&muted){timer=setTimeout(finished,duration);return}
   soundTrack.src=url
@@ -76,7 +87,7 @@ function converse(site,quick=false,after=null,player=null){
    timer=setTimeout(finished,duration)
   }
   soundTrack.onerror=fallback
-  timer=setTimeout(finished,Math.max(15000,duration*2))
+  timer=setTimeout(finished,Math.max(30000,duration*2.5))
   playSpeech(soundTrack).catch(fallback)
  }
  if(n===0&&(!muted||touring))doorSound()
@@ -135,4 +146,39 @@ function panDuringTalk(n){
  window.addEventListener('keydown',key)
  frame=requestAnimationFrame(tick)
  return cancel
+}
+
+function offerLantern(box,lifted){
+ const control=document.createElement('button')
+ control.className='riverAction'
+ control.textContent='长按举灯照路'
+ control.setAttribute('aria-label','长按举灯，为后面的队伍照亮河面')
+ box.append(control)
+ let timer,done=false
+ function cancel(){if(!done){clearTimeout(timer);control.classList.remove('holding')}}
+ function start(e){
+  if(done)return
+  e?.preventDefault()
+  control.classList.add('holding')
+  timer=setTimeout(()=>{
+   done=true
+   control.remove()
+   box.classList.add('riverLit')
+   const light=document.createElement('i')
+   light.className='riverBeam'
+   light.setAttribute('aria-hidden','true')
+   box.append(light)
+   const label=document.createElement('div')
+   label.className='riverCue'
+   label.setAttribute('role','status')
+   label.textContent='灯光照亮了河面'
+   box.append(label)
+   lifted()
+  },720)
+ }
+ control.onpointerdown=e=>{control.setPointerCapture(e.pointerId);start(e)}
+ control.onpointerup=control.onpointercancel=cancel
+ control.oncontextmenu=e=>e.preventDefault()
+ control.onclick=e=>{if(e.detail===0)start(e)}
+ if(encounter)encounter.cancelLantern=cancel
 }

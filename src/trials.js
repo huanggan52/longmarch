@@ -126,7 +126,7 @@ function dates(m){
     m.s++;feedback(m,'踏上了另一岸')
    })
   })
-  dataLabel(m,'过河 '+m.s+' / 4','按日期重排行程 · 渡口为示意')
+  dataLabel(m,'过河 '+m.s+' / 4','按日期重排行程')
   if(m.s===4)win(m)
  }}
 }
@@ -377,7 +377,7 @@ function letter(m){
   txt(g,text<0?'乡亲们，见字如面……':lines[text],33,291,26,ink,'serif','left')
   const memo=ensureBadges().map((a,j)=>a?prizes[j]:'').filter(Boolean).slice(-5).join(' · ')
   txt(g,m.practice?'于都至吴起镇　·　自由试玩':'沿途印记　'+(memo||'于都至吴起镇'),32,362,20,ink,'serif','left')
-  txt(g,'《重走长征路》互动纪念卡　·　情境创作',32,402,17,'#815736','serif','left')
+  txt(g,'《重走长征路》互动纪念卡',32,402,17,'#815736','serif','left')
   if(stamp){
    g.save();g.translate(671,373);g.rotate(-.12)
    rect(g,-65,-34,130,68,'#b32d15',4);rect(g,-60,-29,120,58,'transparent',3,ivory)

@@ -7,7 +7,8 @@ import torch
 from qwen_tts import Qwen3TTSModel
 
 def scripts():
-    for i,text in enumerate(json.loads(Path('src/brief.json').read_text())):
+    brief=json.loads(Path('src/brief.json').read_text())
+    for i,text in enumerate(brief):
         yield f'tour/story{i}',text
     for i,text in enumerate(ast.literal_eval(Path('src/voices.js').read_text().split('=',1)[1])):
         if i>=18:
