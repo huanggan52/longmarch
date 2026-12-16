@@ -32,7 +32,7 @@ function walkScene(){
   loadScene(v.picture,()=>{
    if(!needsViews()||currentView()!==v||reviewing!==null||touring||!playing)return
    if(b)b.disabled=false
-   if(!session&&!muted&&!dlg.open&&!riverBox.open)readAloudGuide(v.n)
+   if(!encounter&&!session&&!muted&&!dlg.open&&!riverBox.open)readAloudGuide(v.n)
   })
  }else{
   loadScene(state.i,undefined,assets.trace[state.i])
@@ -44,7 +44,7 @@ function readAloudGuide(n){
  silence()
  const a=rec=new Audio(assets.guide[n])
  a.volume=.91
- playSpeech(a).catch(()=>{if(a===rec)notify('点击讲解按钮可重听')})
+ playSpeech(a).catch(()=>{if(a===rec&&!encounter)notify('点击讲解按钮可重听')})
 }
 function confirmView(){
  if(!ready||!needsViews()||presenting||touring||reviewing!==null||!playing)return
@@ -99,7 +99,7 @@ function stationPanel(){
  const i=state.i,v=currentView()
  return `<div class="location"><div>${pad(i+1)} <small>/ 12</small>　${chapters[i].place} · 本站全景</div><h2>${v.title}</h2><span>${tourDates[v.picture]||chapters[i].date}</span></div>
  ${controls()}
- <div class="narrative"><div class="reading"><div class="speaker">${star}${v.place}<div class="extras"><button onclick="readAloudGuide(${v.n})">▷ 讲解</button></div></div>
+ <div class="narrative"><div class="reading"><div class="speaker">${star}${v.place}<div class="extras">${conversationButton(i)}<button onclick="readAloudGuide(${v.n})">▷ 讲解</button></div></div>
  <p>${v.story}</p></div>
  <div class="task">${stepLine()}<div class="primaryTask">${mainBtn(stepName(),'stationAction()')}</div></div></div>`
 }

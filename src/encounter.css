@@ -1,0 +1,12 @@
+dialog.conversation{position:fixed;inset:0;margin:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;outline:none;border:0;background:linear-gradient(#120e0b70,transparent 30%,#130c0833 48%,#0f0906f7);color:#fff4da;box-shadow:none;overflow:hidden}
+.conversation::backdrop{backdrop-filter:none;background:#130b0630}
+.conversation .caption{position:absolute;bottom:max(7%,var(--safeB));left:10%;width:80%;text-align:center;text-shadow:0 2px 5px #000}
+.caption strong{display:block;font:clamp(24px,5vh,46px) brush,serif;color:#ffc27c;margin:6px}
+.conversation[data-actor=hero] strong{color:#ffdfac}
+.caption small{font:14px system-ui;letter-spacing:.16em}
+.conversation .caption p{font:600 clamp(17px,3.3vh,29px)/1.5 var(--serif);color:#fff4da;margin:4px auto 15px;max-width:32em}
+.lineCount{display:flex;justify-content:center;gap:6px}
+.lineCount i{width:27px;height:3px;background:#ffdea854}
+.lineCount .now{background:#ffd399}
+.conversation .skipScene{position:absolute;top:max(12px,var(--safeT));right:max(4%,var(--safeR));padding:9px 18px;border:1px solid #ffdfac77;background:#19100ac9;color:#fff0cd;border-radius:5px}
+.extras .voices{background:#892a1d;color:#fff3ce;white-space:nowrap}

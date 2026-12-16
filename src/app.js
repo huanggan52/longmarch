@@ -231,6 +231,7 @@ home()
 
 // A shared demo link starts a self-contained practice session.
 function visitDemo(){
+ encounter?.stop(false)
  if(session)return
  if(presenting)demoExit()
  if(touring)leaveTour()

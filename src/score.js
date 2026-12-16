@@ -65,10 +65,10 @@ function fadeCue(seconds){
 function syncScore(){
  if(!ac)return
  const next=cueForPage(),t=ac.currentTime
- const speaking=[rec,tourAudio,demoAudio,finalVoice].some(a=>a&&!a.paused&&!a.ended)
+ const speaking=!!encounter||[rec,tourAudio,demoAudio,finalVoice].some(a=>a&&!a.paused&&!a.ended)
  const effectsMuted=document.hidden||muted||touring||presenting
  const effectsVolume=speaking ? .35 : .62
- const scoreVolume=speaking ? .2 : .46
+ const scoreVolume=encounter?.site===1?0:speaking ? .2 : .46
  music.gain.setTargetAtTime(effectsMuted?0:effectsVolume,t,.055)
  scoreMix.gain.setTargetAtTime(scoreVolume,t,speaking ? .055 : .45)
  if(pendingCue?.name===next)return
