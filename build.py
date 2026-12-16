@@ -59,4 +59,4 @@ if(navigator.maxTouchPoints && (matchMedia('(pointer:coarse)').matches || /iPhon
 </script>""",1)
  html=html.rsplit('</body>',1)[0]
  html+='</template><script>'+read('phone.js').replace('__title__',assets['title'])+'\n</script></body></html>'
-(out/'index.html').write_text(html)
+(out/'index.html').write_text(html.replace('__VERSION__',(root/'VERSION').read_text().strip()))

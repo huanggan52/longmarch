@@ -3,7 +3,7 @@
 function setupLandscape(template){
  const gate=document.createElement('section')
  gate.id='phoneGate'
- gate.innerHTML=`<div class="gateCopy">
+ gate.innerHTML=`<small class="edition">__VERSION__</small><div class="gateCopy">
   <div class="years">1934　★　1935</div>
   <img alt="重走长征路" src="__title__">
   <p>请横拿手机，点击下方按钮</p>

@@ -58,7 +58,7 @@ function tools(){
  '<div class="brand">'+logo+'<b>长征行记</b></div>')+
  '<nav>'+(playing?'<button class="kit" onclick="supplies()">行囊</button>'+roundBtn('行军路线','map','route()'):'<button class="gallery" onclick="museum()">展厅</button>')+
  '<button class="source" title="史料与说明" aria-label="史料与说明" onclick="info()">'+icon('book')+'<span>史料与说明</span></button>'+
- roundBtn(muted?'开启声音':'关闭声音',muted?'muted':'audio','sound()')+fullButton()+'</nav>'
+ roundBtn(muted?'开启声音':'关闭声音',muted?'muted':'audio','sound()')+fullButton()+(playing?'':'<small class="edition">__VERSION__</small>')+'</nav>'
 }
 function mainBtn(text,fn){return '<button class="cta" onclick="'+fn+'">'+text+icon('arrow')+'</button>'}
 function trail(){
@@ -69,7 +69,7 @@ function home(){
  silence();stopAir();$('weather').innerHTML=''
  reviewing=null;dlg.close();playing=false;ready=false;sensor=false;document.body.className='cover';tools();syncScore()
  $('ui').innerHTML='<div class="hero"><div class="dates"><i></i>1934 <s></s> 1935<i></i></div>'+
- '<h1><img alt="重走长征路" src="'+assets.title+'"><em>长征<br>纪行</em></h1>'+
+ '<h1><img alt="重走长征路" src="'+assets.title+'"><em>长征<br>行记</em></h1>'+
  '<p>十二站，三十九幅全景。沿着中央红军的足迹，从于都到陕北。</p>'+
  '<div class="actions"><button class="cta character" onclick="embark()">'+(state.stage==='end'?'查看结局':state.started?'继续行军':'互动行军')+'<small>看全景 · 寻迹 · 抉择</small></button><button class="ghost quick" onclick="demoStart()">快速模式<small>十二站连播 · 免答题</small></button></div>'+
  '<div class="secondary"><button class="guideEntry" onclick="enterTour()">'+icon('view')+'全景导览</button><button class="routeEntry" onclick="route()">'+icon('map')+'行军路线</button><button class="verseEntry" onclick="selection()">诗词里的长征</button></div>'+
