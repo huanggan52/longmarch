@@ -31,16 +31,15 @@ function cueForPage(){
  if(document.hidden)return null
  if(dlg.open&&dlg.classList.contains('finalPage')){
   const musicEnabled=presenting||touring||!playing?guideMusic:!muted
-  return musicEnabled&&finalVoice&&!finalVoice.paused?'end':null
+  return musicEnabled?'end':null
  }
  if(lesson?.reel&&!guideMusic)return null
  if(presenting&&!lesson)return !demoPaused&&guideMusic?viewCue(demoReel[demoIndex]):null
- if(touring)return narratorOn&&guideMusic?viewCue(touring):null
+ if(touring)return guideMusic?viewCue(touring):null
  if(muted)return null
  if(lesson){
   const f=campaign[lesson.i].steps[lesson.n]
-  if(f.voice===20)return null // Leave the pauses between the names entirely unscored.
-  if(f.quiet||f.voice===32)return 'names'
+  if(f.quiet||f.voice===20||f.voice===32)return 'names'
   if(f.voice===25||f.voice===26)return 'loushan'
   return stationCues[lesson.i]
  }

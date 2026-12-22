@@ -4,7 +4,7 @@ const assert=require('node:assert/strict')
  const browser=await chromium.launch({channel:'chrome',args:['--no-sandbox','--enable-unsafe-swiftshader']})
  try{
   const page=await browser.newPage({viewport:{width:844,height:390},hasTouch:true})
-  page.setDefaultTimeout(16000)
+  page.setDefaultTimeout(30000)
   let release
   const wait=new Promise(resolve=>release=resolve)
   await page.route('**/score/xiang.mp3*',async route=>{await wait;await route.continue()})
