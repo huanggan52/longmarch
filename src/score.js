@@ -8,6 +8,7 @@ function startAudio(){
  try{
   if(!ac){
    ac=new AudioContext()
+   ac.addEventListener('statechange',resumeScore)
    music=ac.createGain()
    music.gain.value=0
    music.connect(ac.destination)
@@ -19,6 +20,13 @@ function startAudio(){
   return true
  }catch{return false}
 }
+// Some mobile browsers suspend Web Audio when the speech element ends.
+function resumeScore(){
+ if(!ac||!['suspended','interrupted'].includes(ac.state)||!cueForPage())return
+ ac.resume().catch(()=>{})
+}
+document.addEventListener('pointerdown',resumeScore)
+window.addEventListener('pageshow',resumeScore)
 function playSpeech(a){
  startAudio()
  if(!watchedVoices.has(a)){
@@ -64,13 +72,14 @@ function fadeCue(seconds){
 function syncScore(){
  if(!ac)return
  const next=cueForPage(),t=ac.currentTime
+ if(next)resumeScore()
  const speaking=!!encounter||[rec,tourAudio,demoAudio,finalVoice].some(a=>a&&!a.paused&&!a.ended)
  syncScenery(speaking)
  const effectsMuted=document.hidden||muted||touring||presenting
  const effectsVolume=speaking ? .35 : .62
- const scoreVolume=encounter ? (encounter.site===1 ? .18 : .29) : speaking ? .2 : .46
+ const scoreVolume=encounter ? (encounter.site===1 ? .18 : .29) : speaking ? .2 : .51
  music.gain.setTargetAtTime(effectsMuted?0:effectsVolume,t,.055)
- scoreMix.gain.setTargetAtTime(scoreVolume,t,speaking ? .055 : .45)
+ scoreMix.gain.setTargetAtTime(scoreVolume,t,speaking ? .055 : .22)
  if(pendingCue?.name===next)return
  if(pendingCue){pendingCue.controller.abort();pendingCue=null}
  if(activeCue?.name===next)return
