@@ -85,7 +85,7 @@ function goView(n){
  if(!v)return
  dlg.close();tourStop();stopAir();silence()
  const s=v.site,group=atSite(s),last=n===exhibits360.length-1
- touring=v;playing=true;document.body.className='game touring'
+ touring=v;playing=true;document.body.className='game touring'+(inStory?' story':'')
  $('weather').innerHTML=''
  if(['blizzard','camp',7,10,1,'east'].includes(v.picture))weather(v.picture==='camp'?10:s)
  tourBar()
@@ -112,6 +112,7 @@ function goView(n){
  <button class="nextScene" onclick="${last?'tourClosePage()':'goView('+(n+1)+')'}">${last?'走进尾声':exhibits360[n+1].site===s?'下一景':'前往'+chapters[s+1].place} ${icon('arrow')}</button></div>
  </section></div>
  <div class="tourFoot">拖动环视</div>`
+ if(inStory)storyScene(v)
  loadScene(v.picture)
  guideAudio()
 }
@@ -121,6 +122,7 @@ function tourClosePage(){
  finalPage('tour',voiced)
 }
 function tourCatalogue(){
+ if(inStory)return storyIndex()
  pauseGuide()
  modal('十二站　·　二十七幅全景','全景目录',`<div class="sceneMenu">${chapters.map((ch,i)=>`<section><h3>${pad(i+1)}　${ch.place}　<small>${tourLabels[i]}</small></h3><div class="viewSet">${atSite(i).map(tourThumb).join('')}</div></section>`).join('')}</div>`,true)
  dlg.classList.add('panMenu')

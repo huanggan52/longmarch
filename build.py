@@ -50,9 +50,10 @@ for row in assets['tour']:
 assets['guide']=[data(f'tour/story{i}.mp3') for i in range(len(assets['tour']))]
 css+='\n'+read('tour.css')+'\n'+read('chishui.css').replace('__chishui__',data('chishui.webp'))
 css+='\n'+read('feedback.css')+'\n'+read('screen.css').replace('__gateCover__',data('cover.webp'))+'\n'+read('progress.css')+'\n'+read('folio.css')
+css+='\n'+read('journey.css')
 assets['title']=data('title.webp')
 assets['license']=(root/'art/OFL.txt').read_text()
-code='\n'.join(read(f+'.js') for f in ['three.min','depth','voices','encounter','landscape','living','story','panorama','videos','atlas','field','trials','chronicle','folio','tour','learning','screen','feedback','progress','demo','score','chishui','app'])
+code='\n'.join(read(f+'.js') for f in ['three.min','depth','voices','encounter','landscape','living','story','panorama','videos','atlas','field','trials','chronicle','folio','tour','learning','screen','feedback','progress','demo','score','chishui','journey','app'])
 html=read('base.html').replace('/*CSS*/',css).replace('/*CODE*/',code).replace('/*ASSETS*/',json.dumps(assets))
 if web:
  # Keep the same HTML payload for desktop and mobile without a second network request.
