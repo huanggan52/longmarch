@@ -2,6 +2,12 @@
 let encounter=null
 // One panorama per station, shared by the walk, tour and quick reel.
 const dialogueStops=new Set([1,3,7,9,11,12,14,16,18,20,23,25])
+// Leave room for a breath after the snowfield and the final arrival.
+function replyDelay(n){
+ if([3,12,14,18,20].includes(n))return 320
+ if([16,25].includes(n))return 830
+ return n===1?420:560
+}
 function conversationButton(i){
  return dialogueStops.has(currentView()?.n)?'<button class="voices" onclick="converse('+i+')">听对话</button>':''
 }
@@ -80,7 +86,7 @@ function converse(site,quick=false,after=null,player=null){
    }
    if(last&&n===26&&(!muted||touring))doorSound()
    if(last&&n===5){box.querySelector('.caption').hidden=true}
-   timer=setTimeout(()=>speak(j+1),last&&n===5?3000:last?1050:n===0&&j===1?240:site===1||site===8?1050:site===7||site===6?550:750)
+   timer=setTimeout(()=>speak(j+1),last&&n===5?3000:last?1050:replyDelay(n))
   }
   if(!quick&&!touring&&muted){timer=setTimeout(finished,duration);return}
   soundTrack.src=url
