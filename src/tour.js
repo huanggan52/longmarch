@@ -40,11 +40,11 @@ function guideAudio(){
  c.textContent=autoGuide?'停止连播':'连续讲解'
  c.setAttribute('aria-pressed',String(autoGuide))
  if(!narratorOn)return syncScore()
- const a=tourAudio=new Audio(assets.guide[touring.n])
+ const a=tourAudio=new Audio()
  a.volume=.91
- const id=inStory?recollections[touring.n]:undefined
- if(inStory)followVoice(a,assets.brief[touring.n],'讲解')
- a.onended=()=>id===undefined?finish():memoryVoice(a,id,finish)
+ if(inStory)return playBeats(a,storyBeats(touring.n),finish)
+ a.src=assets.guide[touring.n]
+ a.onended=finish
  function finish(){
   if(tourAudio!==a)return
   a.ontimeupdate=a.onerror=null
@@ -52,7 +52,7 @@ function guideAudio(){
   const n=touring.n,site=touring.site
   nextTimer=setTimeout(()=>{
    if(tourAudio!==a||touring?.n!==n)return
-   if(dialogueStops.has(n)&&(!inStory||![7,11,18,23].includes(n)))converse(site,false,afterTalk,a)
+   if((inStory?storyTalks:dialogueStops).has(n))converse(site,false,afterTalk,a)
    else afterTalk()
   },520)
  }
@@ -62,7 +62,7 @@ function guideAudio(){
    nextTimer=setTimeout(()=>{if(tourAudio===a&&autoGuide)tourClosePage()},1500)
    b.innerHTML=icon('audio')+'即将进入尾声'
   }else if(autoGuide){
-   nextTimer=setTimeout(()=>{if(tourAudio===a&&autoGuide)onward(touring.n+1)},2100)
+   nextTimer=setTimeout(()=>{if(tourAudio===a&&autoGuide)onward(touring.n+1)},inStory?(touring.n===5?3200:touring.n===3?550:1300):2100)
    b.innerHTML=icon('audio')+'即将转场'
   }else{
    b.innerHTML=icon('audio')+'重听讲解'
@@ -79,6 +79,12 @@ function flipVoice(){
  narratorOn=true;guideAudio()
 }
 function flipGuide(){
+ if(inStory&&tourAudio&&!tourAudio.ended){
+  autoGuide=!autoGuide
+  $('continuous').textContent=autoGuide?'停止连播':'连续讲解'
+  $('continuous').setAttribute('aria-pressed',String(autoGuide))
+  return
+ }
  if(autoGuide)return pauseGuide()
  autoGuide=true;narratorOn=true;guideAudio()
 }

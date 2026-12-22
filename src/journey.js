@@ -16,9 +16,27 @@ function readingBreak(){
  $('continuous').textContent='连续讲解'
  $('continuous').setAttribute('aria-pressed','false')
 }
+// Recall the player's own gestures without making either one compulsory.
+const gestures=new Set()
+try{
+ for(const id of ['lamp','hand'])if(localStorage.getItem('march-gesture-'+id))gestures.add(id)
+}catch{}
+function keepGesture(id){
+ if(!inStory)return
+ gestures.add(id)
+ try{localStorage.setItem('march-gesture-'+id,'1')}catch{}
+}
+function rememberedLine(i){
+ if(i===0&&gestures.has('lamp'))return '那一晚，你把灯举高了，好让后面的人看清桥板。'
+ if(i===7&&gestures.has('hand'))return '风雪里，你握住了那只伸过来的手。'
+ if(i===11&&gestures.has('lamp'))return '走到陕北，你还记得河面上那盏灯。'
+ return notebookLines[i]
+}
 function beginStory(n=bookmark){
  inStory=true
+ autoGuide=true
  enterTour(n)
+ if(!narratorOn){autoGuide=false;guideAudio()}
 }
 function storyScene(v){
  bookmark=v.n
@@ -27,8 +45,11 @@ function storyScene(v){
  rememberPlace(s)
  document.querySelector('.catalog').insertAdjacentHTML('beforebegin','<button class="myNotes" onclick="openNotebook()">手记</button>')
  const line=document.querySelector(".guideText p")
+ const next=document.querySelector('.nextScene')
+ const onwardLabels=['去河边','回望浮桥','赶往湘江','回头看','听点名','抬头看','走到岔路口','转向贵州','走近小楼','沿河走','上娄山关','赶往渡口','进石洞','沿江急行','抬头看桥','上夹金山','翻过雪山','探路','找地方过夜','翻过腊子口','展开报纸','向北走','登上山顶','走下山梁','去看炊烟','回望于都']
+ if(onwardLabels[v.n])next.innerHTML=onwardLabels[v.n]+icon('arrow')
  line.className="storyLine"
- line.textContent=assets.brief[v.n].match(/^[^。！？]*[。！？]/)[0]
+ line.textContent=assets.brief[v.n]
  $("readPanel").textContent="读懂本站"
  const header=document.querySelector('.viewTitle')
  header.querySelector('.viewScene').remove()
@@ -43,12 +64,59 @@ function storyIndex(){
  '<button class="minor" onclick="beginStory(0)">从头出发</button>',true)
 }
 
-// The personal recollections use the existing Chen recordings, separate from historical narration.
-const recollections={0:1,2:0,4:2,7:3,8:4,10:5,13:6,15:16,16:8,19:9,21:10,22:11,23:17,25:12,26:13}
+// Each beat has its own order. All other modes retain their full guide recordings.
+function storyBeats(n){
+ const guide=[assets.brief[n],assets.guide[n],'讲解']
+ const chen=id=>[readings[id],assets.audio[id],'昌奉']
+ const echo=assets.thread[n]&&[...assets.thread[n],'昌奉']
+ switch(n){
+  case 0:return [chen(1),guide]
+  case 2:return [echo,guide]
+  case 4:return [chen(2),guide]
+  case 5:return [guide,echo]
+  case 6:case 24:case 26:return [echo]
+  case 7:return [chen(3),guide]
+  case 8:return [chen(4)]
+  case 9:case 22:return [echo,guide]
+  case 10:return [chen(5),guide]
+  case 11:case 13:case 17:return [guide,echo]
+  case 15:return [guide,chen(16)]
+  case 16:return [chen(8)]
+  case 19:return [chen(9)]
+  case 21:return [chen(10),guide]
+  case 23:return [chen(17),guide]
+  default:return [guide]
+ }
+}
+const storyTalks=new Set([1,3,12,14,16,20,25])
+function playBeats(a,beats,done){
+ let index=0
+ function playNext(){
+  if(a!==tourAudio)return
+  if(index===beats.length)return done()
+  const [text,url,who]=beats[index++]
+  a.src=url
+  followVoice(a,text,who)
+  a.onended=()=>{
+   if(a!==tourAudio)return
+   if(index===beats.length)return done()
+   nextTimer=setTimeout(playNext,touring.n===5?1750:620)
+  }
+  a.onerror=()=>{
+   if(a!==tourAudio||!a.onerror)return
+   a.onerror=null
+   pauseGuide()
+   notify('点“听讲解”重试')
+  }
+  const fail=a.onerror
+  playSpeech(a).catch(()=>{if(a.onerror===fail)fail()})
+ }
+ playNext()
+}
 function followVoice(a,text,who){
  const line=document.querySelector('.storyLine')
  if(!line)return
- const phrases=text.match(/[^。！？]+[。！？]?/g)
+ const phrases=text.match(/[^。！？]+[。！？]”?/g)||[text]
  let shown=-1
  function update(){
   if(a!==tourAudio||!line.isConnected)return
@@ -64,20 +132,6 @@ function followVoice(a,text,who){
  a.ontimeupdate=update
  update()
 }
-function memoryVoice(a,id,done){
- nextTimer=setTimeout(()=>{
-  if(tourAudio!==a)return
-  a.src=assets.audio[id]
-  followVoice(a,readings[id],'昌奉')
-  a.onended=done
-  a.onerror=()=>{
-   a.onerror=null
-   if(tourAudio===a)done()
-  }
-  playSpeech(a).catch(()=>{if(tourAudio===a&&a.onerror)a.onerror()})
- },680)
-}
-
 const turningPoints=[
  ['为什么离开家乡？','第五次反“围剿”失利，中央红军被迫转移。于都百姓连夜架桥，让大部队得以渡河。','集结｜借船搭桥｜夜渡'],
  ['渡口背后，谁在争取时间？','行军队伍长，辎重多。主力渡江时，阻击部队仍在东岸作战。','出发 8.6 万余｜湘江战后 3 万余'],
@@ -114,7 +168,7 @@ const roadLines=[
 ]
 function onward(n){
  const v=exhibits360[n]
- if(!inStory||!v||touring.site===v.site||session)return goView(n)
+ if(!inStory||!v||partAt(touring.site)===partAt(v.site)||session)return goView(n)
  const prev=touring,i=prev.site
  tourStop()
  encounter?.stop(false)
@@ -174,7 +228,7 @@ function openNotebook(k=partAt(touring.site)){
  const places=Array.from(seenSites).sort((a,b)=>a-b).filter(i=>partAt(i)===k)
  modal('行军手记　·　'+parts[k],'写给今天',`
  <div class="noteTabs">${parts.map((part,i)=>`<button aria-pressed="${i===k}" onclick="openNotebook(${i})">${part}</button>`).join('')}</div>
- <section class="noteLeaves">${places.map(i=>`<div><small>${chapters[i].date}　${chapters[i].place}</small><p>${notebookLines[i]}</p></div>`).join('')||'这一章还没走到。'}</section>
+ <section class="noteLeaves">${places.map(i=>`<div><small>${chapters[i].date}　${chapters[i].place}</small><p>${rememberedLine(i)}</p></div>`).join('')||'这一章还没走到。'}</section>
  ${k===3?'<details><summary>从照护者的角度</summary><p>六盘山上，昌奉掉队后，同行的人回头发现了他。在见习或志愿服务中，谁最容易因为不主动求助而被忽略？</p></details>':''}
  <label for="myNote">${todayPrompts[k]}</label>
  <textarea id="myNote" maxlength="300" rows="2" placeholder="愿意的话，写下一句话"></textarea>
@@ -221,7 +275,7 @@ function rememberJourney(){
     site.classList.toggle('visited',j<=i)
    })
    $('whereThen').textContent=chapters[i].date+'　'+chapters[i].place
-   $('whoThen').textContent=notebookLines[i]
+   $('whoThen').textContent=rememberedLine(i)
    photo.style.backgroundImage='url("'+demoReel[i].preview+'")'
    if(routes[i])leg.setAttribute('d',routes[i].getAttribute('d'))
   }

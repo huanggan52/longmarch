@@ -118,6 +118,7 @@ function offerHand(box,complete){
   cancel();hand.classList.add('holding')
   id=setTimeout(()=>{
    if(!box.open)return
+   keepGesture('hand')
    hand.textContent='一起走！'
    hand.disabled=true
    setTimeout(complete,1200)
@@ -176,6 +177,7 @@ function offerLantern(box,lifted){
   timer=setTimeout(()=>{
    done=true
    control.remove()
+   keepGesture('lamp')
    box.classList.add('riverLit')
    const light=document.createElement('i')
    light.className='riverBeam'
