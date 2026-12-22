@@ -16,7 +16,7 @@ function enterTour(index=0,fromWalk=false){
 }
 function tourStop(){
  clearTimeout(nextTimer)
- if(tourAudio){tourAudio.onended=null;tourAudio.pause();tourAudio=null}
+ if(tourAudio){tourAudio.ontimeupdate=tourAudio.onerror=tourAudio.onended=null;tourAudio.pause();tourAudio=null}
 }
 function leaveTour(){
  const back=tourOrigin,selected=reviewing
@@ -41,8 +41,12 @@ function guideAudio(){
  if(!narratorOn)return syncScore()
  const a=tourAudio=new Audio(assets.guide[touring.n])
  a.volume=.91
- a.onended=()=>{
+ const id=inStory?recollections[touring.n]:undefined
+ if(inStory)followVoice(a,assets.brief[touring.n],'讲解')
+ a.onended=()=>id===undefined?finish():memoryVoice(a,id,finish)
+ function finish(){
   if(tourAudio!==a)return
+  a.ontimeupdate=a.onerror=null
   if(session||document.querySelector('dialog[open]'))return afterTalk()
   const n=touring.n,site=touring.site
   nextTimer=setTimeout(()=>{

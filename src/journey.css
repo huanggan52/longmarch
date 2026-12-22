@@ -23,3 +23,6 @@
  .story .pathMeter{margin-left:6px}
  .story .listenLine{gap:8px}
 }
+.storyLine[data-who]::before{content:attr(data-who);font:500 .76em system-ui;color:#ffd5a0;margin-right:.75em;border-right:1px solid #f6d79566;padding-right:.75em}
+.storyLine[data-who="昌奉"]{color:#ffe2ab}
+.story .guideText .storyLine{min-height:3.2em}
