@@ -1,0 +1,26 @@
+const {chromium}=require('playwright-core')
+const assert=require('node:assert/strict')
+;(async()=>{
+ const browser=await chromium.launch({channel:'chrome',args:['--no-sandbox','--enable-unsafe-swiftshader']})
+ try{
+  const page=await browser.newPage({viewport:{width:844,height:390},hasTouch:true})
+  page.setDefaultTimeout(16000)
+  let release
+  const wait=new Promise(resolve=>release=resolve)
+  await page.route('**/score/xiang.mp3*',async route=>{await wait;await route.continue()})
+  await page.goto(process.env.URL||'http://127.0.0.1:18924/game.html')
+  await page.evaluate(()=>demoStart())
+  await page.waitForFunction(()=>activeCue?.name==='yudu'&&encounter)
+  await page.evaluate(()=>{window.first=activeCue.source})
+  if(process.env.SKIP)await page.click('.skipScene')
+  await page.waitForFunction(()=>demoIndex===1&&pendingCue?.name==='xiang')
+  await page.waitForTimeout(1500)
+  const continuous=await page.evaluate(()=>activeCue?.source===window.first&&activeCue.level.gain.value>.9&&ac.state==='running')
+  release()
+  assert(continuous,'Previous score stopped before next track was ready')
+  await page.waitForFunction(()=>activeCue?.name==='xiang')
+  await page.evaluate(()=>toggleScore())
+  assert(await page.evaluate(()=>!activeCue&&!pendingCue))
+  console.log('Music continued through dialogue, delayed transition, and respected mute')
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})

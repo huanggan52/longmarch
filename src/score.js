@@ -75,8 +75,7 @@ function syncScore(){
  if(pendingCue?.name===next)return
  if(pendingCue){pendingCue.controller.abort();pendingCue=null}
  if(activeCue?.name===next)return
- fadeCue(next?1.15:.24)
- if(!next)return
+ if(!next)return fadeCue(.24)
  const request=pendingCue={name:next,controller:new AbortController()}
  loadCue(request)
 }
@@ -95,7 +94,9 @@ async function loadCue(request){
   level.gain.value=0
   level.gain.setTargetAtTime(1,ac.currentTime,.24)
   source.onended=()=>{source.disconnect();level.disconnect()}
+  // Keep the previous loop audible through network and decoding delays.
   source.start()
+  fadeCue(1.15)
   activeCue={name,source,level}
  }catch(err){
   if(!controller.signal.aborted)console.warn('配乐暂时无法载入',name,err.message)
