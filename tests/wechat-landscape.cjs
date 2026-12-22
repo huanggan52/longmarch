@@ -5,6 +5,8 @@ const assert=require('node:assert/strict')
  try{
   const page=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,userAgent:'Mozilla/5.0 (iPhone) Mobile MicroMessenger/8.0'})
   await page.goto(process.env.URL||'http://127.0.0.1:18924/')
+  assert.equal(await page.locator("#phoneGate .cta").innerText(),"踏上征途")
+  assert.equal(await page.locator("#phoneGate p").isVisible(),false)
   await page.tap('#phoneGate .cta')
   await page.frameLocator('#phonePlayer').locator('.guideEntry').waitFor()
   for(const [width,height] of [[390,844],[844,390],[360,720]]){

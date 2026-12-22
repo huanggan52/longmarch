@@ -5,10 +5,9 @@ function setupLandscape(template){
  gate.id='phoneGate'
  gate.innerHTML=`<small class="edition">__VERSION__</small><div class="gateCopy">
   <img alt="重走长征路" src="__title__">
-  <div class="byline">浙江中医药大学　林佳静</div><p>点击下方按钮，自动横屏显示</p>
+  <div class="byline">浙江中医药大学　林佳静</div><p role="status"></p>
   <button class="cta" type="button">
-   <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="6" width="24" height="16" rx="3"/><path d="M21 12v4"/></svg>
-   横屏进入
+   踏上征途
   </button></div>`
  document.body.append(gate)
  const frame=document.createElement('iframe')
@@ -34,7 +33,7 @@ function setupLandscape(template){
  addEventListener('hashchange',()=>frame.contentWindow?.visitDemo?.())
  window.leaveWide=async()=>{
   entered=false
-  prompt.textContent=initialPrompt
+  prompt.textContent=""
   frame.remove()
   loaded=false
   gate.hidden=false
@@ -42,7 +41,7 @@ function setupLandscape(template){
   try{await (document.exitFullscreen||document.webkitExitFullscreen)?.call(document)}catch{}
  }
  const button=gate.querySelector('button')
- const prompt=gate.querySelector('p'),initialPrompt=prompt.textContent
+ const prompt=gate.querySelector('p')
  const wechat=/MicroMessenger/i.test(navigator.userAgent)
  const isFull=()=>document.fullscreenElement||document.webkitFullscreenElement||matchMedia('(display-mode: fullscreen)').matches
  async function requestWide(){
