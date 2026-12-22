@@ -4,7 +4,6 @@ function setupLandscape(template){
  const gate=document.createElement('section')
  gate.id='phoneGate'
  gate.innerHTML=`<small class="edition">__VERSION__</small><div class="gateCopy">
-  <div class="years">1934　★　1936</div>
   <img alt="重走长征路" src="__title__">
   <div class="byline">浙江中医药大学　林佳静</div><p>请横拿手机，点击下方按钮</p>
   <button class="cta" type="button">

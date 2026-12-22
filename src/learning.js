@@ -65,7 +65,7 @@ function finalPage(kind,read=false){
  <span>1934　—　1936</span><button id="finalRead" onclick="toggleFinal()">听尾声</button></div>
  ${journey?`<p class="lastMemory"><b>我的手记　</b>${memory}</p>`:''}
  <p>${f.history}</p>
- <section class="reunion"><b>1936年10月　·　三大主力胜利会师</b><div>红一、红二、红四方面军先后在甘肃会宁、将台堡（今属宁夏）等地会师，标志着红军长征胜利结束。长征保存了革命力量，也为北上抗日创造了条件。</div></section>
+ <section class="reunion"><b>1936年10月　·　三大主力胜利会师</b><div>红一、红四方面军在甘肃会宁会师。随后，红一、红二方面军在将台堡（今属宁夏）会师。三大主力会师，标志着红军长征胜利结束。长征保存了革命力量，也为北上抗日创造了条件。</div></section>
  <p>${f.message}</p>
  <div class="todayQuestion">${f.question}</div>
  <p class="lastLine">${f.line}</p>
