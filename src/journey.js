@@ -18,6 +18,7 @@ function storyScene(v){
  const line=document.querySelector(".guideText p")
  line.className="storyLine"
  line.textContent=assets.brief[v.n].match(/^[^。！？]*[。！？]/)[0]
+ $("readPanel").textContent="读懂本站"
  const header=document.querySelector('.viewTitle')
  header.querySelector('.viewScene').remove()
  header.querySelector('.viewDate').textContent=chapters[s].place+'　'+(tourDates[v.picture]||chapters[s].date)
@@ -65,4 +66,32 @@ function memoryVoice(a,id,done){
   }
   playSpeech(a).catch(()=>{if(tourAudio===a&&a.onerror)a.onerror()})
  },680)
+}
+
+const turningPoints=[
+ ['为什么离开家乡？','第五次反“围剿”失利，中央红军被迫转移。于都百姓连夜架桥，让大部队得以渡河。','集结｜借船搭桥｜夜渡'],
+ ['渡口背后，谁在争取时间？','行军队伍长，辎重多。主力渡江时，阻击部队仍在东岸作战。','出发 8.6 万余｜湘江战后 3 万余'],
+ ['路走不通，怎样转向？','通道会议促成向贵州转兵。随后召开的黎平会议，正式作出改变战略方针的决定。','通道｜黎平｜遵义'],
+ ['小楼里改变了什么？','遵义会议总结第五次反“围剿”和长征初期的教训，集中解决军事和组织问题。','检讨失利｜纠正错误｜调整领导'],
+ ['为什么四次过同一条河？','追兵向一岸集中，另一岸就有了空隙。反复改变渡河方向，给红军争取了主动。','西渡｜东返｜西渡｜东返'],
+ ['几只船怎样渡过大部队？','船工昼夜往返，部队分批过江。抢渡金沙江后，红军把追兵甩在了南岸。','控制渡口｜轮流摆渡｜渡江北上'],
+ ['为什么要抢时间夺桥？','安顺场船少水急，大部队难以迅速渡河。沿河急进、夺取泸定桥，能打开另一条通路。','安顺场｜沿河急进｜泸定桥'],
+ ['最后几步为什么最难？','高山空气稀薄，寒风和负重又加快体力消耗。风雪一来，连前人的脚印也很快消失。','缺氧｜严寒｜体力消耗'],
+ ['满眼都是草，哪里能落脚？','草皮下面可能就是泥潭。更难的是，入夜后很难找到能让队伍休息的干地。','探路｜避开泥潭｜找干地'],
+ ['一张报纸能指路吗？','报纸带来了陕北根据地的消息。结合其他信息，党中央随后在榜罗镇会议上确定了落脚点。','哈达铺｜榜罗镇｜陕北'],
+ ['雁群南飞，队伍往哪走？','翻越六盘山，队伍继续向陕北前进。再读“望断南飞雁”，试着想象山顶的视野。','南飞雁｜北上人'],
+ ['长征在哪一年结束？','1935 年中央红军抵达吴起镇。1936 年红军三大主力会师，标志着红军长征胜利结束。','1935 吴起镇｜1936 三大主力会师']
+]
+function historyPage(v,source,poem){
+ const i=v.site,[title,text,steps]=turningPoints[i]
+ modal(chapters[i].place+'　·　'+chapters[i].date,title,`
+ <div class="factChain">${steps.split('｜').map((x,k)=>`<span style="--k:${k}">${x}</span>`).join('')}</div>
+ <p class="teach">${text}</p>
+ ${i===1?'<small>人数变化含掉队等多种减员，不能直接当作牺牲人数。</small>':''}
+ <details><summary>近看 · ${v.item}</summary><p>${v.story}</p><p>${v.detail}</p></details>
+ ${poem?.length?`<details><summary>沿途诗词</summary>${poem.map(p=>'<h3>'+p.poem+'</h3><p>'+p.lines.join('<br>')+'</p>').join('')}<small>${poemSource}</small></details>`:''}
+ <details><summary>史料与影像</summary><p>人物独白和对话为情境演绎。历史背景参阅《中国共产党简史》第三章。</p>
+ <p>${source}　${references([['陈昌奉《跟随毛主席长征》',mainSource]])}</p>${filmLink(i)}</details>
+ <div class="row"><button class="minor" onclick="${i===4?'openRiver()':'tourMap()'}">${i===4?'看四渡推演':'查看路线'}</button>${mainBtn('继续环视','dlg.close()')}</div>`,true)
+ dlg.classList.add('historyPage')
 }

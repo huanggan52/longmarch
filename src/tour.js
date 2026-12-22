@@ -146,6 +146,7 @@ function tourDetails(){
   s===4?references(folios.pass.sources):s===10?references(folios.sky.sources):
   s===5||v.picture===3?references([['陈昌奉《跟随毛主席长征》',mainSource]]):'党史参阅《中国共产党简史》第三章'
  const poem=campaign[s]?.steps.filter(step=>step.poem)
+ if(inStory)return historyPage(v,source,poem)
  modal(v.place+'　·　'+(tourDates[v.picture]||chapters[s].date),'细读 · '+v.item,`<p>${v.story}</p><p>${v.detail}</p>
  ${s===1?'<div class="tourNumbers"><b>于都出发　约 8.6 万人</b><i></i><b>湘江战役后　3 万余人</b><i></i></div>':''}
  <div class="teach"><b>放回历史中看　</b>${chapters[s].fact}</div>

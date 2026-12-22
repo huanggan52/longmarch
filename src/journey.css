@@ -26,3 +26,11 @@
 .storyLine[data-who]::before{content:attr(data-who);font:500 .76em system-ui;color:#ffd5a0;margin-right:.75em;border-right:1px solid #f6d79566;padding-right:.75em}
 .storyLine[data-who="昌奉"]{color:#ffe2ab}
 .story .guideText .storyLine{min-height:3.2em}
+.factChain{display:flex;gap:.7em;align-items:center;margin:16px 0;font:600 clamp(13px,1.5vw,20px) var(--serif);color:#9e301e}
+.factChain span+span:before{content:'→';padding-right:.7em;color:#b28454}
+@media(prefers-reduced-motion:no-preference){
+ .factChain span{animation:printFact .52s calc(.3s * var(--k)) both}
+ @keyframes printFact{from{opacity:0;transform:translateX(-6px)}}
+}
+.historyPage details{border-bottom:1px solid #9b774955;padding:.65em 0}
+.historyPage summary{cursor:pointer;font-weight:600}
