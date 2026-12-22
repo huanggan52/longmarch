@@ -68,7 +68,7 @@ function home(){
  loadNo++
  silence();stopAir();$('weather').innerHTML=''
  reviewing=null;dlg.close();playing=false;ready=false;sensor=false;document.body.className='cover';tools();syncScore()
- $('ui').innerHTML='<div class="hero"><div class="dates"><i></i>1934 <s></s> 1935<i></i></div>'+
+ $('ui').innerHTML='<div class="hero"><div class="dates"><i></i>1934 <s></s> 1936<i></i></div>'+
  '<h1><img alt="重走长征路" src="'+assets.title+'"><em>长征<br>行记</em></h1>'+
  '<div class="byline">浙江中医药大学　林佳静</div><p>十二站，三十九幅全景。从于都到陕北。</p>'+
  '<div class="actions"><button class="cta character" onclick="embark()">'+(state.stage==='end'?'查看结局':state.started?'继续行军':'互动行军')+'<small>看全景 · 寻迹 · 抉择</small></button><button class="ghost quick" onclick="demoStart()">快速模式<small>十二站连播 · 免答题</small></button></div>'+
@@ -87,7 +87,7 @@ function modal(label,title,content,wide=false){
 dlg.addEventListener('click',e=>{if(e.target===dlg){const r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close()}})
 function info(){
  modal('作品说明','一位警卫员的长征',`
- <p>陈昌奉（1915—1986），江西宁都人。长征时，他是毛泽东的警卫员。这段旅程从1934年10月的于都出发，到1935年10月的吴起镇收束，选取中央红军长征途中的十二个节点。</p>
+ <p>陈昌奉（1915—1986），江西宁都人。长征时，他是毛泽东的警卫员。红军长征历时两年（1934年10月—1936年10月）。陈昌奉的十二站行程从1934年10月的于都出发，到1935年10月的吴起镇收束。</p>
  <h3>二十七景 · 全景导览</h3><p>点封面的全景导览，拖动画面环视，点缩略图切换场景。可以连播，也可以点图中标注细读。另有十二幅寻迹近景，随互动行军逐站展开。导览独立于行军手记。</p><button class="eat" onclick="museum()">进入行军展厅　→</button><h3>从战场到诗词</h3><p>互动行军以陈昌奉的手记为线索。在湘江、通道、遵义、赤水、哈达铺、六盘山配读六章。湘江战役不扣生命值、不评星。按行军路线选配诗词，每章中的个人判断和所读诗句可以在手记中回看。其余十一站可在行囊中选择额外体验，可留下 1 到 3 星的印记，每星可抵消本站 1 点选择损失。自由试玩不计入存档。</p><p>${poemSource} 老山界的行军细节参照陆定一《老山界》。</p><p>${references()}</p><h3>怎样体验</h3><p>快速模式每站精选一景，自动讲解至尾声，可暂停和选站，不改变行军进度。快速模式和全景导览可点音符单独开关配乐。</p><p>互动行军每站分三步。先拖动环视，逐景确认。再点“找线索”，点亮两处光点。最后研读史实、做抉择，答对才能前进。湘江和吴起镇的手记任选一项。答错可以重答，两处见闻会保留。生命值从100开始，归零可恢复答题前的体力。进度${volatile?'仅在本窗口保留':'自动保存在本浏览器'}。在行军路线中点选地名，查看各站史实和央视网节目。行军转场可暂停或直接抵达，关闭转场会留在当前站。已到达的站点可重温全景。</p>
  <p>支持方向传感器的手机可尝试体感环视。在支持 WebXR 的环境中，头显按钮可进入全景模式。向正前方稍低处看，用头部朝向控制金色准星，对准按钮或线索按手柄选择键。</p>
  <h3>史实与创作</h3><p>“史实”栏对应公开史料。第一人称叙述、见闻、抉择与数值经过文学化设计，并非陈昌奉日记原文。个人选择只改变体验进度和手记，不改变史实。</p>

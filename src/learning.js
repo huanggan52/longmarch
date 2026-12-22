@@ -27,7 +27,7 @@ function readOnlyComparison(){
 }
 const lastPage={
  title:'走过长征路，今天的路怎么走？',
- history:'1935年10月，中央红军抵达陕北。1936年10月，红军三大主力胜利会师。长征保存了革命力量，也为北上抗日创造了条件。',
+ history:'1935年10月19日，中央红军抵达陕北吴起镇，完成长征。其他红军部队仍在途中。',
  message:'于都的乡亲卸下自家的门板，湘江东岸的战士把过江的机会留给别人。湘江一战的惨痛教训促使人们反思。到了遵义，党独立自主地纠正错误，重新寻找前进的方向。',
  question:'今天，发现原来的办法行不通，我们有没有勇气讲出实情、一起改正？看见有人掉队，愿不愿意停下来，扶他一把？',
  line:'坚定理想，实事求是，和人民走在一起。我们怎样回答，长征精神就怎样活在今天。'
@@ -60,11 +60,13 @@ function finalPage(kind,read=false){
  const image=journey?assets.thumbs.letter:assets.thumbs.torches
  const memory=journey?current().options[entry().pick][2]:''
  const f=lastPage
- modal('尾声　·　从于都到陕北',f.title,`
+ modal('尾声　·　从吴起镇到三大主力会师',f.title,`
  <div class="finalImage" style="background-image:linear-gradient(0deg,#11151ed9,transparent),url(${image})">
  <span>1934　—　1936</span><button id="finalRead" onclick="toggleFinal()">听尾声</button></div>
  ${journey?`<p class="lastMemory"><b>我的手记　</b>${memory}</p>`:''}
- <p>${f.history}</p><p>${f.message}</p>
+ <p>${f.history}</p>
+ <section class="reunion"><b>1936年10月　·　三大主力胜利会师</b><div>红一、红二、红四方面军先后在甘肃会宁、将台堡（今属宁夏）等地会师，标志着红军长征胜利结束。长征保存了革命力量，也为北上抗日创造了条件。</div></section>
+ <p>${f.message}</p>
  <div class="todayQuestion">${f.question}</div>
  <p class="lastLine">${f.line}</p>
  ${journey?`<button class="eat" onclick="reflection()">写给一九三四年的你　·　学习报告　→</button>
