@@ -95,3 +95,44 @@ function historyPage(v,source,poem){
  <div class="row"><button class="minor" onclick="${i===4?'openRiver()':'tourMap()'}">${i===4?'看四渡推演':'查看路线'}</button>${mainBtn('继续环视','dlg.close()')}</div>`,true)
  dlg.classList.add('historyPage')
 }
+
+const roadLines=[
+ '越过三道封锁线，前面就是湘江。','越过老山界，队伍又走到了岔路口。','从湘西转向贵州，一条新路在乌江对岸展开。',
+ '走出遵义，前方是赤水河谷。','渡过赤水还不够。金沙江上的船，在哪里？','江水越来越急，大家沿河奔向同一座桥。',
+ '河谷渐远，山路越走越高。','翻过雪山，脚下又换成了水和草。','穿过草地，越过腊子口，终于又见到了街市。',
+ '有了陕北的消息，山那边就有了方向。','又是十月。离开于都，已经一年了。'
+]
+function onward(n){
+ const v=exhibits360[n]
+ if(!inStory||!v||touring.site===v.site||session)return goView(n)
+ const prev=touring,i=prev.site
+ tourStop()
+ encounter?.stop(false)
+ const panel=document.createElement('dialog')
+ panel.className='onRoad'
+ panel.innerHTML=atlas(v.site,true)+`<section><small>${partTitle(v.site)}</small>
+ <h2>${chapters[i].place} → ${chapters[v.site].place}</h2>
+ <p>${roadLines[i]}</p><button class="minor">抵达${chapters[v.site].place} ›</button></section>`
+ document.body.append(panel)
+ panel.showModal()
+ const leg=panel.querySelector('#leg'),pin=panel.querySelector('#traveler')
+ const start=performance.now(),reduced=matchMedia('(prefers-reduced-motion:reduce)').matches
+ function finish(){
+  if(!panel.isConnected)return
+  panel.remove()
+  if(touring===prev)goView(n)
+ }
+ panel.oncancel=e=>{e.preventDefault();finish()}
+ panel.querySelector('button').onclick=finish
+ function tick(t){
+  if(!panel.isConnected)return
+  if(touring!==prev){panel.remove();return}
+  const progress=reduced?1:Math.max(0,Math.min(1,(t-start-400)/4000))
+  const point=leg.getPointAtLength(leg.getTotalLength()*progress)
+  leg.style.strokeDashoffset=1-progress
+  pin.setAttribute('transform',`translate(${point.x} ${point.y})`)
+  if(t-start>=5700)return finish()
+  requestAnimationFrame(tick)
+ }
+ tick(start)
+}

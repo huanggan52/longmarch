@@ -51,7 +51,7 @@ function guideAudio(){
   const n=touring.n,site=touring.site
   nextTimer=setTimeout(()=>{
    if(tourAudio!==a||touring?.n!==n)return
-   if(dialogueStops.has(n))converse(site,false,afterTalk,a)
+   if(dialogueStops.has(n)&&(!inStory||![7,11,18,23].includes(n)))converse(site,false,afterTalk,a)
    else afterTalk()
   },520)
  }
@@ -61,7 +61,7 @@ function guideAudio(){
    nextTimer=setTimeout(()=>{if(tourAudio===a&&autoGuide)tourClosePage()},1500)
    b.innerHTML=icon('audio')+'即将进入尾声'
   }else if(autoGuide){
-   nextTimer=setTimeout(()=>{if(tourAudio===a&&autoGuide)goView(touring.n+1)},2100)
+   nextTimer=setTimeout(()=>{if(tourAudio===a&&autoGuide)onward(touring.n+1)},2100)
    b.innerHTML=icon('audio')+'即将转场'
   }else{
    b.innerHTML=icon('audio')+'重听讲解'
@@ -113,7 +113,7 @@ function goView(n){
  </section>
  <section class="filmStrip"><div class="viewSet">${group.map(tourThumb).join('')}</div>
  <div class="stepLine"><button onclick="goView(${n-1})" class="prevScene" ${n?'':'disabled'}>${icon('back')} 上一景</button><span>${pad(n+1)} <small>/ ${exhibits360.length}</small></span>
- <button class="nextScene" onclick="${last?'tourClosePage()':'goView('+(n+1)+')'}">${last?'走进尾声':exhibits360[n+1].site===s?'下一景':'前往'+chapters[s+1].place} ${icon('arrow')}</button></div>
+ <button class="nextScene" onclick="${last?'tourClosePage()':'onward('+(n+1)+')'}">${last?'走进尾声':exhibits360[n+1].site===s?'下一景':'前往'+chapters[s+1].place} ${icon('arrow')}</button></div>
  </section></div>
  <div class="tourFoot">拖动环视</div>`
  if(inStory)storyScene(v)

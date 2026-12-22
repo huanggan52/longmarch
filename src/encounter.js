@@ -73,8 +73,11 @@ function converse(site,quick=false,after=null,player=null){
    clearTimeout(timer)
    soundTrack.pause()
    const last=j===lines.length-1
-   if(last&&n===16&&!quick&&!touring)return offerHand(box,()=>stop())
-   if(n===1&&j===1&&!quick&&!touring){
+   if(last&&n===16&&!quick&&(!touring||inStory)){
+    if(inStory)timer=setTimeout(()=>stop(),5500)
+    return offerHand(box,()=>stop())
+   }
+   if(n===1&&j===1&&!quick&&(!touring||inStory)){
     const turn=serial
     timer=setTimeout(()=>speak(j+1),4300)
     offerLantern(box,()=>{

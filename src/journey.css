@@ -34,3 +34,10 @@
 }
 .historyPage details{border-bottom:1px solid #9b774955;padding:.65em 0}
 .historyPage summary{cursor:pointer;font-weight:600}
+dialog.onRoad{width:min(94vw,1050px);padding:clamp(12px,2.8vw,36px)}
+.onRoad[open]{display:grid;grid-template-columns:min(43vw,80vh,470px) 1fr;align-items:center;gap:4vw}
+.onRoad h2{font:normal clamp(20px,3.25vw,42px)/1.5 brush,var(--serif);color:#842616}
+.onRoad p{font:500 clamp(14px,1.8vw,22px)/1.8 var(--serif)}
+.onRoad .legend,.onRoad .here{display:none}
+.onRoad::backdrop{background:#110c08c9}
+@media (orientation:portrait){.onRoad[open]{grid-template-columns:1fr;gap:12px}.onRoad .chart{max-width:55vh;margin:auto;width:100%}}
