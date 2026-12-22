@@ -39,7 +39,7 @@ function guideAudio(){
  c.textContent=autoGuide?'停止连播':'连续讲解'
  c.setAttribute('aria-pressed',String(autoGuide))
  if(!narratorOn)return syncScore()
- const a=tourAudio=speechClip(assets.guide[touring.n])
+ const a=tourAudio=new Audio(assets.guide[touring.n])
  a.volume=.91
  a.onended=()=>{
   if(tourAudio!==a)return

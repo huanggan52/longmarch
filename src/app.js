@@ -178,7 +178,7 @@ function clue(j){
  const i=reviewing??state.i,c=chapters[i],seen=state.seen[i]
  if(i===state.i&&needsViews())return notify('请先在互动行军中看完本站全景')
  if(!ready)return
- if(!seen.includes(j)){seen.push(j);save();if(reviewing===null)draw();else{const el=document.querySelectorAll('.spot')[j];el.classList.add('found');el.querySelector('span').textContent+=' ✓'}if(i!==1&&!muted)note(660,ac.currentTime,1,.08)}
+ if(!seen.includes(j)){seen.push(j);save();if(reviewing===null)draw();else{const el=document.querySelectorAll('.spot')[j];el.classList.add('found');el.querySelector('span').textContent+=' ✓'}if(ac&&i!==1&&!muted)note(660,ac.currentTime,1,.08)}
  if(reviewing!==null)return modal(c.place+' · 回看见闻',c.clues[j][0],'<p>'+c.clues[j][1]+'</p><button class="minor" onclick="dlg.close()">继续环视</button>')
  modal(c.place+' · 见闻 '+seen.length+'/2',c.clues[j][0],'<p>'+c.clues[j][1]+'</p><div class="row"><button class="minor" onclick="dlg.close()">继续环视</button>'+mainBtn(stepName(),'stationAction()')+'</div>')
 }

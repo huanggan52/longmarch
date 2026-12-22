@@ -1,6 +1,6 @@
 // Quick playback uses a representative scene at each stop. It never calls save().
 const demoReel=Array.from(dialogueStops,n=>exhibits360[n])
-const demoPlayer=speechClip()
+const demoPlayer=new Audio()
 let presenting=false,demoIndex=0,demoAudio=null,demoPaused=true,demoReady=false,demoToken=0
 function demoStop(){
  demoToken++

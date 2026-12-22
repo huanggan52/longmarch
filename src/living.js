@@ -23,7 +23,7 @@ function silence(){if(rec){rec.pause();rec=null}}
 function readAloud(id){
  silence()
  if(muted)return
- const a=rec=speechClip(assets.audio[id]);a.volume=.86
+ const a=rec=new Audio(assets.audio[id]);a.volume=.86
  playSpeech(a).catch(()=>{if(a===rec)notify('点击旁白按钮播放声音')})
 }
 function voiceAgain(id){if(muted)sound();readAloud(id)}

@@ -5,10 +5,26 @@ const viewCue=v=>sceneCues[v.picture]||stationCues[v.site]
 let ac,music,scoreMix,activeCue=null,pendingCue=null,guideMusic=true
 let scoreMeter,scoreSamples
 const watchedVoices=new WeakSet()
+let nativeMusic=null,nativeCue=null
+function syncNativeMusic(){
+ const next=cueForPage()
+ if(!next){nativeMusic.pause();return}
+ if(next!==nativeCue){
+  nativeMusic.src=assets.score[next]
+  nativeCue=next
+ }
+ nativeMusic.volume=isSpeaking() ? .25 : .54
+ if(nativeMusic.paused)nativeMusic.play().catch(()=>{})
+}
+function isSpeaking(){
+ return [rec,tourAudio,demoAudio,finalVoice,encounter?.soundTrack].some(a=>a&&!a.paused&&!a.ended)
+}
 function startAudio(){
+ if(nativeMusic)return true
+ try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}
  try{
   if(!ac){
-   ac=new AudioContext()
+   ac=new (window.AudioContext||window.webkitAudioContext)()
    ac.addEventListener('statechange',resumeScore)
    music=ac.createGain()
    music.gain.value=0
@@ -24,7 +40,12 @@ function startAudio(){
   }
   if(ac.state!=='running')ac.resume().catch(()=>{})
   return true
- }catch{return false}
+ }catch{
+  ac=null
+  nativeMusic=new Audio()
+  nativeMusic.loop=true
+  return true
+ }
 }
 // Some mobile browsers suspend Web Audio when the speech element ends.
 function resumeScore(){
@@ -50,12 +71,14 @@ function checkScore(){
 }
 function playSpeech(a){
  startAudio()
- syncScore()
  if(!watchedVoices.has(a)){
   watchedVoices.add(a)
   for(const e of ['playing','pause','ended','error'])a.addEventListener(e,syncScore)
  }
- return a.play()
+ // Start speech within the tap, independently of the music backend.
+ const playback=a.play()
+ syncScore()
+ return playback
 }
 function cueForPage(){
  if(document.hidden)return null
@@ -92,10 +115,11 @@ function fadeCue(seconds){
  source.stop(t+seconds)
 }
 function syncScore(){
+ if(nativeMusic)return syncNativeMusic()
  if(!ac)return
  const next=cueForPage(),t=ac.currentTime
  if(next)resumeScore()
- const speaking=[rec,tourAudio,demoAudio,finalVoice,encounter?.soundTrack].some(a=>a&&!a.paused&&!a.ended)
+ const speaking=isSpeaking()
  syncScenery(speaking)
  const effectsMuted=document.hidden||muted||touring||presenting
  const effectsVolume=speaking ? .35 : .62

@@ -150,7 +150,7 @@ function win(m,extra=''){
   ensureBadges()[m.i]=Math.max(ensureBadges()[m.i],rating);save();draw()
  }
  bell(3)
- if(!muted)note(784,ac.currentTime+.18,.72,.13)
+ if(ac&&!muted)note(784,ac.currentTime+.18,.72,.13)
  $('progress').textContent=prizes[m.i]+' · '+starText(rating)
  $('message').textContent=m.practice?'试玩完成':('印记已收录　'+starsCount()+' / 33 星')
  const done=()=>{if(m!==run)return
