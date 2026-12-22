@@ -21,7 +21,7 @@ function converse(site,quick=false,after=null,player=null){
   :!assets.viewTalk[n]&&site===11?[script[2],script[3]]:script.slice(0,2)
  const box=document.createElement('dialog')
  const soundTrack=player||new Audio()
- const scene=encounter={site,box,quick}
+ const scene=encounter={site,box,quick,soundTrack}
  const previous=player?null:rec
  const resume=previous&&!previous.ended&&!previous.paused
  if(resume){

@@ -5,10 +5,10 @@ function setupLandscape(template){
  gate.id='phoneGate'
  gate.innerHTML=`<small class="edition">__VERSION__</small><div class="gateCopy">
   <img alt="重走长征路" src="__title__">
-  <div class="byline">浙江中医药大学　林佳静</div><p>请横拿手机，点击下方按钮</p>
+  <div class="byline">浙江中医药大学　林佳静</div><p>点击下方按钮，自动横屏显示</p>
   <button class="cta" type="button">
    <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="6" width="24" height="16" rx="3"/><path d="M21 12v4"/></svg>
-   全屏进入（横屏）
+   横屏进入
   </button></div>`
  document.body.append(gate)
  const frame=document.createElement('iframe')
@@ -34,10 +34,7 @@ function setupLandscape(template){
  addEventListener('hashchange',()=>frame.contentWindow?.visitDemo?.())
  window.leaveWide=async()=>{
   entered=false
-  button.innerHTML=initialButton
   prompt.textContent=initialPrompt
-  button.onclick=start
-  retry.hidden=true
   frame.remove()
   loaded=false
   gate.hidden=false
@@ -45,12 +42,8 @@ function setupLandscape(template){
   try{await (document.exitFullscreen||document.webkitExitFullscreen)?.call(document)}catch{}
  }
  const button=gate.querySelector('button')
- const initialButton=button.innerHTML, prompt=gate.querySelector("p"), initialPrompt=prompt.textContent
- const retry=document.createElement('button')
- retry.className='minor'
- retry.textContent='重试全屏'
- retry.hidden=true
- button.after(retry)
+ const prompt=gate.querySelector('p'),initialPrompt=prompt.textContent
+ const wechat=/MicroMessenger/i.test(navigator.userAgent)
  const isFull=()=>document.fullscreenElement||document.webkitFullscreenElement||matchMedia('(display-mode: fullscreen)').matches
  async function requestWide(){
   const root=document.documentElement
@@ -64,22 +57,15 @@ function setupLandscape(template){
   }catch{}
   return !!isFull()
  }
- async function start(){
-  button.disabled=retry.disabled=true
-  const ok=await requestWide()
-  button.disabled=retry.disabled=false
-  if(ok)return enter()
-  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)
-  gate.querySelector('p').textContent=/MicroMessenger/i.test(navigator.userAgent)?'微信未开启全屏。点右上角「···」选择「在浏览器打开」。':'未进入全屏。'+(ios?'请用 Safari 分享到主屏幕，再从图标启动。':'请用 Chrome 打开，或重试全屏。')
-  button.textContent='仅横屏进入'
-  button.onclick=enter
-  retry.hidden=false
+ button.onclick=()=>{
+  // WeChat uses the rotated viewport directly. Native fullscreen is optional.
+  if(!wechat)requestWide()
+  enter()
  }
- button.onclick=retry.onclick=start
  let current='__VERSION__'
  let gameHTML
  async function enter(){
-  button.disabled=retry.disabled=true
+  button.disabled=true
   prompt.textContent='正在检查版本…'
   const controller=new AbortController()
   const timer=setTimeout(()=>controller.abort(),12000)
@@ -104,7 +90,7 @@ function setupLandscape(template){
    return
   }finally{
    clearTimeout(timer)
-   button.disabled=retry.disabled=false
+   button.disabled=false
   }
   entered=true
   gate.hidden=true
@@ -114,7 +100,7 @@ function setupLandscape(template){
    frame.srcdoc=gameHTML||'<!DOCTYPE html><html lang="zh-CN"><head>'+document.head.innerHTML+'</head><body>'+template.innerHTML+'</body></html>'
    document.body.append(frame)
   }
-  if(entered)try{await screen.orientation.lock('landscape')}catch{}
+  if(entered&&!wechat)try{await screen.orientation.lock('landscape')}catch{}
  }
 }
 if(document.getElementById('phoneGame'))setupLandscape(document.getElementById('phoneGame'))
