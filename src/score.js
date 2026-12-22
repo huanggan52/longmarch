@@ -50,6 +50,7 @@ function checkScore(){
 }
 function playSpeech(a){
  startAudio()
+ syncScore()
  if(!watchedVoices.has(a)){
   watchedVoices.add(a)
   for(const e of ['playing','pause','ended','error'])a.addEventListener(e,syncScore)

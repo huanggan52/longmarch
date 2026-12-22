@@ -40,7 +40,7 @@ function playFinal(id=34){
  stopFinal();silence()
  const el=$('finalRead')
  if(!el)return
- const a=finalVoice=presenting?demoPlayer:new Audio()
+ const a=finalVoice=presenting?demoPlayer:speechClip()
  a.src=assets.audio[id]
  el.textContent='暂停旁白'
  a.onended=()=>{

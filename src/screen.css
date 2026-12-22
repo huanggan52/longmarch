@@ -214,7 +214,7 @@ aside{right:max(var(--edge),var(--safeR))}
 }
 
 #phonePlayer{position:fixed;left:0;top:0;transform-origin:0 0;border:0;background:#12181b}
-#phoneGate{position:fixed;inset:0;display:grid;place-items:end center;padding-bottom:max(10vh,var(--safeB));background:linear-gradient(transparent 25%,#100f11ed 87%),url(__gateCover__) 68% center/cover}
+#phoneGate{position:fixed;inset:0;display:grid;place-items:end center;padding-bottom:max(15vh,var(--safeB));background:linear-gradient(transparent 25%,#100f11ed 87%),url(__gateCover__) 68% center/cover}
 #phoneGate .gateCopy{text-align:center;width:min(85vw,460px);text-shadow:0 2px 8px #190f08}
 #phoneGate img{width:100%;display:block;margin:14px auto 0}
 #phoneGate .years{letter-spacing:.18em;color:#ffdc95;font:600 15px Georgia,serif}

@@ -100,7 +100,7 @@ function mountFolio(id){
  const torches=art.querySelectorAll('.torch'),days=art.querySelectorAll('.dayView')
  const sky=id==='sky'
  let current=-1,position=0,timer,drag,reading=false,resume=false,serial=0,fromStart=false
- const voice=new Audio()
+ const voice=speechClip()
  voice.volume=.9
  function paint(value){
   position=Math.max(0,Math.min(1,value))

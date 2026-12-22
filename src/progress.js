@@ -42,7 +42,7 @@ function walkScene(){
 function readAloudGuide(n){
  if(muted)sound()
  silence()
- const a=rec=new Audio(assets.guide[n])
+ const a=rec=speechClip(assets.guide[n])
  a.volume=.91
  a.onended=()=>{
   if(rec!==a||muted||!playing||touring||presenting||!needsViews()||currentView().n!==n||document.querySelector('dialog[open]')||!dialogueStops.has(n))return
