@@ -15,6 +15,7 @@ function enterTour(index=0,fromWalk=false){
  goView(index)
 }
 function tourStop(){
+ if(inStory)encounter?.stop(false)
  clearTimeout(nextTimer)
  if(tourAudio){tourAudio.ontimeupdate=tourAudio.onerror=tourAudio.onended=null;tourAudio.pause();tourAudio=null}
 }
@@ -121,6 +122,7 @@ function goView(n){
  guideAudio()
 }
 function tourClosePage(){
+ if(inStory)return rememberJourney()
  const voiced=narratorOn
  pauseGuide()
  finalPage('tour',voiced)
@@ -133,14 +135,14 @@ function tourCatalogue(){
  dlg.querySelector('[aria-current="true"]')?.scrollIntoView({block:'nearest'})
 }
 function tourMap(i=touring.site){
- pauseGuide()
+ readingBreak()
  modal('中央红军长征　·　路线示意','沿线看全景',`<div class="atlas-layout"><div>${atlas(i,false,true)}<div class="mapfine">选地名查看各站 · 行程连线不代表实测路径</div></div>
  <div class="profile"><div class="date">${chapters[i].date}</div><h3>${chapters[i].place} · ${tourLabels[i]}</h3><p>${chapters[i].fact}</p>
  <div class="viewSet">${atSite(i).map(tourThumb).join('')}</div></div></div>`,true)
  dlg.classList.add('mapDialog')
 }
 function tourDetails(){
- pauseGuide()
+ readingBreak()
  const v=touring,s=v.site
  const source=s===1?references():v.picture==='torches'?'陆定一《老山界》、中共党史出版社《红军长征史》':
   s===4?references(folios.pass.sources):s===10?references(folios.sky.sources):

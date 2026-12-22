@@ -7,6 +7,15 @@ try{
  const n=Number(localStorage.getItem('march-scene'))
  if(Number.isInteger(n)&&exhibits360[n])bookmark=n
 }catch{}
+function readingBreak(){
+ if(!inStory)return pauseGuide()
+ autoGuide=false
+ encounter?.stop(false)
+ tourStop()
+ $('tourVoice').innerHTML=icon('audio')+'听讲解'
+ $('continuous').textContent='连续讲解'
+ $('continuous').setAttribute('aria-pressed','false')
+}
 function beginStory(n=bookmark){
  inStory=true
  enterTour(n)
@@ -28,7 +37,7 @@ function storyScene(v){
  <span>${partTitle(s)}　${pad(s+1)}/12</span><i>${chapters.map((c,i)=>`<b class="${i===s?'here':i<s?'past':''}"></b>`).join('')}</i></button>`
 }
 function storyIndex(){
- pauseGuide()
+ readingBreak()
  modal('从于都到陕北','五章十二站',parts.map((title,k)=>
  `<div class="partRow"><strong>${'一二三四五'[k]} · ${title}</strong>${chapters.map((c,i)=>partAt(i)===k?`<button aria-current="${i===touring.site}" onclick="goView(${atSite(i)[0].n})">${c.place}</button>`:'').join('')}</div>`).join('')+
  '<button class="minor" onclick="beginStory(0)">从头出发</button>',true)
@@ -56,9 +65,8 @@ function followVoice(a,text,who){
  update()
 }
 function memoryVoice(a,id,done){
- const n=touring.n
  nextTimer=setTimeout(()=>{
-  if(tourAudio!==a||touring?.n!==n)return
+  if(tourAudio!==a)return
   a.src=assets.audio[id]
   followVoice(a,readings[id],'昌奉')
   a.onended=done
@@ -121,6 +129,7 @@ function onward(n){
  const start=performance.now(),reduced=matchMedia('(prefers-reduced-motion:reduce)').matches
  function finish(){
   if(!panel.isConnected)return
+  panel.close()
   panel.remove()
   if(touring===prev)goView(n)
  }
@@ -161,7 +170,7 @@ function rememberPlace(i){
  try{localStorage.setItem('march-seen-'+i,'1')}catch{}
 }
 function openNotebook(k=partAt(touring.site)){
- pauseGuide()
+ readingBreak()
  const places=Array.from(seenSites).sort((a,b)=>a-b).filter(i=>partAt(i)===k)
  modal('行军手记　·　'+parts[k],'写给今天',`
  <div class="noteTabs">${parts.map((part,i)=>`<button aria-pressed="${i===k}" onclick="openNotebook(${i})">${part}</button>`).join('')}</div>
@@ -180,4 +189,61 @@ function openNotebook(k=partAt(touring.site)){
    $('savedNote').textContent='已保存到本机'
   }catch{$('savedNote').textContent='浏览器未允许保存，仅本次有效'}
  }
+}
+
+function rememberJourney(){
+ tourStop()
+ encounter?.stop(false)
+ autoGuide=false
+ modal('回望来路','那年，他十九岁。',`
+ <div id="retrace">${atlas(1,true)}
+ <section><div class="memoryImage"></div>
+ <small id="whereThen"></small><p id="whoThen"></p>
+ <button class="minor" id="skipRecall" onclick="afterJourney()">走进尾声 ›</button></section></div>`,true)
+ dlg.classList.add('finalPage','recall')
+ syncScore()
+ const panel=$('retrace'),routes=panel.querySelectorAll('.track'),pins=panel.querySelectorAll('.site')
+ const leg=panel.querySelector('#leg'),pin=panel.querySelector('#traveler')
+ const photo=panel.querySelector('.memoryImage')
+ const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches
+ const started=performance.now()
+ let index=-1
+ function drawMemory(t){
+  if(!dlg.open||!panel.isConnected)return
+  const elapsed=Math.max(0,t-started)/3400
+  if(elapsed>=12)return afterJourney()
+  const i=Math.floor(elapsed)
+  if(i!==index){
+   index=i
+   routes.forEach((path,j)=>path.classList.toggle('past',j<i))
+   pins.forEach((site,j)=>{
+    site.classList.toggle('picked',j===i)
+    site.classList.toggle('visited',j<=i)
+   })
+   $('whereThen').textContent=chapters[i].date+'　'+chapters[i].place
+   $('whoThen').textContent=notebookLines[i]
+   photo.style.backgroundImage='url("'+demoReel[i].preview+'")'
+   if(routes[i])leg.setAttribute('d',routes[i].getAttribute('d'))
+  }
+  const u=i===11?1:reduced?0:Math.min(1,(elapsed-i)*1.1)
+  const point=leg.getPointAtLength(u*leg.getTotalLength())
+  leg.style.strokeDashoffset=1-u
+  pin.setAttribute('transform',`translate(${point.x} ${point.y})`)
+  requestAnimationFrame(drawMemory)
+ }
+ drawMemory(started)
+}
+function afterJourney(){
+ modal('回望来路　·　吴起镇','那年，他十九岁。',`
+ <div class="arrival"><span><b>1935 年 10 月</b>中央红军抵达陕北吴起镇</span>
+ <span><b>1936 年 10 月</b>红军三大主力会师，长征胜利结束</span></div>
+ <div class="keepsake"><p>从于都到陕北，你最想记住谁？</p>
+ <button class="minor" id="finalRead" onclick="toggleFinal()">听尾声</button></div>
+ <div class="row"><button class="minor" onclick="rememberJourney()">重看路线</button>
+ <button class="minor" onclick="openNotebook()">翻手记</button>
+ <button class="minor sendThought" onclick="askExit(leaveTour,true)">留下感想</button>
+ ${mainBtn('回到封面','leaveTour()')}</div>`,true)
+ dlg.classList.add('finalPage','arrivalPage')
+ if(narratorOn)playFinal()
+ syncScore()
 }

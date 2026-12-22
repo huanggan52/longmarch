@@ -1,10 +1,14 @@
-function askExit(done){
+function askExit(done,reflection=false){
  const box=document.createElement('dialog')
  box.className='exitNote'
  const local=gameWindow.location.hostname==='112.124.104.171'||gameWindow.location.hostname==='127.0.0.1'
  box.innerHTML=`<h2 tabindex="-1">离开前，想说点什么？</h2>
  ${local?'<textarea maxlength="500" aria-label="意见或建议" placeholder="哪一幕让你印象最深？有什么可以改进的地方？"></textarea><small role="status">选填，最多 500 字。请勿填写个人信息。</small>':'<p><a target="_blank" rel="noopener" href="http://112.124.104.171/feedback.html">打开反馈页，提交意见或建议 ↗</a></p>'}
  <div><button class="minor">跳过并退出</button>${local?'<button class="cta">提交并退出</button>':''}</div>`
+ if(reflection){
+  box.querySelector('h2').textContent='你最想记住谁？为什么？'
+  if(local)box.querySelector('textarea').placeholder='选填，提交后交给教学团队。不会附带私人手记。'
+ }
  document.body.append(box)
  box.onclose=()=>box.remove()
  box.showModal()
