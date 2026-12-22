@@ -15,6 +15,8 @@ function storyScene(v){
  bookmark=v.n
  try{localStorage.setItem('march-scene',v.n)}catch{}
  const s=v.site
+ rememberPlace(s)
+ document.querySelector('.catalog').insertAdjacentHTML('beforebegin','<button class="myNotes" onclick="openNotebook()">手记</button>')
  const line=document.querySelector(".guideText p")
  line.className="storyLine"
  line.textContent=assets.brief[v.n].match(/^[^。！？]*[。！？]/)[0]
@@ -112,7 +114,7 @@ function onward(n){
  panel.className='onRoad'
  panel.innerHTML=atlas(v.site,true)+`<section><small>${partTitle(v.site)}</small>
  <h2>${chapters[i].place} → ${chapters[v.site].place}</h2>
- <p>${roadLines[i]}</p><button class="minor">抵达${chapters[v.site].place} ›</button></section>`
+ <p>${roadLines[i]}</p>${partAt(i)!==partAt(v.site)?`<div class="roadQuestion">${todayPrompts[partAt(i)]}</div>`:''}<button class="minor">抵达${chapters[v.site].place} ›</button></section>`
  document.body.append(panel)
  panel.showModal()
  const leg=panel.querySelector('#leg'),pin=panel.querySelector('#traveler')
@@ -135,4 +137,47 @@ function onward(n){
   requestAnimationFrame(tick)
  }
  tick(start)
+}
+
+const todayPrompts=[
+ '第一次离开家时，谁替你收拾了行李？',
+ '如果只能向后来的人讲起一个人，你会讲谁？',
+ '发现原来的办法行不通，你会怎样向同伴开口？',
+ '有人说“我还能走”，你会留意他身上的哪些变化？',
+ '走到今天，有哪一双扶过你的手，你一直记得？'
+]
+const notebookLines=[
+ '脚下的桥板，还带着门环。','点过名字，江面上只听见水声。','向贵州走，前面的路变了。',
+ '小楼的灯亮了一夜。','草鞋快磨穿了，队伍又渡过赤水。','船刚靠岸，又得划回去。','桥上的人走过，铁索还在晃。',
+ '伸出手的时候，风雪还没停。','一只搪瓷缸，几个人分。','一张旧报纸，带来了远方的消息。','醒来时，身上多了一件大衣。','放下两床毯子，又想起于都的门。'
+]
+const seenSites=new Set(),chapterNotes={}
+try{
+ for(let i=0;i<12;i++)if(localStorage.getItem('march-seen-'+i))seenSites.add(i)
+ for(let k=0;k<5;k++)chapterNotes[k]=localStorage.getItem('march-note-'+k)||''
+}catch{}
+function rememberPlace(i){
+ seenSites.add(i)
+ try{localStorage.setItem('march-seen-'+i,'1')}catch{}
+}
+function openNotebook(k=partAt(touring.site)){
+ pauseGuide()
+ const places=Array.from(seenSites).sort((a,b)=>a-b).filter(i=>partAt(i)===k)
+ modal('行军手记　·　'+parts[k],'写给今天',`
+ <div class="noteTabs">${parts.map((part,i)=>`<button aria-pressed="${i===k}" onclick="openNotebook(${i})">${part}</button>`).join('')}</div>
+ <section class="noteLeaves">${places.map(i=>`<div><small>${chapters[i].date}　${chapters[i].place}</small><p>${notebookLines[i]}</p></div>`).join('')||'这一章还没走到。'}</section>
+ ${k===3?'<details><summary>从照护者的角度</summary><p>六盘山上，昌奉掉队后，同行的人回头发现了他。在见习或志愿服务中，谁最容易因为不主动求助而被忽略？</p></details>':''}
+ <label for="myNote">${todayPrompts[k]}</label>
+ <textarea id="myNote" maxlength="300" rows="2" placeholder="愿意的话，写下一句话"></textarea>
+ <div class="row"><small id="savedNote" role="status">手记只保存在本机</small>${mainBtn('返回旅程','dlg.close()')}</div>`,true)
+ dlg.classList.add('myBook')
+ const field=$('myNote')
+ field.value=chapterNotes[k]||''
+ field.oninput=()=>{
+  chapterNotes[k]=field.value
+  try{
+   localStorage.setItem('march-note-'+k,field.value)
+   $('savedNote').textContent='已保存到本机'
+  }catch{$('savedNote').textContent='浏览器未允许保存，仅本次有效'}
+ }
 }

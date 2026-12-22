@@ -41,3 +41,14 @@ dialog.onRoad{width:min(94vw,1050px);padding:clamp(12px,2.8vw,36px)}
 .onRoad .legend,.onRoad .here{display:none}
 .onRoad::backdrop{background:#110c08c9}
 @media (orientation:portrait){.onRoad[open]{grid-template-columns:1fr;gap:12px}.onRoad .chart{max-width:55vh;margin:auto;width:100%}}
+.story .myNotes{margin-right:1em;font-size:clamp(13px,1.5vw,17px);color:#ffdfaa}
+.roadQuestion{border-left:2px solid #ab4835;padding-left:1em;margin-bottom:1em;font:500 clamp(13px,1.3vw,18px)/1.65 var(--serif)}
+.noteTabs{display:flex;gap:1.3em}
+.noteTabs button{min-height:36px}
+.noteTabs [aria-pressed=true]{color:#9d3024;border-bottom:2px solid currentColor}
+.noteLeaves{display:flex;gap:1em;padding:16px 0;color:#704e31}
+.noteLeaves>div{flex:1;border-top:1px solid #bd9971;padding-top:8px}
+.noteLeaves p{margin:4px 0;font-size:15px}
+.myBook label{display:block;margin:1em 0 .55em;font:600 17px var(--serif)}
+.myBook textarea{font:16px/1.6 var(--serif);width:100%;background:#fff7;border:1px solid #b39069;padding:10px;color:#341c0d}
+@media(max-width:640px){.noteLeaves{display:block}.story .myNotes{margin-right:6px}.story .pathMeter{font-size:11px}}
