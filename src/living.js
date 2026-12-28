@@ -12,7 +12,7 @@ const memories=[
 ]
 const today=[
  [0,'于都贡江沿岸','2017','Ee0703','A_photo_of_yudu_city_beside_the_gong_river.jpg','江岸的房屋变了，河还在。找找两幅画面中的小船，想想当年的百姓怎样帮助人们过河。'],
- [3,'遵义会议会址','2005','小小新手','ZunyiMeeting.jpg','看看实景中二楼的长廊和窗户。场景画里的灯光，只是用来想象那个冬夜的。'],
+ [3,'遵义会议会址','2005','小小新手','ZunyiMeeting.jpg','看看实景中二楼的长廊和窗户。'],
  [6,'从西岸看泸定桥','2026','N509FZ','Luding_Bridge_from_the_west_(20260205115349).jpg','照片上有了平整的桥面。今天走过的桥，与当年抢渡时的桥况有什么不同？'],
  [10,'从六盘山纪念馆西眺','2010','董辰兴','六盘山红军长征纪念馆西眺.jpg','顺着山谷找一找远处的路。试着解释，为什么陈昌奉说山顶近在眼前，自己却再也迈不开步？']
 ]
@@ -170,7 +170,7 @@ function answerQuery(q){
  const rows=chapters.map((c,i)=>[c.place+' · '+watchFor[i],answers[i],i,c.fact])
  rows.push(['陈昌奉是谁？','陈昌奉（1915—1986），江西宁都人，长征中担任毛泽东警卫员。本文主线根据他的回忆选编。',-1,'警卫员 身份 主人公'])
  memories.slice(1).forEach(m=>rows.push([m[2],m[3],-1,m[1]]))
- rows.push(['湘江 · 三万余人代表什么？',chapters[1].fact,1,'八万六千 8.6万人 牺牲 减员'])
+ rows.push(['湘江 · 湘江战役后，队伍还剩多少人？',chapters[1].fact,1,'八万六千 8.6万人 牺牲 减员'])
  for(const {site,hash} of folioScenes){
   const {label,stops,sources}=folios[hash]
   for(const [mark,where,copy] of stops){

@@ -142,7 +142,7 @@ function tourCatalogue(){
 }
 function tourMap(i=touring.site){
  readingBreak()
- modal('中央红军长征　·　路线示意','沿线看全景',`<div class="atlas-layout"><div>${atlas(i,false,true)}<div class="mapfine">选地名查看各站 · 行程连线不代表实测路径</div></div>
+ modal('中央红军长征　·　路线示意','沿线看全景',`<div class="atlas-layout"><div>${atlas(i,false,true)}<div class="mapfine">点选地名，查看各站</div></div>
  <div class="profile"><div class="date">${chapters[i].date}</div><h3>${chapters[i].place} · ${tourLabels[i]}</h3><p>${chapters[i].fact}</p>
  <div class="viewSet">${atSite(i).map(tourThumb).join('')}</div></div></div>`,true)
  dlg.classList.add('mapDialog')

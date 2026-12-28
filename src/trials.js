@@ -280,7 +280,7 @@ function news(m){
   for(let i=0;i<5;i++)rect(p,j*220+13,215+i*9,180+Math.sin(i)*12,3,'#6b5543')
   for(let i=0;i<8;i++)rect(p,j*220+29,301+i*9,143+Math.cos(i)*28,3,'#816747')
  })
- txt(p,'据史实改写 · 非原报',334,384,17,ink)
+ txt(p,'据史实改写',334,384,17,ink)
  m.tiles=shuffled([0,1,2,3,4,5,6,7,8])
  if(m.boost){let u=m.tiles.indexOf(0);[m.tiles[u],m.tiles[0]]=[m.tiles[0],0]}
  if(!m.practice&&state.gear?.includes(3))for(let j of [1,2]){let u=m.tiles.indexOf(j);[m.tiles[u],m.tiles[j]]=[m.tiles[j],j]}

@@ -63,7 +63,7 @@ function openRiver(k=0){
  <header><h2>四渡赤水</h2><button id="closeRiver" aria-label="关闭地图" onclick="riverBox.close()">${icon('x')}</button></header>
  <div class="riverTabs">${riverLegs.map((l,j)=>`<button onclick="selectRiver(${j})">${l.title.slice(0,2)}</button>`).join('')}</div>
  <div id="riverCaption" aria-live="polite"></div>
- <div class="riverFoot"><a href="https://tv.cctv.com/2024/10/20/VIDEdTQ7xVjoZTWhJi07aW2h241020.shtml" rel="noreferrer" target="_blank">央视讲解 ↗</a>　双方路线仅作动向示意</div>
+ <div class="riverFoot"><a href="https://tv.cctv.com/2024/10/20/VIDEdTQ7xVjoZTWhJi07aW2h241020.shtml" rel="noreferrer" target="_blank">央视讲解 ↗</a>　双方行军示意图</div>
  <div class="riverControls"><button id="riverPlay" onclick="toggleRiver()"></button>
  <button id="riverNext" onclick="selectRiver((riverIndex+1)%4)"></button></div></section>`
  riverBox.showModal()

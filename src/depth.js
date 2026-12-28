@@ -328,7 +328,7 @@ function specimen(i){
   const g=paper.getContext('2d');g.fillStyle='#ebdbb9';g.fillRect(0,0,768,920)
   txt(g,'陕 北 消 息',384,103,101,ink);rect(g,38,189,688,8,ink)
   for(let y=0;y<29;y++)for(let x=0;x<3;x++)rect(g,38+237*x,226+y*20,191+16*Math.sin(x+y),8,'#625344')
-  txt(g,'教学示意 · 非报纸原件',384,865,34,ink)
+  txt(g,'据史实改写',384,865,34,ink)
   cube(0xdbc69d,0,0,0,1.83,2.2,.045)
   const map=new T.CanvasTexture(paper);map.colorSpace=T.SRGBColorSpace
   mesh(new T.PlaneGeometry(1.83,2.2),0xffffff,0,0,.024,{map})

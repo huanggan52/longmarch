@@ -5,7 +5,7 @@ const xiangSources=[
  ['新华社 · 陈树湘','https://www.xinhuanet.com/politics/2017-07/09/c_1121289268.htm']
 ]
 const references=(sources=xiangSources)=>sources.map(([title,url])=>'<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+title+' ↗</a>').join('　')
-const poemSource='毛泽东《毛泽东诗词集》，中央文献出版社，1996年。按行程配读，场景日期不代表落笔日期。'
+const poemSource='毛泽东《毛泽东诗词集》，中央文献出版社，1996年。'
 const contextNotes=[
  ['群众支前','渡河要木料。百姓卸下自家的门板、床板，木匠和船工也赶到江边。过桥的人越多，脚下的门板就越不能松。'],
  ['生死攸关的五昼夜','从11月27日至12月1日，红军抢渡湘江。过了江的人，靠的是许多没能过江的人。'],

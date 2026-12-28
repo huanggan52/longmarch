@@ -134,7 +134,7 @@ function followVoice(a,text,who){
 }
 const turningPoints=[
  ['为什么离开家乡？','第五次反“围剿”失利，中央红军被迫转移。于都百姓连夜架桥，让大部队得以渡河。','集结｜借船搭桥｜夜渡'],
- ['渡口背后，谁在争取时间？','行军队伍长，辎重多。主力渡江时，阻击部队仍在东岸作战。','出发 8.6 万余｜湘江战后 3 万余'],
+ ['渡口背后，谁在争取时间？','行军队伍长，辎重多。主力渡江时，阻击部队仍在东岸作战。','于都出发约 8.6 万人｜湘江战后 3 万余人'],
  ['路走不通，怎样转向？','通道会议促成向贵州转兵。随后召开的黎平会议，正式作出改变战略方针的决定。','通道｜黎平｜遵义'],
  ['小楼里改变了什么？','遵义会议总结第五次反“围剿”和长征初期的教训，集中解决军事和组织问题。','检讨失利｜纠正错误｜调整领导'],
  ['为什么四次过同一条河？','追兵向一岸集中，另一岸就有了空隙。反复改变渡河方向，给红军争取了主动。','西渡｜东返｜西渡｜东返'],
@@ -151,11 +151,9 @@ function historyPage(v,source,poem){
  modal(chapters[i].place+'　·　'+chapters[i].date,title,`
  <div class="factChain">${steps.split('｜').map((x,k)=>`<span style="--k:${k}">${x}</span>`).join('')}</div>
  <p class="teach">${text}</p>
- ${i===1?'<small>人数变化含掉队等多种减员，不能直接当作牺牲人数。</small>':''}
  <details><summary>近看 · ${v.item}</summary><p>${v.story}</p><p>${v.detail}</p></details>
  ${poem?.length?`<details><summary>沿途诗词</summary>${poem.map(p=>'<h3>'+p.poem+'</h3><p>'+p.lines.join('<br>')+'</p>').join('')}<small>${poemSource}</small></details>`:''}
- <details><summary>史料与影像</summary><p>人物独白和对话为情境演绎。历史背景参阅《中国共产党简史》第三章。</p>
- <p>${source}　${references([['陈昌奉《跟随毛主席长征》',mainSource]])}</p>${filmLink(i)}</details>
+ <details><summary>史料与影像</summary><p>${source}　${references([['陈昌奉《跟随毛主席长征》',mainSource]])}</p>${filmLink(i)}</details>
  <div class="row"><button class="minor" onclick="${i===4?'openRiver()':'tourMap()'}">${i===4?'看四渡推演':'查看路线'}</button>${mainBtn('继续环视','dlg.close()')}</div>`,true)
  dlg.classList.add('historyPage')
 }
