@@ -22,8 +22,8 @@
 .introwall{position:absolute;inset:var(--bar) 0;overflow:hidden}
 .introwall::before,.introwall::after{content:"";position:absolute;inset:0}
 .introwall::before{
- background:var(--bridge) 34% 39%/cover;
- transform-origin:0 39%;transform:scale(1.12);animation:bridgeReveal 14s ease-in-out both
+ background:var(--bridge) 70% 32%/cover;
+ transform-origin:70% 36%;transform:scale(1.12);animation:bridgeReveal 14s ease-in-out both
 }
 .introwall::after{
  background:linear-gradient(90deg,#100b09eb,#190f0acc 23%,#1d120c70 42%,transparent 62%),

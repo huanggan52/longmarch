@@ -42,53 +42,96 @@ def flag(x,y,s,col='c02417',direction=1):
  line([xy(t/150,0) for t in range(151)],'ff7740',s*.005)
  line([xy(.008,0),xy(.008,1)],'d29a66',s*.01)
 def walker(x,y,h,col='161d20',banner=False,flip=1,step=1):
- def pts(a):return [(x+i*h*flip/100,y-j*h/100) for i,j in a]
- dark=c(col); lit=mix(dark,'ba7651',.28);rim=mix(dark,'ffbe76',.76)
- def p(a,z=dark):poly(pts(a),z)
- def l(a,z=lit,w=.55):line(pts(a),z,h*w/100)
- def o(a,b,r,q,z):
-  u,v=pts([(a,b)])[0];oval(u,v,h*r/100,h*q/100,z)
- # far leg, puttees and cloth shoes
- for k in [-1,1]:
-  d=k*step;u=d*(10 if k==-1 else 6);v=d*13;z=dark if k==1 else mix(dark,'100f12',.6)
-  p([(k*7-6,50),(k*7+5,50),(u+6,31),(u+5,26),(u+4,24),(v+2,6),(v-3,5),(u-4,23),(u-6,26),(u-5,29)],z)
-  p([(v-3.4,7),(v+2,7),(v+3,2),(v+2,0),(v-8,0),(v-9,2),(v-7,4)],z)
-  for t in range(6):
-   a=u+(v-u)*t/6;l([(a-3.7,24-3*t),(a+2.7,22-3*t)],lit,.8)
-  l([(k*7-6,46),(u-5,32),(u-5,27),(v-3,6),(v-8,3)],rim,.38)
-  p([(k*7-6,47),(u-5,32),(u-4,27),(u-2,31),(u-3,32),(u+1,38)],lit)
+ # Local pose randomness must not disturb the seeded scenery around the column.
+ rng=R.Random(int(x*337+y*11+h*101))
+ recede=rng.choice([-1,1])
+ lean=rng.uniform(.3,4.7)
+ spread=max(.12,min(step,1.2))
+ tone=mix(col,'727986',rng.uniform(.19,.41))
+ shadow=mix(col,'080a10',.46)
+ brown=mix(col,'985732',.40)
+ face=mix(col,'cf8257',.54)
+ cloth=mix(tone,'aaa292',.21)
+ lit=mix(tone,'cda576',.47)
+ rim=mix(tone,'ffd28a',.86)
+ def point(a,b):return x+(a-lean*max(0,b-47)/53)*flip*h*.01,y-b*h*.01
+ def poly2(shade,*pts):poly([point(*t) for t in pts],shade)
+ def stroke(shade,w,*pts):line([point(*t) for t in pts],shade,h*w*.01)
+ def dot(shade,a,b,r,q):oval(*point(a,b),r*h*.01,q*h*.01,shade)
+ # Staggered gait, puttees and straw soles.
+ for sign in [-recede,recede]:
+  hip=sign*4.8
+  knee=hip+sign*spread*2.2
+  raised=spread*rng.uniform(2,7) if sign==recede else 0
+  ankle=hip+sign*(1+spread*rng.uniform(1.2,4.7))
+  hem=26+raised*.72
+  shoe=raised+4
+  tone2=mix(tone,shadow,.26 if raised else .12)
+  poly2(shadow,(ankle-3,shoe+1),(ankle+2.7,shoe+1),(ankle+3.6,raised+.9),(ankle+1,raised),(ankle-7,raised),(ankle-7,raised+2))
+  stroke(lit,.62,(ankle-6,raised+.45),(ankle-.7,raised+.4),(ankle+2,raised+1))
+  poly2(tone2,(knee-4,hem+4),(knee+4,hem+4),(knee+4,hem-4),(ankle+2.5,shoe),(ankle-2,shoe-1),(ankle-3.6,shoe),(knee-4,hem-5))
+  for i in range(5):
+   t=(i+.8)*.18;a=ankle+(knee-ankle)*t;b=shoe+(hem-shoe)*t
+   stroke(mix(cloth,shadow,.29),.55,(a-2.8,b+.6),(a,b-1),(a+2.2,b-.4))
+  stroke(lit,.6,(knee-3.5,hem-1),(knee-3.5,hem-6),(ankle-2.5,shoe))
+  poly2(tone2,(hip-5.5,49),(hip+6,48),(hip+6,43),(knee+6,hem+10),(knee+5,hem+8),(knee+6.6,hem+5),(knee+5,hem+1),(knee+2,hem-1),(knee-4,hem),(knee-6,hem+2),(knee-5,hem+6),(knee-6,hem+12))
+  poly2(shadow,(knee+4,hem+2),(knee-2,hem+1),(knee+2,hem+5),(knee-4,hem+7),(knee+3,hem+7),(hip+2,45),(hip+6,47))
+  stroke(cloth,.75,(knee-5,hem+4),(knee-2,hem+3),(knee+1,hem+4))
+  stroke(lit,.53,(hip-5,44),(knee-5,hem+11),(knee-4,hem+8),(knee-5,hem+4))
+ # Head and an octagonal cap, seen in three-quarter rear view.
+ dot(shadow,0,88.6,6.5,8.3)
+ poly2(face,(-6,92),(-6.1,89),(-7.7,86),(-6.4,85),(-5.8,82),(-4,81),(-3,78),(4,80),(3,86),(-2,88),(-3,92))
+ dot(brown,-1.5,87,1.6,2.2)
+ stroke(lit,.65,(-6,89),(-7.3,86),(-6,86))
+ poly2(tone,(-11,91.2),(-7,94),(-6,97),(-.7,100),(5.3,99),(7.6,96),(6.2,91.8),(3,90),(-3.5,92))
+ poly2(cloth,(-6,96),(-1,99.5),(3.6,98.8),(.5,97),(-.6,94.4),(-7,94))
+ stroke(shadow,.7,(-10,91),(-6,93),(-2,93),(5.8,92))
+ stroke(rim,.68,(-10.6,91.4),(-7,94.2),(-6,97),(-.6,100),(4,99))
+ # Tunic, cuffs and rolled sleeves.
+ poly2(shadow,(-8,81),(5,81),(13,77),(16,69),(10,54),(12,45),(5,42),(-13,45),(-11,57),(-15,73))
+ poly2(tone,(-9,78),(-3,82),(6,81),(11,78),(8,55),(11,46),(-2,45),(-12,46),(-9,57))
+ poly2('762d22',(-6,82),(5,82),(5,79),(-6,78))
+ stroke(lit,.7,(-11,47),(-5,46),(1,46.5))
+ for s in [-1,1]:
+  elbow=s*rng.uniform(14,18)
+  hand=elbow+(rng.uniform(-6,-1) if s>0 else rng.uniform(-2,3))
+  z=46+(5 if s==recede else 0)+rng.uniform(-2,4)
+  if banner and s==1:hand,z=20,70
+  poly2(tone,(s*10,78),(s*13.5,76),(elbow+s*3,65),(elbow+s*3.3,61),(elbow+s*1.6,59),(elbow-s*3,60),(elbow-s*4,66),(s*8,70))
+  stroke(cloth,4,(elbow,63),(hand,z+3))
+  stroke(tone,4.4,(elbow,62),(hand,z+4))
+  stroke(shadow,.8,(s*13.5,70),(elbow-s*2.5,63),(elbow+s*1.3,64))
+  stroke(lit,1,(elbow-s*3,61),(elbow+s*2,61.7))
+  dot(face,hand,z,2.45,3.28)
+  if s==-1:stroke(rim,.69,(-8,79),(-13,76),(elbow-3,65),(elbow-2,61),(hand-2,z+3))
  if banner:
   flag(x+22*h*flip/100,y-138*h/100,h*1.28,direction=flip)
-  l([(11,21),(23,141)],'493229',2);l([(10,21),(22,141)],rim,.4)
- p([(-11,79),(-16,76),(-18,64),(-18,60),(-12,49),(-8,48),(-6,52),(-12,62),(-7,74)])
- l([(-10,79),(-16,76),(-18,62),(-14,55)],rim,.85)
- p([(-9,81),(-13,76),(-10,62),(-12,48),(-13,44),(1,43),(12,46),(9,62),(12,72),(7,79),(1,81)])
- p([(5,78),(12,76),(15,65),(16,64),(17,71),(20,70),(20,60),(14,56),(10,56),(6,66)] if banner else [(6,79),(12,75),(16,58),(15,49),(12,46),(10,57)])
- if banner:o(18.5,71,2.8,3.4,'493028')
- l([(11,76),(14,63),(17,62)],lit,1)
- # neck and cap
- p([(-8,88),(-5,77),(2,77),(2,90)])
- o(-4,89,6.35,7.8,dark)
- p([(-10,92),(-12,88),(-10,87),(-10,84),(-6,83),(-4,92)],lit)
- p([(-10,91),(-15,91),(-11,94),(-11,97),(-6,100),(1,99),(4,97),(3,94),(3,91),(-3,92)])
- p([(-12,94),(-10,97),(-6,100),(1,99),(-5,98),(-8,95)],lit)
- l([(-15,91),(-11,94),(-11,97),(-6,100),(1,99),(4,97)],rim,.7)
- l([(-10,94),(2,93)],lit,1.4)
- p([(-10,81),(-7,83),(4,83),(8,79),(3,77),(-8,79)],'7c271b' if h>90 else lit)
- # cotton bedroll, pack, straps
- p([(-10,73),(-8,52),(9,53),(11,72)],mix(dark,'070d10',.44))
- p([(-10,73),(-8,64),(7,65),(10,73)],lit)
- for i in [-9,8]:o(i,76,4.9,5.2,dark)
- p([(-9,81),(9,81),(10,72),(-9,71)],dark)
- p([(-10,81),(9,81),(10,78),(-9,77),(-11,74)],lit)
- l([(-13,74),(-12,79),(-9,81),(8,81),(12,80)],rim,.58)
- for i in (-6,5):
-  l([(i,81),(i+.8,73),(i+2,54)],'100f0e',1.8)
-  l([(i-.85,81),(i,73),(i+1,54)],lit,.56)
- l([(-9,61),(9,63)],lit,1)
- l([(-11,53),(10,55)],lit,1.5)
- o(-10,52,4,6,dark);l([(-13,53),(-12,57),(-10,58)],rim,.65)
- l([(-12,46),(-10,52),(-11,59)],rim,.5)
+  stroke('432920',1.6,(13,32),(23,141));stroke(rim,.45,(12,32),(22.1,141))
+ elif h>53 and rng.random()<.69:
+  stroke(shadow,2.1,(4,49),(16,94))
+  stroke(brown,3.8,(2,42),(6,54),(10,72))
+  stroke(lit,.56,(9.5,72),(16,96))
+  stroke(shadow,1.3,(15,91),(18,91))
+ # Waist belt, satchel, canteen and two straps around the bedroll.
+ stroke(shadow,3.5,(-10,55),(1,54),(10,55))
+ stroke(brown,1.5,(-10,55.5),(1,54.5),(10,55.5))
+ poly2(brown,(3,56),(12,57),(13,49),(11,47),(4,47))
+ stroke(lit,.65,(4,52),(8,51),(12,52))
+ dot(shadow,-10,51,4.1,6.2);dot(brown,-10,51,3.7,5)
+ stroke(lit,.75,(-12.9,50),(-13,54),(-10,56))
+ poly2(shadow,(-9,76),(10,76),(9,57),(4,55),(-8,56))
+ poly2(mix(tone,brown,.32),(-8,75),(8.5,75),(8,58),(0,56.5),(-7,58))
+ poly2(cloth,(-8,74),(9,74),(8,68),(2,66),(-7,67))
+ stroke(shadow,1,(-8,67),(0,66),(8,68))
+ stroke(lit,.56,(-8,68),(-1,67),(8,69))
+ stroke(shadow,10,(-9,76),(9,76.9))
+ stroke(brown,8,(-9,76),(9,76.9))
+ stroke(lit,2.3,(-10,78.2),(1,79),(9,78.4))
+ dot(shadow,9,77,4.5,4.7);dot(cloth,9.1,77,3.6,3.5);dot(brown,9.4,77,2.6,2.3)
+ for i in (-5.3,5):
+  stroke(shadow,1.8,(i,81),(i-.5,77),(i,73),(i+.9,56))
+  stroke(cloth,.45,(i-.9,80),(i-1.4,77),(i-.9,73),(i,57))
+ stroke(rim,.53,(-13,76),(-12,79),(-8,80.7),(-4,80.8),(4,81))
 def house(x,y,w,wall,roof,levels=1):
  h=w*.36
  for j in range(levels):

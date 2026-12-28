@@ -72,7 +72,7 @@ function embark(){
  if(muted&&!openedSound)sound()
  if(state.started)return play()
  const marker=$('intro')
- marker.innerHTML=`<div class="introwall" style="--bridge:url(${assets.preview[0]})"></div>
+ marker.innerHTML=`<div class="introwall" style="--bridge:url(${assets.prologue})"></div>
  <div class="introcopy">
   <div class="introdate">一九三四年十月　·　江西于都</div>
   <div class="identity">

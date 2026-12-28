@@ -20,6 +20,7 @@ def read(name):return (root/'src'/name).read_text()
 css=read('atlas.css').replace('__terrain__',data('terrain.webp'))+'\n'+read('style.css').replace('__brush__',data('brush.woff2')).replace('__button__',data('button.webp')).replace('__cover__',data('cover.webp'))
 assets={str(i):data('xiang.webp' if i==1 else f'{i}.webp') for i in range(12)}
 assets['trace']=[data(f'trace/{i}.webp') for i in range(12)]
+assets['prologue']=data('prologue.webp')
 assets['preview']=[data('viewXiang.webp' if i==1 else f'view{i}.webp') for i in range(12)]
 css+='\n'+read('field.css')
 assets['audio']=[data(f'sound/{i}.mp3') for i in range(35)]
