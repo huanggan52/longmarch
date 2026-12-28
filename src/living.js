@@ -72,11 +72,18 @@ function embark(){
  if(muted&&!openedSound)sound()
  if(state.started)return play()
  const marker=$('intro')
- marker.innerHTML=`<div class="introwall" style="background-image:url(${assets.preview[0]})"></div><div class="introcopy"><span>一九三四年十月　·　江西于都</span><h2>那一年，我十九岁。</h2><p>临走时，背上两床毯子。<br>我不知道，这一走，就是两万五千里。</p></div><button onclick="packing()">跳过序章　→</button>`
+ marker.innerHTML=`<div class="introwall" style="background-image:url(${assets.preview[0]})"></div><div class="introcopy"><span>一九三四年十月　·　江西于都</span><h2>我叫陈昌奉</h2><p>江西宁都人，今年十九岁。<br>我是毛主席身边的警卫员。</p><p>临走时，我背上了两床毯子。<br>谁能想到，这一走，就是两万五千里。</p></div><button onclick="packing()">跳过序章　→</button>`
  marker.showModal();marker.oncancel=e=>{e.preventDefault();packing()}
  syncScore();atmosphere(0);readAloud(0);clearTimeout(openingTimer)
  if(rec){
   const voice=rec
+  const [identity,departure]=marker.querySelectorAll('.introcopy p')
+  // The two original recordings meet at the pause after “警卫员”.
+  voice.ontimeupdate=()=>{
+   if(!marker.open||rec!==voice)return
+   identity.hidden=voice.currentTime>=6.7
+   departure.hidden=!identity.hidden
+  }
   voice.onended=()=>{
    if(!marker.open||rec!==voice)return
    // Replace the fallback instead of leaving it to reopen the bag mid-march.
@@ -90,7 +97,7 @@ let picked=[]
 function packing(){
  if(!$('intro').open||state.started)return
  clearTimeout(openingTimer);silence();$('intro').close();picked=[]
- modal('序章　·　临行前','背包里还剩两个空位',`<p>两床毯子压在肩上，再带点什么？选两件随身物品，一路都用得上。</p><div class="loadout">${equipment.map(([name,s,desc],i)=>`<button onclick="packSelect(${i})" aria-pressed="false"><b>${name}</b><span>${s}</span><small>${desc}</small></button>`).join('')}</div><div class="row"><button class="minor" onclick="beginWith([0,2])">用草鞋和棉衣出发</button>${mainBtn('装进行囊','beginWith(picked)')}</div>`,true)
+ modal('警卫员　·　陈昌奉','背包里还剩两个空位',`<p>两床毯子压在肩上，再带点什么？选两件随身物品，一路都用得上。</p><div class="loadout">${equipment.map(([name,s,desc],i)=>`<button onclick="packSelect(${i})" aria-pressed="false"><b>${name}</b><span>${s}</span><small>${desc}</small></button>`).join('')}</div><div class="row"><button class="minor" onclick="beginWith([0,2])">用草鞋和棉衣出发</button>${mainBtn('装进行囊','beginWith(picked)')}</div>`,true)
  dlg.classList.add('packing')
  dlg.querySelector('.cta').disabled=true
 }

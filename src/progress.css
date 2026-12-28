@@ -169,3 +169,21 @@
 @media(max-width:680px){
  .spot[data-prompt]::after{width:calc(50vw - 68px);white-space:normal;font-size:13px}
 }
+
+/* Centre the instruction over the canvas without intercepting touch or mouse drags. */
+#panHint{
+ position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+ display:flex;align-items:center;gap:1em;white-space:nowrap;pointer-events:none;
+ padding:.58em 1.25em;border:1px solid #eac58587;border-radius:2em;
+ background:#241b15db;color:#ffedcb;box-shadow:0 3px 16px #100b073d;
+ font:600 clamp(14px,1.55vw,21px)/1.5 var(--serif);letter-spacing:.08em
+}
+#panHint svg{color:#ffd28b;width:1.2em;height:1.2em}
+.quiet #panHint{display:none}
+@media(prefers-reduced-motion:no-preference){
+ #panHint{animation:panHintFade 5.2s ease both}
+ #panHint svg{animation:panArrow 1.3s ease-in-out infinite}
+ #panHint svg:first-child{--shift:-5px}
+ @keyframes panHintFade{0%,100%{opacity:0}8%,88%{opacity:1}}
+ @keyframes panArrow{50%{translate:var(--shift,5px) 0}}
+}

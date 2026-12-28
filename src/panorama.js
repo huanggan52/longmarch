@@ -42,6 +42,41 @@ function resetView(){
  sensor=false;baseAngle=null;yaw=0;pitch=touring?.pitch??(presenting?demoReel[demoIndex].pitch:playing&&reviewing===null&&needsViews()?currentView().pitch:tracePitch[reviewing??state.i]);zoom=1;paint()
  $('gyro')?.classList.remove('on')
 }
+// The first panorama is shared by the walk and the independent gallery.
+// Keep the hint inside #ui so a scene change removes it without touching audio.
+let galleryHintSeen=false
+function firstPanHint(id){
+ const gallery=!!touring
+ if(gallery?galleryHintSeen:state.panHintSeen)return
+ const hint=document.createElement('div')
+ hint.id='panHint'
+ hint.setAttribute('role','status')
+ hint.hidden=true
+ $('ui').append(hint)
+ function show(){
+  if(id!==loadNo||!hint.isConnected||!playing||presenting||session)return
+  const voice=gallery?tourAudio:rec
+  if(voice&&!voice.paused&&!voice.ended&&!voice.error){
+   const events=['ended','pause','error']
+   const stopped=()=>{
+    for(const event of events)voice.removeEventListener(event,stopped)
+    show()
+   }
+   for(const event of events)voice.addEventListener(event,stopped)
+   return
+  }
+  if(document.hidden||document.body.classList.contains('quiet')||document.querySelector('dialog[open]')){
+   setTimeout(show,350)
+   return
+  }
+  if(gallery)galleryHintSeen=true
+  else{state.panHintSeen=true;save()}
+  hint.hidden=false
+  hint.innerHTML=icon('back')+'左右滑动查看全景'+icon('arrow')
+  setTimeout(()=>hint.remove(),5200)
+ }
+ setTimeout(show,1200)
+}
 function loadScene(n,onReady,source=assets[n]){
  encounter?.stop(false)
  changeScenery(n)
@@ -53,6 +88,7 @@ function loadScene(n,onReady,source=assets[n]){
  if(id!==loadNo)return
  img=photo;if(!gl&&!ctx)setupGL()
  texture();ready=true;sizeScene();world.classList.add('ready');onReady?.()
+ if(n==='home'&&!presenting)firstPanHint(id)
  }
  photo.onerror=()=>notify('画卷未能加载，请返回封面后重试')
  photo.src=source
@@ -91,6 +127,7 @@ function paint(){
 world.onpointerdown=e=>{if(!sensor){cancelAnimationFrame(animation);drag=[e.clientX,e.clientY,yaw,pitch];world.setPointerCapture(e.pointerId)}}
 world.onpointermove=e=>{
  if(!drag)return
+ if(Math.abs(drag[0]-e.clientX)>6)$('panHint')?.remove()
  yaw=normal(drag[2]+(drag[0]-e.clientX)/scale())
  pitch=clamp(drag[3]+(e.clientY-drag[1])/scale(),-.86,.86);paint()
 }
@@ -100,6 +137,7 @@ addEventListener('resize',()=>{if(ready)sizeScene()})
 addEventListener('keydown',e=>{
  if(!playing||dlg.open||riverBox.open||stageFilm.open||field.open||!e.key.startsWith('Arrow'))return
  e.preventDefault()
+ $('panHint')?.remove()
  yaw+=(e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0)*.085
  pitch=clamp(pitch+(e.key==='ArrowUp'?1:e.key==='ArrowDown'?-1:0)*.06,-.86,.86);paint()
 })

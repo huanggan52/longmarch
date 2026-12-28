@@ -28,7 +28,10 @@ const steps=require('./steps.cjs')
     await p.waitForFunction(n=>currentView()?.n===n&&ready&&rec?.src.endsWith(assets.guide[n])&&rec.currentTime>0,n)
     if(n===0){
      await p.waitForFunction(()=>rec.ended)
-     await p.waitForTimeout(1800)
+     await p.waitForSelector('#panHint:visible')
+     await p.waitForSelector('#panHint',{state:'detached'})
+    }else{
+     assert.equal(await p.locator('#panHint').count(),0)
     }
     if(n===1||n===16){
      await p.locator(n===1?'.riverAction':'.helpUp').click({delay:1100})
@@ -37,6 +40,10 @@ const steps=require('./steps.cjs')
     assert.equal(await p.evaluate(()=>currentView().n),n)
     assert.equal(await p.innerText('.primaryTask button'),n===views.at(-1)?'看完，去寻迹':'看下一景')
     await p.click('.primaryTask button')
+   }
+   if(i===0){
+    assert.doesNotMatch(await p.innerText('.reading p'),/我叫陈昌奉|十九岁/)
+    assert.match(await p.innerText('.reading p'),/门环/)
    }
    assert.equal(await p.evaluate(()=>state.log.length),i)
    assert.equal(await p.locator('.packing[open]').count(),0)
