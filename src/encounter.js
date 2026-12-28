@@ -9,7 +9,7 @@ function replyDelay(n){
  return n===1?420:560
 }
 function conversationButton(i){
- return dialogueStops.has(currentView()?.n)?'<button class="voices" onclick="converse('+i+')">听对话</button>':''
+ return dialogueStops.has(currentView()?.n)?'<button class="voices" onclick="silence();converse('+i+')">听对话</button>':''
 }
 function converse(site,quick=false,after=null,player=null){
  if(encounter||session)return
@@ -73,11 +73,11 @@ function converse(site,quick=false,after=null,player=null){
    clearTimeout(timer)
    soundTrack.pause()
    const last=j===lines.length-1
-   if(last&&n===16&&!quick&&(!touring||inStory)){
-    if(inStory)timer=setTimeout(()=>stop(),5500)
+   if(last&&n===16&&!quick&&!touring){
+    timer=setTimeout(()=>stop(),5500)
     return offerHand(box,()=>stop())
    }
-   if(n===1&&j===1&&!quick&&(!touring||inStory)){
+   if(n===1&&j===1&&!quick&&!touring){
     const turn=serial
     timer=setTimeout(()=>speak(j+1),4300)
     offerLantern(box,()=>{

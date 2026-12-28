@@ -56,7 +56,7 @@ function tools(){
  $('top').innerHTML=(playing?
  '<button class="return" title="回到封面" onclick="askExit(home)">'+icon('back')+'<span>封面</span></button><div class="stat">'+icon('heart')+'<b>'+state.hp+'</b><small>/ 100</small><i><u style="width:'+state.hp+'%"></u></i></div>':
  '<div class="brand">'+logo+'<b>长征行记</b></div>')+
- '<nav>'+(playing?'<button class="kit" onclick="supplies()">行囊</button>'+roundBtn('行军路线','map','route()'):'<button class="gallery" onclick="museum()">展厅</button>')+
+ '<nav>'+(playing?'<button class="kit myNotes" onclick="openNotebook()">手记</button><button class="kit" onclick="supplies()">行囊</button>'+roundBtn('行军路线','map','route()'):'<button class="gallery" onclick="museum()">展厅</button>')+
  '<button class="source" title="史料与说明" aria-label="史料与说明" onclick="info()">'+icon('book')+'<span>史料与说明</span></button>'+
  roundBtn(muted?'开启声音':'关闭声音',muted?'muted':'audio','sound()')+fullButton()+(playing?'':'<small class="edition">__VERSION__</small>')+'</nav>'
 }
@@ -65,18 +65,18 @@ function trail(){
  return '<section class="trail" aria-label="行军路线">'+chapters.map((ch,i)=>'<button onclick="route('+i+')" class="'+(i===state.i?'active':i<state.i?'done':'')+'">'+(i===state.i?'<i>'+star+'</i>':'<i></i>')+'<span>'+ch.place+'</span></button>').join('')+'</section>'
 }
 function home(){
- inStory=false
+ encounter?.stop(false)
  loadNo++
  silence();stopAir();$('weather').innerHTML=''
  reviewing=null;dlg.close();playing=false;ready=false;sensor=false;document.body.className='cover';tools();syncScore()
  $('ui').innerHTML='<div class="hero">'+
  '<h1><img alt="重走长征路" src="'+assets.title+'"><em>长征<br>行记</em></h1>'+
  '<div class="byline">浙江中医药大学　林佳静</div><p>那年，我十九岁。</p>'+
- '<div class="actions"><button class="cta mainStory" onclick="beginStory()">'+(bookmark?'继续征途':'跟随昌奉')+'<small>'+partTitle(exhibits360[bookmark].site)+'</small></button><button class="ghost quick" onclick="demoStart()">快速回顾<small>十二站连播</small></button></div>'+
- '<div class="secondary"><button class="guideEntry" onclick="enterTour()">'+icon('view')+'全景导览</button><button class="character" onclick="embark()">互动行军</button><button class="verseEntry" onclick="selection()">诗词里的长征</button></div>'+
+ '<div class="actions"><button class="cta character" onclick="embark()">互动行军<small>'+(state.stage==='end'?'查看结局':state.started?partTitle(state.i):'看全景 · 寻迹 · 抉择')+'</small></button><button class="ghost quick" onclick="demoStart()">快速回顾<small>十二站连播</small></button></div>'+
  (state.started?'<div class="resume">'+(state.stage==='end'?'已抵达陕北':'第 '+pad(state.i+1)+' 站 · '+current().place)+'　<button onclick="restart()">重新出发</button></div>':'')+'</div>'+trail()
 }
 function modal(label,title,content,wide=false){
+ if(rec?.walkView)silence()
  stopFinal()
  $('toast').classList.remove('show')
  dlg.className=wide?'wide':''
@@ -89,7 +89,7 @@ dlg.addEventListener('click',e=>{if(e.target===dlg){const r=dlg.getBoundingClien
 function info(){
  modal('作品说明','一位警卫员的长征',`
  <p>陈昌奉（1915—1986），江西宁都人。长征时，他是毛泽东的警卫员。红军长征历时两年（1934年10月—1936年10月）。陈昌奉的十二站行程从1934年10月的于都出发，到1935年10月的吴起镇收束。</p>
- <h3>跟随昌奉</h3><p>五章十二站，按自己的节奏听故事。点左上角看路线，点“读懂本站”看历史。手记只保存在当前浏览器。</p><details><summary>其他模式与操作</summary><h3>二十七景 · 全景导览</h3><p>点封面的全景导览，拖动画面环视，点缩略图切换场景。可以连播，也可以点图中标注细读。另有十二幅寻迹近景，随互动行军逐站展开。导览独立于行军手记。</p><button class="eat" onclick="museum()">进入行军展厅　→</button><h3>从战场到诗词</h3><p>互动行军以陈昌奉的手记为线索。在湘江、通道、遵义、赤水、哈达铺、六盘山配读六章。湘江战役不扣生命值、不评星。诗词按行程配读，场景日期与创作时间分别标注。每章中的个人判断和所读诗句可以在手记中回看。其余十一站可在行囊中选择额外体验，可留下 1 到 3 星的印记，每星可抵消本站 1 点选择损失。自由试玩不计入存档。</p><p>${poemSource} 老山界的行军细节参照陆定一《老山界》。</p><p>${references()}</p><h3>怎样体验</h3><p>快速模式每站精选一景，自动讲解至尾声，可暂停和选站，不改变行军进度。快速模式和全景导览可点音符单独开关配乐。</p><p>互动行军每站分三步。先拖动环视，逐景确认。再点“找线索”，点亮两处光点。最后研读史实、做抉择，答对才能前进。湘江和吴起镇的手记任选一项。答错可以重答，两处见闻会保留。生命值从100开始，归零可恢复答题前的体力。进度${volatile?'仅在本窗口保留':'自动保存在本浏览器'}。在行军路线中点选地名，查看各站史实和央视网节目。行军转场可暂停或直接抵达，关闭转场会留在当前站。已到达的站点可重温全景。</p>
+ <h3>互动行军</h3><p>跟着陈昌奉走过五章十二站。每站的故事连续播放，听完点“去寻迹”，找齐两处线索再作选择。点“手记”可写下感悟。</p><details><summary>其他模式与操作</summary><h3>二十七景 · 全景导览</h3><p>点展厅里的全景导览，拖动画面环视，点缩略图切换场景。可以连播，也可以点图中标注细读。另有十二幅寻迹近景，随互动行军逐站展开。导览独立于行军手记。</p><button class="eat" onclick="museum()">进入行军展厅　→</button><h3>从战场到诗词</h3><p>互动行军以陈昌奉的手记为线索。在湘江、通道、遵义、赤水、哈达铺、六盘山配读六章。湘江战役不扣生命值、不评星。诗词按行程配读，场景日期与创作时间分别标注。每章中的个人判断和所读诗句可以在手记中回看。其余十一站可在行囊中选择额外体验，可留下 1 到 3 星的印记，每星可抵消本站 1 点选择损失。自由试玩不计入存档。</p><p>${poemSource} 老山界的行军细节参照陆定一《老山界》。</p><p>${references()}</p><h3>怎样体验</h3><p>快速回顾每站精选一景，自动讲解至尾声，可暂停和选站，不改变行军进度。快速回顾和全景导览可点音符单独开关配乐。</p><p>互动行军每站分三步。先拖动环视，再点亮两处光点。最后研读史实、做抉择，答对才能前进。湘江和吴起镇的手记任选一项。答错可以重答，两处见闻会保留。生命值从100开始，归零可恢复答题前的体力。进度${volatile?'仅在本窗口保留':'自动保存在本浏览器'}。在行军路线中点选地名，查看各站史实和央视网节目。行军转场可暂停或直接抵达，关闭转场会留在当前站。已到达的站点可重温全景。</p>
  <p>支持方向传感器的手机可尝试体感环视。在支持 WebXR 的环境中，头显按钮可进入全景模式。向正前方稍低处看，用头部朝向控制金色准星，对准按钮或线索按手柄选择键。</p>
  </details><h3>史实与创作</h3><p>“史实”栏对应公开史料。作品以陈昌奉的回忆为线索，部分对白、见闻和互动情节经过艺术化创作。</p>
  <p>地图采用 Natural Earth 地形与河流数据。路线图标出沿途主要地点。央视网节目由原网站提供，需联网观看。</p><h3>主要参考</h3><p>陈昌奉《跟随毛主席长征》，<a target="_blank" rel="noopener noreferrer" href="https://www.81.cn/wh_208594/9917604.html">中国军网转载原文 ↗</a>。识字、金沙江搭桌、胡长保牺牲、六盘山受助等情节取材于此。</p>
@@ -111,14 +111,14 @@ function finishReview(){
  route(i)
 }
 function restart(){
- modal('新的旅程','从于都重新出发？','<p>当前进度和手记会重置。可以先将这次行军手记保存到本地。</p><div class="row"><button class="minor" onclick="download()">保存手记</button>'+mainBtn('重新出发','state=blank();dlg.close();home();embark()')+'</div>')
+ modal('新的旅程','从于都重新出发？','<p>互动进度和选择会重置，五章感悟会保留。可以先将这次行军手记保存到本地。</p><div class="row"><button class="minor" onclick="download()">保存手记</button>'+mainBtn('重新出发','state=blank();dlg.close();home();embark()')+'</div>')
 }
 function journal(){
  modal('见闻 '+found()+' / 24','行军手记',state.seen.map((list,i)=>{
  const ch=chapters[i],l=state.log[i]
  return !l&&!list.length&&!state.study?.[i]&&!ensureBadges()[i]?'':'<h3>'+pad(i+1)+'　'+ch.place+' · '+ch.title+'</h3>'+(ensureBadges()[i]?'<div class="medals">'+games[i][0]+'　'+starText(state.badges[i])+'　印记 · '+prizes[i]+'</div>':'')+studyNotes(i).map(t=>'<p class="teach">'+t+'</p>').join('')+list.map(j=>'<p>'+ch.clues[j][0]+'　'+ch.clues[j][1]+'</p>').join('')+(l?responseCard(i,l.pick)+'<p class="choice">'+ch.options[l.pick][2]+'</p><details><summary>回看史实 · '+ch.date+'</summary><p>'+ch.fact+'</p></details>':'')
  }).join('')||'<p>手记还是空的。进入全景，点击光点，把沿途见闻记下来。</p>',true)
- dlg.insertAdjacentHTML('beforeend','<div class="row"><button class="minor" onclick="route()">行军路线</button>'+(state.started?mainBtn('保存手记','download()'):'')+'</div>')
+ dlg.insertAdjacentHTML('beforeend','<div class="row"><button class="minor" onclick="route()">行军路线</button><button class="minor" onclick="openNotebook()">五章感悟</button>'+(state.started?mainBtn('保存手记','download()'):'')+'</div>')
 }
 function download(){
  let text='重走长征路　｜　我的行军手记\n'
@@ -131,6 +131,7 @@ function download(){
  state.seen[i].forEach(j=>text+='见闻 · '+ch.clues[j][1]+'\n')
  if(l)text+='我的选择 · '+ch.options[l.pick][0]+'\n'+reportChoice(i,l.pick)+'\n'+ch.options[l.pick][2]+'\n生命值 '+l.before+' → '+l.after+'\n史实 · '+ch.fact+'\n'
  })
+ parts.forEach((part,k)=>{if(chapterNotes[k])text+='\n'+part+' · 写给今天\n'+chapterNotes[k]+'\n'})
  text+='\n个人回望　'+starsCount()+' / 33 星 · 见闻 '+found()+' / 24\n行囊　'+(state.gear||[]).map(n=>equipment[n][0]).join('、')+'\n寄语　'+(state.words||'尚未填写')+'\n参考　陈昌奉《跟随毛主席长征》　'+mainSource+'\n'
  if(state.stage==='end')text+='\n尾声　'+Object.values(lastPage).join('\n')+'\n'
  text+=poemSource+'\n'+xiangSources.map(row=>row.join('　')).join('\n')+'\n'
@@ -142,14 +143,14 @@ function controls(){
 function quiet(){document.body.classList.toggle('quiet')}
 function play(){
  reviewing=null;dlg.close();playing=true;document.body.className='game'
- if(!state.gear)state.gear=[0,2];state.started=true;save();tools();draw();walkScene()
+ if(!state.gear)state.gear=[0,2];state.started=true;rememberPlace(state.i);save();tools();draw();walkScene()
  if(!session&&state.stage!=='walk')action()
 }
 function draw(){
  if(needsViews()){$('ui').innerHTML=stationPanel();return}
  const c=current()
  $('ui').innerHTML=`
- <div class="location"><div>${pad(state.i+1)} <small>/ 12</small>　${c.region} · ${c.place}</div><h2>${c.title}</h2><span>${c.date}</span></div>
+ <div class="location"><div>${pad(state.i+1)} <small>/ 12</small>　${partTitle(state.i)}　${c.place}</div><h2>${c.title}</h2><span>${c.date}</span></div>
  <button class="hint" onclick="resetView()">${icon('hand')}拖动环视 · 点击光点</button>
  ${markers(state.i)}
  ${controls()}
@@ -215,12 +216,12 @@ function result(){
  (state.i===1?'<div class="teach">“英雄血染湘江渡，江底尽埋英烈骨。”　——桂北民谣</div>':'')+
  '<div class="fact"><h3>史实　·　'+c.date+'</h3>'+c.fact+'</div>'+filmLink(state.i)+(a.open?'':'</details>')+
  (fail?'<p>重答会恢复到答题前的 '+e.before+' 点生命值。</p>':'')+'</div>'+
- '<div class="row"><button class="minor" onclick="journal()">'+icon('book')+'行军手记</button>'+(retry?mainBtn('重答此题','retryAnswer()'):mainBtn(state.i===11?'写下结语':'前往'+chapters[state.i+1].place,'travel()'))+'</div>')
+ '<div class="row"><button class="minor" onclick="journal()">'+icon('book')+'行军手记</button>'+(retry?mainBtn('重答此题','retryAnswer()'):mainBtn(state.i===11?'回望来路':'前往'+chapters[state.i+1].place,'travel()'))+'</div>')
  dlg.classList.add('outcome')
 }
 function advance(){
  if(!passed())return
- if(state.i===11){state.stage='end';save();draw();if(!session)end();return}
+ if(state.i===11){state.stage='end';save();draw();if(!session)rememberJourney();return}
  state.i++
  state.stage='walk';play()
 }

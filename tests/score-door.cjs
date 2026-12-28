@@ -5,7 +5,7 @@ const assert=require('node:assert/strict')
  try{
   const page=await browser.newPage({viewport:{width:844,height:390},hasTouch:true})
   await page.goto(process.env.URL||'http://127.0.0.1:18924/game.html')
-  await page.click('.guideEntry')
+  await page.click('.gallery');await page.click('.guideEntry')
   await page.waitForFunction(()=>touring?.n===0&&tourAudio.currentTime>0&&activeCue?.name==='yudu')
   const samples=await page.evaluate(async()=>{
    const meter=ac.createAnalyser(),source=activeCue.source

@@ -155,8 +155,8 @@ aside{right:max(var(--edge),var(--safeR))}
  #dialog.exhibit .row button,#dialog.museumPage .row button{font-size:13px}
  #dialog.exhibit .row .cta{padding:0 1em}
  #dialog.museumPage .exhibits button{height:clamp(72px,26dvh,102px)}
- #dialog.museumPage[open]{grid-template-rows:auto auto auto auto minmax(0,1fr)}
- #dialog.museumPage .exhibits{grid-row-end:6}
+ #dialog.museumPage[open]{grid-template-rows:auto auto auto auto auto minmax(0,1fr)}
+ #dialog.museumPage .exhibits{grid-row-end:7}
  #dialog.museumPage details{overflow:auto}
  #dialog.museumPage:has(details[open]){height:88dvh}
  #dialog.museumPage .row{margin-top:0}

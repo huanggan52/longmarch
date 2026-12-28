@@ -83,7 +83,7 @@ function atlas(selected,trip=false,guided=false){
 function route(i=reviewing??state.i){
  const ch=chapters[i],l=state.log[i],viewed=i<=state.i
  const detail=['于都县城一带','全州一带','通道县境','遵义城区','以土城为代表点','以皎平渡为代表点','泸定桥','夹金山一带','以川西北草地为代表点','哈达铺镇','六盘山一带','今吴起县'][i]
- const control=i===state.i&&!playing?mainBtn(state.started?'继续旅程':'从于都出发','play()'):viewed?mainBtn('全景回看','review('+i+')'):'<small>到达此站后解锁全景</small>'
+ const control=i===state.i&&!playing?mainBtn(state.started?'继续旅程':'从于都出发','embark()'):viewed?mainBtn('全景回看','review('+i+')'):'<small>到达此站后解锁全景</small>'
  modal('中央红军 · 1934 — 1935','行军路线',`
  <div class="atlas-layout"><div>${atlas(i)}<div class="mapfine">路线示意 · 点击地名查看史实 · 地形及水系 Natural Earth</div></div>
  <div class="profile"><div class="pager">${roundBtn('上一站','back','route('+((i+11)%12)+')')}<b>第 ${pad(i+1)} 站　${ch.place}</b>${roundBtn('下一站','arrow','route('+((i+1)%12)+')')}</div>
@@ -100,8 +100,8 @@ function travel(){
  if(state.i===11)return advance()
  const j=state.i,i=j+1
  const slow=matchMedia('(prefers-reduced-motion:reduce)').matches
- modal('行军途中 · '+pad(j+1)+' 至 '+pad(i+1),chapters[j].place+' → '+chapters[i].place,
- '<div class="atlas-layout">'+atlas(i,true)+'<div class="profile journey"><div class="date">'+chapters[i].date+'　·　'+chapters[i].region+'</div><h3>'+chapters[i].title+'</h3><p>'+passages[j]+'</p><div class="mapfine">行军路线示意 · 仅标主要节点</div><div class="clockbar"><i></i></div><div class="row"><button class="minor" id="pause">暂停</button>'+mainBtn('直接抵达','arrive()')+'</div></div></div>',true)
+ modal(partTitle(i)+' · '+pad(j+1)+' 至 '+pad(i+1),chapters[j].place+' → '+chapters[i].place,
+ '<div class="atlas-layout">'+atlas(i,true)+'<div class="profile journey"><div class="date">'+chapters[i].date+'　·　'+chapters[i].region+'</div><h3>'+chapters[i].title+'</h3><p>'+passages[j]+'</p>'+(partAt(i)!==partAt(j)?'<div class="roadQuestion">'+todayPrompts[partAt(j)]+'</div>':'')+'<div class="clockbar"><i></i></div><div class="row"><button class="minor" id="pause">暂停</button>'+mainBtn('直接抵达','arrive()')+'</div></div></div>',true)
  dlg.classList.add('mapDialog','transfer')
  const path=$('leg'),token=$('traveler'),len=path.getTotalLength(),bar=dlg.querySelector('.clockbar i')
  let elapsed=0,last=performance.now(),paused=slow

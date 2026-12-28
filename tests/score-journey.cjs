@@ -13,7 +13,7 @@ const assert=require('node:assert/strict')
    return route.abort()
   })
   await page.goto(process.env.URL||'http://127.0.0.1:18924/game.html')
-  await page.click('.guideEntry')
+  await page.click('.gallery');await page.click('.guideEntry')
   await page.waitForFunction(()=>activeCue?.name==='yudu')
   await page.evaluate(()=>{
    window.meter=ac.createAnalyser()

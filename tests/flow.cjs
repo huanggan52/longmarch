@@ -9,7 +9,7 @@ p.on('pageerror',e=>{errors.push(e.message);console.error(e.message)})
 p.setDefaultTimeout(10000);p.on('console',e=>{if(e.type()==='error')console.log(e.text().slice(0,120))})
 const click=name=>p.locator(name).click(),get=()=>p.evaluate(()=>state)
 await p.goto(url)
-await click('.source');await click('#close');await click('.routeEntry');await p.locator('.site rect').nth(5).click();await click('#close')
+await click('.source');await click('#close');await click('.gallery');await click('.routeEntry');await p.locator('.site rect').nth(5).click();await click('#close')
 await click('.character');await p.click('#intro button');await p.click('#dialog .minor')
 const wait=()=>p.waitForSelector('#world.ready')
 await wait()
@@ -34,6 +34,7 @@ for(let i=0;i<12;i++){
   await click('.transfer .cta')
  }
 }
+await click('#skipRecall')
 let s=await get()
 assert.equal(Object.keys(s.study).length,6);assert.equal(s.stage,'end');assert.equal(s.hp,100);assert.equal(s.seen.flat().length,24)
 await p.screenshot({path:'work/end.jpg'})

@@ -19,7 +19,17 @@ const today=[
 const mainSource='https://www.81.cn/wh_208594/9917604.html'
 const bagBonus=()=>equipment.reduce((s,e,i)=>s+((state.gear||[]).includes(i)&&e[3].includes(state.i)?[4,0,6,5][i]:0),0)
 let rec,air,ambTimer,weatherAnim,openingTimer,openedSound=false
-function silence(){if(rec){rec.pause();rec=null}}
+function silence(){
+ if(!rec)return
+ const voice=rec
+ rec=null
+ if(voice.walkView){
+  clearTimeout(voice.walkTimer)
+  voice.onended=voice.onerror=voice.ontimeupdate=null
+  if($('walkVoice'))$('walkVoice').textContent='重听'
+ }
+ voice.pause()
+}
 function readAloud(id){
  silence()
  if(muted)return
@@ -66,7 +76,12 @@ function weather(i){
   box.appendChild(flake)
  }
 }
-function listen(i){weather(i);atmosphere(i);if(!muted&&state.stage==='walk'&&!session)readAloud(i+1)}
+function listen(i){
+ silence();weather(i);atmosphere(i)
+ // Only introduce a station here if its panoramas didn't already carry this monologue.
+ const told=atSite(i).some(v=>storyBeats(v.n).some(([,url])=>url===assets.audio[i+1]))
+ if(!told&&!muted&&state.stage==='walk'&&!session)readAloud(i+1)
+}
 function embark(){
  dlg.close()
  if(muted&&!openedSound)sound()
@@ -128,7 +143,8 @@ function sceneLinks(i){
  return `<div class="extras"><button onclick="voiceAgain(${i+1})">▷ 旁白</button>${a>=0?`<button onclick="moment(${a})">${memories[a][1]}</button>`:''}${b>=0?`<button onclick="compareAt(${b})">今昔对照</button>`:''}</div>`
 }
 function museum(){
- modal('长征行记 · 数字展厅','沿途见证',`<div class="exhibits">${today.map(([i,n,,a],k)=>`<button onclick="compareAt(${k})" style="background-image:linear-gradient(#15121211,#151515d9),url(${assets.now[k]})"><b>${chapters[i].place}</b>今昔对照　↗</button>`).join('')}</div>
+ modal('长征行记 · 数字展厅','沿途见证',`<div class="row resources"><button class="minor guideEntry" onclick="enterTour(0,playing)">全景导览</button><button class="minor routeEntry" onclick="route()">行军路线</button><button class="minor verseEntry" onclick="selection()">诗词里的长征</button></div>
+ <div class="exhibits">${today.map(([i,n,,a],k)=>`<button onclick="compareAt(${k})" style="background-image:linear-gradient(#15121211,#151515d9),url(${assets.now[k]})"><b>${chapters[i].place}</b>今昔对照　↗</button>`).join('')}</div>
  <div class="row"><button class="minor" onclick="objects()">行军物件</button><button class="minor" onclick="lookup()">史料问答</button><button class="minor" onclick="classroom(0)">课堂讨论</button></div>
  <button class="freestyle" onclick="arcade()">附加互动 · 分站体验 →</button><details><summary>创作说明与授权</summary><p>对照照片来自维基共享资源，各图作者、原图与许可在对照页标明。实景照片已缩放并转为 WebP。实时三维使用 Three.js r160。</p><pre>${assets.threelicense}</pre></details>`,true)
  dlg.classList.add('museumPage')

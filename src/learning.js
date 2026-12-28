@@ -70,7 +70,7 @@ function finalPage(kind,read=false){
  <div class="todayQuestion">${f.question}</div>
  <p class="lastLine">${f.line}</p>
  ${journey?`<button class="eat" onclick="reflection()">写给一九三四年的你　·　学习报告　→</button>
- <div class="row"><button class="minor" onclick="home()">回到封面</button><button class="minor" onclick="journal()">翻阅手记</button>${mainBtn('保存手记','download()')}</div>`:
+ <div class="row"><button class="minor" onclick="home()">回到封面</button><button class="minor" onclick="journal()">翻阅手记</button><button class="minor" onclick="rememberJourney()">重看路线</button><button class="minor sendThought" onclick="askExit(home,true)">留下感想</button>${mainBtn('保存手记','download()')}</div>`:
  kind==='reel'?`<div class="row"><button class="minor" onclick="demoExit()">回到封面</button>${mainBtn('重新播放','demoStart()')}</div>`:
  `<div class="row"><button class="minor" onclick="${touring?'leaveTour()':'home()'}">${tourOrigin?'返回行军':'回到封面'}</button>${touring?'<button class="minor" onclick="tourCatalogue()">回看全景</button>':''}${mainBtn('从头再看',touring?'goView(0)':'enterTour(0)')}</div>`}`,true)
  dlg.classList.add('finalPage')

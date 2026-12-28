@@ -23,7 +23,7 @@ const url=process.env.URL||'file://'+require('path').resolve('release/index.html
  await p.emulateMedia({reducedMotion:'reduce'})
  await p.keyboard.press('Escape')
  await shot('chooser');await click('#close');await shot('front')
- await click('.verseEntry')
+ await click('.gallery');await click('.verseEntry')
  for(const [w,h] of [[1340,800],[390,844],[844,390]]){
   await p.setViewportSize({width:w,height:h})
   for(let i=0;i<6;i++){

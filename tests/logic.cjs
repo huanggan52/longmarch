@@ -3,7 +3,7 @@ const read=name=>fs.readFileSync('src/'+name+'.js','utf8')
 const script=[read('story'),read('chronicle').split('const stageFilm=')[0],read('progress'),
  read('app').split("$('embers').innerHTML")[0]].join('\n')
 const game=vm.runInNewContext(script+`
-tools=draw=save=result=end=play=action=()=>{}
+tools=draw=save=result=rememberJourney=end=play=action=()=>{}
 const session=null,touring=null,presenting=false
 const atSite=i=>views.filter(v=>v[0]===i)
 const reset=i=>{state=blank();state.i=i;return state}
