@@ -1,8 +1,8 @@
 const equipment=[
- ['草鞋','多走一段','赤水、泸定桥、六盘山，失误时少扣 4 点。',[4,6,10]],
- ['干粮','分给同行人','可在行囊中加餐两次，每次恢复 8 点生命值。',[]],
- ['棉衣','抵御风雪','雪山攀登消耗降低三成，夹金山和草地失误少扣 6 点。',[7,8]],
- ['识字本','随行认字','遵义和哈达铺失误少扣 5 点，拼残报时额外复原两片。',[3,9]]
+ ['草鞋','三站失误时少扣 4 点','赤水、泸定桥、六盘山，失误时少扣 4 点。',[4,6,10]],
+ ['干粮','加餐两次，每次恢复 8 点','可在行囊中加餐两次，每次恢复 8 点生命值。',[]],
+ ['棉衣','攀登雪山省三成体力','雪山攀登消耗降低三成，夹金山和草地失误少扣 6 点。',[7,8]],
+ ['识字本','拼报纸时多复原两片','遵义和哈达铺失误少扣 5 点，拼残报时额外复原两片。',[3,9]]
 ]
 const memories=[
  [0,'河边那盏灯','同行者','一盏灯来回照，先让别人看清脚下，自己也能借光看清前路。',14],
@@ -85,29 +85,46 @@ function embark(){
  if(muted&&!openedSound)sound()
  if(state.started)return play()
  const marker=$('intro')
- marker.innerHTML=`<div class="introwall" style="background-image:url(${assets.preview[0]})"></div><div class="introcopy"><span>一九三四年十月　·　江西于都</span><h2>那一年，我十九岁。</h2><p>临走时，背上两床毯子。<br>我不知道，这一走，就是两万五千里。</p></div><button onclick="packing()">跳过序章　→</button>`
+ marker.innerHTML=`<div class="introwall" style="background-image:url(${assets.preview[0]})"></div><div class="introcopy"><span>一九三四年十月　·　江西于都</span><h2>临走时，我背上了两床毯子。</h2><p>谁能想到，这一走，就是两万五千里。</p></div><button onclick="packing()">跳过序章　→</button>`
  marker.showModal();marker.oncancel=e=>{e.preventDefault();packing()}
  syncScore();atmosphere(0);readAloud(0);clearTimeout(openingTimer)
  if(rec){
   const voice=rec
-  voice.onended=()=>{if(marker.open&&rec===voice)openingTimer=setTimeout(packing,600)}
+  voice.onended=()=>{
+   if(!marker.open||rec!==voice)return
+   // Replace the fallback instead of leaving it to reopen the bag mid-march.
+   clearTimeout(openingTimer)
+   openingTimer=setTimeout(packing,600)
+  }
  }
- openingTimer=setTimeout(packing,rec?23000:10500)
+ openingTimer=setTimeout(packing,rec?15000:7000)
 }
 let picked=[]
 function packing(){
+ if(!$('intro').open||state.started)return
  clearTimeout(openingTimer);silence();$('intro').close();picked=[]
- modal('序章　·　临行前','背包里还剩两个空位',`<p>两床毯子压在肩上，再带点什么？选两件随身物品，一路都用得上。</p><div class="loadout">${equipment.map(([name,s,desc],i)=>`<button onclick="packSelect(${i})" aria-pressed="false"><b>${name}</b><span>${s}</span><small>${desc}</small></button>`).join('')}</div><div class="row"><button class="minor" onclick="beginWith([0,2])">用草鞋和棉衣出发</button>${mainBtn('装进行囊','beginWith(picked)')}</div>`,true)
+ modal('临行前','随身带哪两件？',`<div class="loadout">${equipment.map(([name,use],i)=>`<button onclick="packSelect(${i})" aria-pressed="false"><b>${name}</b><small>${use}</small></button>`).join('')}</div>
+ <div class="row"><button class="minor" onclick="beginWith([0,2])">直接出发 · 草鞋和棉衣</button>${mainBtn('出发','beginWith(picked)')}</div>`,true)
  dlg.classList.add('packing')
- dlg.querySelector('.cta').disabled=true
+ updatePacking()
 }
 function packSelect(n){
  if(picked.includes(n))picked=picked.filter(k=>k!==n)
  else {if(picked.length===2)picked.shift();picked.push(n)}
- dlg.querySelectorAll('.loadout button').forEach((b,j)=>b.setAttribute('aria-pressed',String(picked.includes(j))))
- dlg.querySelector('.cta').disabled=picked.length!==2
+ updatePacking()
 }
-function beginWith(list){state.gear=[...list];state.food=list.includes(1)?2:0;play()}
+function updatePacking(){
+ dlg.querySelector('.minor').hidden=picked.length>0
+ const go=dlg.querySelector('.cta')
+ go.hidden=!picked.length
+ go.disabled=picked.length!==2
+ go.firstChild.textContent=picked.length===1?'再选一件':'出发'
+ dlg.querySelectorAll('.loadout button').forEach((b,j)=>b.setAttribute('aria-pressed',String(picked.includes(j))))
+}
+function beginWith(list){
+ if(state.started||!dlg.open||!dlg.classList.contains('packing')||list.length!==2)return
+ state.gear=[...list];state.food=list.includes(1)?2:0;play()
+}
 function supplies(){
  if(!state.gear){state.gear=[0,2];save()}
  modal('陈昌奉　·　随身物品','我的行囊',`<div class="bagContents"><div class="loadout">${state.gear.map(i=>`<div><b>${equipment[i][0]}</b><small>${equipment[i][2]}</small></div>`).join('')}</div>

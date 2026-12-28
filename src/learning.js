@@ -1,17 +1,19 @@
 function promptCard(i){
  const c=chapters[i],open=!reasons[i].length
- return `<div class="kind">${open?'自由书写 · 任选一项，没有标准答案，不扣生命值':'情境判断 · 选对一项才能过站'}</div>
+ return `<div class="kind">${open?'任选一项，不计分':'选一项'}</div>
  <p class="questionText">${c.question}</p>
  <div class="choices">${c.options.map(([name],j)=>`<button class="option" onclick="choose(${j})"><b>${'甲乙丙'[j]}</b>${name}</button>`).join('')}</div>
- <details class="support"><summary>了解当时的处境</summary><p>${contextNotes[i][1]}</p></details>
- ${open?'':`<div class="footnote">答错可重答，保留本站全景和寻迹进度。</div>`}`
+ <details class="support"><summary>了解当时的处境</summary><p>${contextNotes[i][1]}</p></details>`
 }
-function responseCard(i,pick){
+function responseCard(i,pick,journal=false){
  const a=assessment(i,pick),c=chapters[i]
- const chosen=c.options[pick][0]
+ const [chosen,,story]=c.options[pick]
+ if(!journal&&(a.open||a.valid)){
+  return `<section class="answerNote ${a.open?'personal':'right'}"><p class="personalNote">${story}</p></section>`
+ }
  return `<section class="answerNote ${a.open?'personal':a.valid?'right':'wrong'}">
- <strong>${a.summary}</strong><div>你选了「${chosen}」</div>
- ${a.open?'':`<p>${a.why}</p>${a.valid?'':`<div class="better"><b>更合适的选择 · ${'甲乙丙'[a.best]}</b><br>${c.options[a.best][0]}<p>${reasons[i][a.best]}</p></div>`}`}
+ ${journal?`<strong>${a.summary}</strong><div>你选了「${chosen}」</div>`:''}
+ ${a.open?'':`<p>${a.why}</p>${a.valid?'':`<div class="better"><b>可以试试 · ${'甲乙丙'[a.best]}</b><br>${c.options[a.best][0]}</div>`}`}
  </section>`
 }
 function reportChoice(i,pick){

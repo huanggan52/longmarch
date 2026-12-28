@@ -34,9 +34,9 @@ const campaign={
  {time:'从于都到湘江　中央红军人数对照',title:'渡江后，还剩多少人？',voice:21,scene:'litter',quiet:true,folio:'lamps',
  text:'于都出发约8.6万人，湘江战役后只剩3万余人。',next:'战后追问'},
  {time:'湘江之后　从牺牲到反思',title:'还按原计划走吗？',voice:32,scene:'dawn',
- text:'拼死掩护，才冲破第四道封锁线。红军内部开始反思此前机械照搬经验、脱离实际的错误。原定北上湘西的路上又有重兵堵截。',question:'中央红军随后选择了哪个方向？',
- answer:1,choices:[['继续北上湘西，争取会合','与红二、红六军团会合是原来的设想。可湘江一战后，队伍已大幅减员，原路又有重兵堵截。原有目标有意义，走法却需要重新判断。'],['转向贵州，再定去向','这与后来通道转兵的方向相合。改变原有计划，需要承认判断失误，也要把队伍的实际状况和前方形势放在一起看。']],
- outcome:'红军先翻越老山界。12月12日，通道会议讨论行军方向。12月18日，黎平会议正式决定改变战略方针。对失败原因的反思，延续到了遵义。'}
+ text:'原计划到湘西与红二、红六军团会合。如今，通往湘西的路上已有重兵堵截。',question:'中央红军随后选择了哪个方向？',
+ answer:1,choices:[['继续北上湘西，争取会合','刚经历苦战的队伍，再闯封锁线会付出多大代价？'],['转向贵州，再定去向','向西进入贵州，可以避开湘西的重兵。']],
+ outcome:'12月18日，黎平会议正式决定改变战略方针。'}
  ]},
  2:{name:'翻越老山界',steps:[
  {time:'1934年12月　翻越老山界',scene:'torches',title:'山有多高？',voice:22,folio:'trail',poem:'十六字令三首 · 其一',year:'1934—1935',
@@ -53,7 +53,7 @@ const campaign={
  4:{name:'再越娄山关',steps:[
  {time:'1935年2月　川黔滇交界',scene:4,title:'要不要走回头路？',voice:24,
  text:'遵义会议后，红军原想在泸州、宜宾之间北渡长江。土城一战受挫，一渡赤水，到了云南扎西一带。追兵又逼近了，黔北的守军却少了。',question:'一渡赤水后，红军实际上怎样调整了行军方向？',
- answer:1,choices:[['按原定方向，继续争取北渡','北渡原本是为了摆脱围追堵截。可形势变了，继续按原线路行动，会让队伍受到新的牵制。'],['采用运动战，回师黔北','红军作出了这样的选择。回到曾经走过的地方，看似绕远，却与当时的形势变化相适应。']],
+ answer:1,choices:[['按原定方向，继续争取北渡','沿原路北上，容易被追兵牵制。'],['采用运动战，回师黔北','追兵向西，黔北反而有了空隙。']],
  outcome:'2月，中央红军二渡赤水，重返贵州北部。眼前又是娄山关。',next:'回到娄山关'},
  {time:'1935年2月下旬　黔北 · 娄山关',scene:'dawn',title:'霜晨月',voice:25,folio:'pass',poem:'忆秦娥·娄山关 · 上阕',year:'1935年2月',
  lines:['西风烈，长空雁叫霜晨月。','霜晨月，马蹄声碎，喇叭声咽。'],hoof:true,
@@ -149,7 +149,7 @@ function showStep(n){
  ${f.poem?'<details class="verseMore"><summary>读背景与赏析</summary>':''}
  <p>${f.text}</p>
  ${f.question?'<p class="ask">'+f.question+'</p>':''}
- ${items?`<div class="readType">${f.choices?(practice?'史实判断 · 选一项，看历史记录，可改选':'史实判断 · 选对后继续，可重新选择'):'点选赏析'}</div><div class="turns ${f.choices?'plans':''}">${items.map(([t],j)=>`<button aria-pressed="false" onclick="stepPick(${j})">${t}</button>`).join('')}</div><div class="unfold" role="status"></div>`:''}
+ ${items?`<div class="readType">${f.choices?(practice?'史实判断 · 可改选':'史实判断 · 选对后继续'):'点选赏析'}</div><div class="turns ${f.choices?'plans':''}">${items.map(([t],j)=>`<button aria-pressed="false" onclick="stepPick(${j})">${t}</button>`).join('')}</div><div class="unfold" role="status"></div>`:''}
  ${f.poem?'</details>':''}
  ${f.folio?folioSources(f.folio)+'</div>'+folioMarkup(f.folio):''}
  ${f.route?riverDiagram():''}
@@ -175,8 +175,8 @@ function stepPick(j,focus=true){
  notes[n]=j
  stageFilm.querySelectorAll('.turns button').forEach((b,k)=>b.setAttribute('aria-pressed',String(k===j)))
  const box=stageFilm.querySelector('.unfold')
- const tag=!f.choices?'':j===f.answer?'<strong>选对了 · 与史实相符</strong>':'<strong>与史实不符 · 历史上选择了「'+f.choices[f.answer][0]+'」'+(lesson.practice?'':'，请再选一次')+'</strong>'
- box.innerHTML=tag+description+(f.outcome?'<div><b>历史进程　</b>'+f.outcome+'</div>':'')
+ const tag=!f.choices?'':j===f.answer?'<strong>选对了</strong>':'<strong>与史实不符'+(lesson.practice?'':'，再想一想')+'</strong>'
+ box.innerHTML=tag+description+(f.outcome&&(lesson.practice||j===f.answer)?'<div><b>历史进程　</b>'+f.outcome+'</div>':'')
  if(scene!==undefined)stageFilm.querySelector('.sceneStill').style.backgroundImage='url('+frameArt(scene)+')'
  stageFilm.querySelector('.cta').disabled=!!f.choices&&!lesson.practice&&j!==f.answer
  if(focus&&box.getBoundingClientRect().bottom>innerHeight-50)box.scrollIntoView({block:'center'})

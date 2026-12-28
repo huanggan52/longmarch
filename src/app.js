@@ -71,7 +71,7 @@ function home(){
  reviewing=null;dlg.close();playing=false;ready=false;sensor=false;document.body.className='cover';tools();syncScore()
  $('ui').innerHTML='<div class="hero">'+
  '<h1><img alt="重走长征路" src="'+assets.title+'"><em>长征<br>行记</em></h1>'+
- '<div class="byline">浙江中医药大学　林佳静</div><p>那年，我十九岁。</p>'+
+ '<div class="byline">浙江中医药大学　林佳静</div><p>从于都到吴起镇</p>'+
  '<div class="actions"><button class="cta character" onclick="embark()">互动行军<small>'+(state.stage==='end'?'查看结局':state.started?partTitle(state.i):'看全景 · 寻迹 · 抉择')+'</small></button><button class="ghost quick" onclick="demoStart()">快速回顾<small>十二站连播</small></button></div>'+
  (state.started?'<div class="resume">'+(state.stage==='end'?'已抵达陕北':'第 '+pad(state.i+1)+' 站 · '+current().place)+'　<button onclick="restart()">重新出发</button></div>':'')+'</div>'+trail()
 }
@@ -116,7 +116,7 @@ function restart(){
 function journal(){
  modal('见闻 '+found()+' / 24','行军手记',state.seen.map((list,i)=>{
  const ch=chapters[i],l=state.log[i]
- return !l&&!list.length&&!state.study?.[i]&&!ensureBadges()[i]?'':'<h3>'+pad(i+1)+'　'+ch.place+' · '+ch.title+'</h3>'+(ensureBadges()[i]?'<div class="medals">'+games[i][0]+'　'+starText(state.badges[i])+'　印记 · '+prizes[i]+'</div>':'')+studyNotes(i).map(t=>'<p class="teach">'+t+'</p>').join('')+list.map(j=>'<p>'+ch.clues[j][0]+'　'+ch.clues[j][1]+'</p>').join('')+(l?responseCard(i,l.pick)+'<p class="choice">'+ch.options[l.pick][2]+'</p><details><summary>回看史实 · '+ch.date+'</summary><p>'+ch.fact+'</p></details>':'')
+ return !l&&!list.length&&!state.study?.[i]&&!ensureBadges()[i]?'':'<h3>'+pad(i+1)+'　'+ch.place+' · '+ch.title+'</h3>'+(ensureBadges()[i]?'<div class="medals">'+games[i][0]+'　'+starText(state.badges[i])+'　印记 · '+prizes[i]+'</div>':'')+studyNotes(i).map(t=>'<p class="teach">'+t+'</p>').join('')+list.map(j=>'<p>'+ch.clues[j][0]+'　'+ch.clues[j][1]+'</p>').join('')+(l?responseCard(i,l.pick,true)+'<p class="choice">'+ch.options[l.pick][2]+'</p><details><summary>回看史实 · '+ch.date+'</summary><p>'+ch.fact+'</p></details>':'')
  }).join('')||'<p>手记还是空的。进入全景，点击光点，把沿途见闻记下来。</p>',true)
  dlg.insertAdjacentHTML('beforeend','<div class="row"><button class="minor" onclick="route()">行军路线</button><button class="minor" onclick="openNotebook()">五章感悟</button>'+(state.started?mainBtn('保存手记','download()'):'')+'</div>')
 }
@@ -208,13 +208,13 @@ function choose(pick){
 function result(){
  const c=current(),e=entry(),delta=e.after-e.before,fail=!state.hp
  const a=assessment(state.i,e.pick),retry=fail||(!a.valid&&!a.open)
- modal(c.place+' · '+(fail?'行军中断':a.open?'个人手记':'选择结果'),fail?'体力耗尽':c.token,
+ modal(c.place+' · '+(fail?'行军中断':a.open?'个人手记':a.summary),fail?'体力耗尽':c.token,
  '<div class="outcomeBody">'+responseCard(state.i,e.pick)+
  (a.open?'':'<div class="health '+(delta<0?'bad':'')+'">'+icon('heart')+' 生命值 '+(delta>0?'+':'')+(delta||'不变')+'　'+state.hp+' / 100</div><div class="hpbar"><i style="--prior:'+e.before+'%;width:'+state.hp+'%"></i></div><button class="explain" onclick="readOnlyComparison()">对照三种做法 →</button>')+
- (a.open?'':'<details class="moreHistory" '+(state.i===5?'open':'')+'><summary>手记与史实 · '+c.date+'</summary>')+
- '<p class="personalNote">'+c.options[e.pick][2]+'</p>'+
+ '<details class="moreHistory"><summary>史实 · '+c.date+'</summary>'+
+ (retry?'<p class="personalNote">'+c.options[e.pick][2]+'</p>':'')+
  (state.i===1?'<div class="teach">“英雄血染湘江渡，江底尽埋英烈骨。”　——桂北民谣</div>':'')+
- '<div class="fact"><h3>史实　·　'+c.date+'</h3>'+c.fact+'</div>'+filmLink(state.i)+(a.open?'':'</details>')+
+ '<div class="fact">'+c.fact+'</div>'+filmLink(state.i)+'</details>'+
  (fail?'<p>重答会恢复到答题前的 '+e.before+' 点生命值。</p>':'')+'</div>'+
  '<div class="row"><button class="minor" onclick="journal()">'+icon('book')+'行军手记</button>'+(retry?mainBtn('重答此题','retryAnswer()'):mainBtn(state.i===11?'走进尾声':'前往'+chapters[state.i+1].place,'travel()'))+'</div>')
  dlg.classList.add('outcome')
