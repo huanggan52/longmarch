@@ -80,7 +80,7 @@ function roads(m){
  }}
 }
 function lamps(m){
- const g=m.g,spots=[[198,117,'一月十五日','历'],[466,291,'会议笔记','册'],[640,190,'街灯','灯']]
+ const g=m.g,spots=[[198,117,'一月十五日','历'],[466,291,'识字本','册'],[640,190,'街灯','灯']]
  let a=363,b=184
  const move=(x,y)=>{a=x;b=y}
  return{move,tap(x,y){
@@ -98,7 +98,7 @@ function lamps(m){
    if(m.items.includes(i)){rect(g,x-83,y-25,166,50,'#743223',6,gold);txt(g,t+' ✓',x,y,23)}
    else{glow(g,x,y,23+10*Math.sin(4*m.t+i));circ(g,x,y,4,gold)}
   })
-  dataLabel(m,'寻到 '+m.items.length+' / 3','提灯寻找远处的萤光')
+  dataLabel(m,'寻到 '+m.items.length+' / 3','移动灯光，寻找三个光点')
   if(m.items.length===3)win(m)
  }}
 }
@@ -131,12 +131,13 @@ function dates(m){
  }}
 }
 function ferry(m){
- const g=m.g,items=[['粮袋',4],['木板',3],['行囊',3],['毯子',2],['油布',2]]
+ const g=m.g,items=[['粮袋',4],['药箱',3],['行囊',3],['毯子',2],['油布',2]]
  let aboard=[],cross=0
  const weight=()=>aboard.reduce((s,i)=>s+items[i][1],0)
  function send(){
   if(cross)return
-  if(weight()!==7||(!m.s&&!aboard.includes(1)))return feedback(m,'首船要带木板，每船都得装足 7 格',false)
+  if(!m.s&&!aboard.includes(1))return feedback(m,'对岸急需药箱，第一趟就要带上',false)
+  if(weight()!==7)return feedback(m,'两趟要运完 14 格，每趟都得装满 7 格',false)
   cross=m.t||.001;bell(4)
  }
  tapBtn('开船 →',send)
@@ -160,7 +161,7 @@ function ferry(m){
     bell()
    })
   })
-  dataLabel(m,'载重 '+weight()+' / 7',m.s?'第二船 · 运完行李':'第一船 · 带上木板')
+  dataLabel(m,'载重 '+weight()+' / 7',m.s?'第二趟 · 运完物资':'第一趟 · 带上药箱')
   if(f===1){m.s++;m.items.push(...aboard);aboard=[];cross=0;if(m.s===2)win(m)}
  }}
 }
@@ -315,7 +316,7 @@ function tea(m){
  function letgo(){
   if(lock||wait>m.t)return
   if(a>=marks[m.s]-band&&a<=marks[m.s]+band){
-   m.s++;wait=m.t+.35;feedback(m,'给下一位同志倒水');a=0
+   m.s++;wait=m.t+.35;feedback(m,'这一缸倒好了');a=0
   }else if(a<marks[m.s])feedback(m,'还差一点，短按添水')
  }
  padControls(holdBtn('按住倒水'))
@@ -351,7 +352,7 @@ function tea(m){
 }
 function letter(m){
  const g=m.g,scenes=[0,6,7,11].map(i=>{let im=new Image();im.src=assets.preview[i];return im})
- const lines=['乡亲们，去年你们帮着架桥，我们连夜过了河。','翻山时有人替我接过背包，冷风里我也有了依靠。','走过雪山草地，终于在陕北看见了灯火。']
+ const lines=['乡亲们，去年你们帮着架桥，我们连夜过了河。','翻雪山时，我们轮流帮走不动的同志背行李。','走过雪山草地，终于在陕北看见了灯火。']
  let bg=-1,text=-1,stamp=false
  padControls('<button class="paperkey">换风景</button><button class="paperkey">换一句</button><button class="playkey">盖印</button>')
  const buttons=$('pad').children

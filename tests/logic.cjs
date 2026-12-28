@@ -67,3 +67,12 @@ const storyFiles=['tour.json','viewTalk.json','thread.json','brief.json','voices
 const text=storyFiles.map(f=>fs.readFileSync('src/'+f,'utf8')).join('')+JSON.stringify(game.campaign)
 assert.doesNotMatch(text,/十六字令|清平乐|忆秦娥|七律|望断南飞雁|从头越|离天三尺三|诗词|赏析|少了一扇门|包过炒面的纸/)
 assert.match(game.chapters[0].clues[0][1],/门环/)
+
+const spoken=vm.runInNewContext(read('voices')+'\n;readings')
+for(const [i,ch] of game.chapters.entries())assert.equal(ch.story,spoken[i+1])
+assert.match(spoken[2],/让担架先过.*冷不冷.*毯子/)
+assert.doesNotMatch(text,/裤腿上全是泥|红五师第十团/)
+const defenses=game.campaign[1].steps[1].tabs
+assert.match(require('../src/tour.json')[3][9],/红三军团第四师第十团/)
+assert.match(defenses[0][1],/光华铺.*红三军团第四师第十团/)
+assert.match(defenses[1][1],/新圩.*红三军团第五师/)

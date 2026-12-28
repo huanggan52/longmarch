@@ -80,7 +80,7 @@ function storyBeats(n){
   case 9:case 22:return [echo,guide]
   case 10:return [chen(5),guide]
   case 11:case 13:case 17:return [guide,echo]
-  case 15:return [guide,chen(16)]
+  case 15:return [guide,chen(7)]
   case 16:return [chen(8)]
   case 19:return [chen(9)]
   case 21:return [chen(10),guide]
@@ -134,11 +134,11 @@ function followVoice(a,text,who){
 }
 const turningPoints=[
  ['为什么离开家乡？','第五次反“围剿”失利，中央红军被迫转移。于都百姓连夜架桥，让大部队得以渡河。','集结｜借船搭桥｜夜渡'],
- ['渡口背后，谁在争取时间？','行军队伍长，辎重多。主力渡江时，阻击部队仍在东岸作战。','于都出发约 8.6 万人｜湘江战后 3 万余人'],
+ ['渡口背后，谁在争取时间？','行军队伍长，辎重多。主力渡江时，阻击部队在湘江两岸掩护。','长征出发时 8.6 万余人｜湘江战后 3 万余人'],
  ['路走不通，怎样转向？','通道会议促成向贵州转兵。随后召开的黎平会议，正式作出改变战略方针的决定。','通道｜黎平｜遵义'],
  ['小楼里改变了什么？','遵义会议总结第五次反“围剿”和长征初期的教训，集中解决军事和组织问题。','检讨失利｜纠正错误｜调整领导'],
  ['为什么四次过同一条河？','追兵向一岸集中，另一岸就有了空隙。反复改变渡河方向，给红军争取了主动。','西渡｜东返｜西渡｜东返'],
- ['几只船怎样渡过大部队？','船工昼夜往返，部队分批过江。抢渡金沙江后，红军把追兵甩在了南岸。','控制渡口｜轮流摆渡｜渡江北上'],
+ ['几只船怎样把大部队送过江？','船工昼夜往返，部队分批过江。抢渡金沙江后，红军把追兵甩在了南岸。','控制渡口｜轮流摆渡｜渡江北上'],
  ['为什么要抢时间夺桥？','安顺场船少水急，大部队难以迅速渡河。沿河急进、夺取泸定桥，能打开另一条通路。','安顺场｜沿河急进｜泸定桥'],
  ['最后几步为什么最难？','高山空气稀薄，寒风和负重又加快体力消耗。风雪一来，连前人的脚印也很快消失。','缺氧｜严寒｜体力消耗'],
  ['满眼都是草，哪里能落脚？','草皮下面可能就是泥潭。更难的是，入夜后很难找到能让队伍休息的干地。','探路｜避开泥潭｜找干地'],
@@ -208,9 +208,9 @@ const todayPrompts=[
  '走到今天，有哪一双扶过你的手，你一直记得？'
 ]
 const notebookLines=[
- '脚下的桥板，还带着门环。','点过名字，江面上只听见水声。','向贵州走，前面的路变了。',
+ '脚下的桥板，还带着门环。','江边点名，有人没能应声。','向贵州走，前面的路变了。',
  '小楼的灯亮了一夜。','草鞋快磨穿了，队伍又渡过赤水。','船刚靠岸，又得划回去。','桥上的人走过，铁索还在晃。',
- '伸出手的时候，风雪还没停。','分炒面时，给队尾的两个人留出了两份。','一张旧报纸，带来了远方的消息。','醒来时，身上多了一件大衣。','大伙儿听说有人来接，拥到山梁上往前看。'
+ '伸出手的时候，风雪还没停。','分炒面时，别忘了还在队尾忙活的两个人。','一张旧报纸，带来了远方的消息。','醒来时，身上多了一件大衣。','大伙儿听说有人来接，拥到山梁上往前看。'
 ]
 const seenSites=new Set(),chapterNotes={}
 try{
@@ -227,7 +227,7 @@ function openNotebook(k=partAt(touring.site)){
  modal('行军手记　·　'+parts[k],'写给今天',`
  <div class="noteTabs">${parts.map((part,i)=>`<button aria-pressed="${i===k}" onclick="openNotebook(${i})">${part}</button>`).join('')}</div>
  <section class="noteLeaves">${places.map(i=>`<div><small>${chapters[i].date}　${chapters[i].place}</small><p>${rememberedLine(i)}</p></div>`).join('')||'这一章还没走到。'}</section>
- ${k===3?'<details><summary>从照护者的角度</summary><p>六盘山上，昌奉掉队后，同行的人回头发现了他。在见习或志愿服务中，谁最容易因为不主动求助而被忽略？</p></details>':''}
+ ${k===3?'<details><summary>从照护者的角度</summary><p>夹金山上，有人渐渐跟不上了，身边的战友轮流帮他背行李。在见习或志愿服务中，谁最容易因为不主动求助而被忽略？</p></details>':''}
  <label for="myNote">${todayPrompts[k]}</label>
  <textarea id="myNote" maxlength="300" rows="2" placeholder="愿意的话，写下一句话"></textarea>
  <div class="row"><small id="savedNote" role="status">手记只保存在本机</small>${mainBtn('返回旅程','dlg.close()')}</div>`,true)

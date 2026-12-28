@@ -22,6 +22,7 @@
 .chronBody small,.citations{font:13px/1.8 system-ui;color:#dbc6ae}
 .chronBottom{margin:3.4vh 0 1vh;font-size:15px;color:#ffebd1}
 #chronicle .cta{min-width:9em;letter-spacing:.1em;font:700 18px var(--serif);height:54px;padding-inline:1.6em}
+#chronicle .cta:hover{transform:none}
 .chronBottom button+button{margin-right:8px}
 .dispatch{font:600 22px/1.8 var(--serif);margin-top:1vh}
 .honour{gap:2em;letter-spacing:.15em;font:normal clamp(21px,2vw,29px) var(--serif);margin:4vh 0 1em}

@@ -155,7 +155,7 @@ function tourDetails(){
   s===5||v.picture===3?references([['陈昌奉《跟随毛主席长征》',mainSource]]):'党史参阅《中国共产党简史》第三章'
  if(inStory)return historyPage(v,source)
  modal(v.place+'　·　'+(tourDates[v.picture]||chapters[s].date),'细读 · '+v.item,`<p>${v.story}</p><p>${v.detail}</p>
- ${s===1?'<div class="tourNumbers"><b>于都出发　约 8.6 万人</b><i></i><b>湘江战役后　3 万余人</b><i></i></div>':''}
+ ${s===1?'<div class="tourNumbers"><b>长征出发时　8.6 万余人</b><i></i><b>湘江战役后　3 万余人</b><i></i></div>':''}
  <div class="teach"><b>放回历史中看　</b>${chapters[s].fact}</div>
  ${riverReview(s)}<p class="footnote">${source}</p>
  ${filmLink(s)}<div class="row"><button class="minor" onclick="tourMap()">路线图</button>${mainBtn('继续环视','dlg.close()')}</div>`,true)

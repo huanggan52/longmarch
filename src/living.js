@@ -8,7 +8,7 @@ const memories=[
  [0,'河边那盏灯','同行者','浮桥用木板拼接而成。夜里过桥，灯光能帮战士看清板缝和门环。',14],
  [5,'等着过江的人','陈昌奉 · 金沙江','陈昌奉起先忙着烧水。经毛泽东提醒，他找来一块堵洞口的小木板，两人一起把它架成了办公桌。',15],
  [7,'班长的位置','胡长保 · 大渡河之后','胡长保是陈昌奉所在警卫班的班长。行军中遭遇空袭后，卫生员钟福昌赶来救护。班长牺牲后，陈昌奉递上夹被，毛泽东为他盖上。',16],
- [10,'山顶前的几步','曾先基、钟福昌 · 六盘山','陈昌奉因虚弱和寒冷倒下。毛泽东让警卫员曾先基去找卫生员钟福昌。陈昌奉醒来时，曾先基端着水，身上多了一件皮大衣。',17]
+ [10,'山顶前的几步','曾先基、钟福昌 · 六盘山','陈昌奉因虚弱和寒冷倒下。毛泽东让警卫员曾先基去找卫生员钟福昌。陈昌奉醒来时，身上已穿着毛泽东的皮大衣，曾先基正端着一碗水。',17]
 ]
 const today=[
  [0,'于都贡江沿岸','2017','Ee0703','A_photo_of_yudu_city_beside_the_gong_river.jpg','江岸的房屋变了，河还在。找找两幅画面中的小船，想想当年的百姓怎样帮助人们过河。'],
@@ -179,7 +179,7 @@ function compareAt(k){
 function objects(i=0){
  const exhibits=[
  ['门板','于都乡亲借出门板和床板，木匠把它们铺在并排系好的船上，搭成浮桥。',0,'木板上的铁环'],
- ['背包','陈昌奉回忆，毛泽东的公文包有九个口袋。他自己背着毯子等行装。',0,'于都河上的浮桥'],
+ ['背包','陈昌奉回忆，毛泽东的公文包有九个口袋。陈昌奉负责背毯子等行装。',0,'于都河上的浮桥'],
  ['木桌','金沙江边的石洞没有桌子。陈昌奉和毛泽东架起一块木板，让文件有了地方摆放。',5,'石山下的渡口'],
  ['桥索','桥上的铁索连接大渡河两岸。游戏取后续队伍的视角，让你体会高处行走时的紧张。',6,'大渡河上的桥'],
  ['旧报','红军在哈达铺从报纸等渠道进一步获知陕北红军和根据地的情况。',9,'哈达铺街市'],
@@ -200,7 +200,7 @@ function lookup(){
 }
 function answerQuery(q){
  const rows=chapters.map((c,i)=>[c.place+' · '+watchFor[i],answers[i],i,c.fact])
- rows.push(['陈昌奉是谁？','陈昌奉（1915—1986），江西宁都人，长征中担任毛泽东警卫员。本文主线根据他的回忆选编。',-1,'警卫员 身份 主人公'])
+ rows.push(['陈昌奉是谁？','陈昌奉（1915—1986），江西宁都人，长征中担任毛泽东警卫员。游戏主线取材于他的回忆。',-1,'警卫员 身份 主人公'])
  memories.slice(1).forEach(m=>rows.push([m[2],m[3],-1,m[1]]))
  rows.push(['湘江 · 湘江战役后，队伍还剩多少人？',chapters[1].fact,1,'八万六千 8.6万人 牺牲 减员'])
  for(const {site,hash} of folioScenes){
@@ -211,7 +211,11 @@ function answerQuery(q){
   }
  }
  rows.push(['青石嘴战斗发生在哪里？',exhibits360.find(v=>v.picture==='geese').detail,10,'六盘山 青石咀 陕甘支队',folios.sky.sources])
+ for(const [i,[title,events,sources]] of Object.entries(riverHistory)){
+  for(const [date,copy] of events)rows.push([date,copy,Number(i),title,sources])
+ }
  for(const i of lessons)for(const f of campaign[i].steps){
+  if(f.tabs&&i===1)for(const [place,copy] of f.tabs)rows.push([place+'阻击战',copy,i,'湘江',xiangSources])
   rows.push([f.title,f.text+(f.outcome||''),i,[f.time,f.names,f.title].join('')])
  }
  const query=q.replace(/[的了呢为什是样么哪谁？?，。\s]/g,'')

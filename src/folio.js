@@ -3,7 +3,7 @@ const folios={
  lamps:{
   label:'湘江人数对照',title:'灯火里的队伍',hint:'一盏约千人，余数略去',
   stops:[
-   ['于都出发','1934年10月','八万六千多人从赣南出发。中央红军原计划去湘西，和红二、红六军团会合。'],
+   ['长征出发时','1934年10月','中央红军长征出发时有八万六千多人，原计划到湘西与红二、红六军团会合。'],
    ['湘江战后','1934年12月','冲破四道封锁线，队伍只剩三万余人。']
   ],sources:xiangSources
  },
@@ -18,7 +18,7 @@ const folios={
   credit:'据陆定一《老山界》、《红军长征史》配读。'
  },
  pass:{
-  label:'娄山关五日',title:'遵义战役 · 2月24—28日',hint:'滑动切换日期',
+  label:'遵义战役五日',title:'遵义战役 · 2月24—28日',hint:'滑动切换日期',
   stops:[
    ['24日','桐梓','二渡赤水，红军回师黔北，进占桐梓。再往南，川黔通道要从娄山关穿过。',4],
    ['25日','娄山关','山口北接桐梓，南通遵义。双方反复争夺山头，红军在激战中夺下关口。','dawn'],
@@ -120,7 +120,7 @@ function mountFolio(id){
    art.querySelector('.dayMark').textContent='2月'+label+'　'+where
    scenery.style.backgroundImage='url('+frameArt(scene)+')'
   }
-  if(id==='lamps')art.querySelector('.headcount').textContent=n?'3 万余人':'约 8.6 万人'
+  if(id==='lamps')art.querySelector('.headcount').textContent=n?'3 万余人':'8.6 万余人'
  }
  // Reuse one audio element across the sequence for mobile playback.
  function halt(keep=false){
