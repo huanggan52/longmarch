@@ -34,9 +34,9 @@ const campaign={
  {time:'从于都到湘江　中央红军人数对照',title:'渡江后，还剩多少人？',voice:21,scene:'litter',quiet:true,folio:'lamps',
  text:'于都出发约8.6万人，湘江战役后只剩3万余人。',next:'战后追问'},
  {time:'湘江之后　从牺牲到反思',title:'还按原计划走吗？',voice:32,scene:'dawn',
- text:'原计划到湘西与红二、红六军团会合。如今，通往湘西的路上已有重兵堵截。',question:'中央红军随后选择了哪个方向？',
- answer:1,choices:[['继续北上湘西，争取会合','刚经历苦战的队伍，再闯封锁线会付出多大代价？'],['转向贵州，再定去向','向西进入贵州，可以避开湘西的重兵。']],
- outcome:'12月18日，黎平会议正式决定改变战略方针。'}
+ text:'拼死掩护，才冲破第四道封锁线。红军内部开始反思此前机械照搬经验、脱离实际的错误。原定北上湘西的路上又有重兵堵截。',question:'中央红军随后选择了哪个方向？',
+ answer:1,choices:[['继续北上湘西，争取会合','与红二、红六军团会合是原来的设想。可湘江一战后，队伍已大幅减员，原路又有重兵堵截。原有目标有意义，走法却需要重新判断。'],['转向贵州，再定去向','这与后来通道转兵的方向相合。改变原有计划，需要承认判断失误，也要把队伍的实际状况和前方形势放在一起看。']],
+ outcome:'红军先翻越老山界。12月12日，通道会议讨论行军方向。12月18日，黎平会议正式决定改变战略方针。对失败原因的反思，延续到了遵义。'}
  ]},
  2:{name:'翻越老山界',steps:[
  {time:'1934年12月　翻越老山界',scene:'torches',title:'山有多高？',voice:22,folio:'trail',poem:'十六字令三首 · 其一',year:'1934—1935',
@@ -53,7 +53,7 @@ const campaign={
  4:{name:'再越娄山关',steps:[
  {time:'1935年2月　川黔滇交界',scene:4,title:'要不要走回头路？',voice:24,
  text:'遵义会议后，红军原想在泸州、宜宾之间北渡长江。土城一战受挫，一渡赤水，到了云南扎西一带。追兵又逼近了，黔北的守军却少了。',question:'一渡赤水后，红军实际上怎样调整了行军方向？',
- answer:1,choices:[['按原定方向，继续争取北渡','沿原路北上，容易被追兵牵制。'],['采用运动战，回师黔北','追兵向西，黔北反而有了空隙。']],
+ answer:1,choices:[['按原定方向，继续争取北渡','北渡原本是为了摆脱围追堵截。可形势变了，继续按原线路行动，会让队伍受到新的牵制。'],['采用运动战，回师黔北','红军作出了这样的选择。回到曾经走过的地方，看似绕远，却与当时的形势变化相适应。']],
  outcome:'2月，中央红军二渡赤水，重返贵州北部。眼前又是娄山关。',next:'回到娄山关'},
  {time:'1935年2月下旬　黔北 · 娄山关',scene:'dawn',title:'霜晨月',voice:25,folio:'pass',poem:'忆秦娥·娄山关 · 上阕',year:'1935年2月',
  lines:['西风烈，长空雁叫霜晨月。','霜晨月，马蹄声碎，喇叭声咽。'],hoof:true,
@@ -95,16 +95,13 @@ const frameArt=id=>assets.preview[id]||assets.thumbs[id]||assets[id]
 function selection(){
  modal('选章研读　·　独立体验','诗词里的长征',`<div class="study-grid">${lessons.map((i,n)=>`<button style="--view:url(${frameArt(['1','dawn',3,'pass',5,10][n])})" onclick="chapterFilm(${i},true)"><b>${campaign[i].name}</b><small>${['五昼夜 · 灯火对照','十六字令 · 循光登山','十六字令 · 其三','忆秦娥 · 战役五日','七律 · 长征','清平乐 · 风雨对读'][n]}</small></button>`).join('')}</div><p class="footnote">沿行军路线配读。战役推演和诗词赏析不计分，不改主线存档。<br>${poemSource}</p>`,true)
 }
-// The walk has already crossed the river and heard roll call. Keep original
-// indices for saved answers and gallery deep links.
-const firstReading=i=>i===1?3:0
 function chapterFilm(i,practice=false,step=0,reel=false){
  lesson?.unmount?.()
  dlg.close();silence();stopAir()
  lesson={i,practice,reel,n:0,notes:{}}
  if(!openedSound&&navigator.userActivation?.isActive)sound()
  if(!stageFilm.open)stageFilm.showModal()
- showStep(practice?step:firstReading(i))
+ showStep(practice?step:0)
 }
 stageFilm.oncancel=e=>{e.preventDefault();closeLesson()}
 function closeLesson(done=false){
@@ -127,7 +124,6 @@ function stepSound(toggle=false){
 }
 function showStep(n){
  const {i,practice,notes,reel}=lesson,c=campaign[i],f=c.steps[n]
- const start=practice?0:firstReading(i)
  const prior=c.steps[lesson.n]
  if(n>lesson.n&&!practice&&prior.choices&&notes[lesson.n]!==prior.answer)return
  if(!f)return closeLesson(true)
@@ -138,7 +134,7 @@ function showStep(n){
  stageFilm.setAttribute('aria-label',c.name+' · '+f.title)
  stageFilm.innerHTML=`<div class="sceneStill"></div>${f.fx?'<canvas id="sparks" aria-hidden="true"></canvas>':''}
  <div class="chronShade"></div><div class="chronContent">
- <div class="chronHead"><button onclick="closeLesson()">${icon('back')}${reel?'连播':practice?'选章':'全景'}</button><span>${c.name}　${reel?'图解':pad(n-start+1)+' / '+pad(c.steps.length-start)}</span><div class="stageTools"><button id="readStep" onclick="stepSound(true)"></button>${fullButton()}</div></div>
+ <div class="chronHead"><button onclick="closeLesson()">${icon('back')}${reel?'连播':practice?'选章':'全景'}</button><span>${c.name}　${reel?'图解':pad(n+1)+' / '+pad(c.steps.length)}</span><div class="stageTools"><button id="readStep" onclick="stepSound(true)"></button>${fullButton()}</div></div>
  <div class="chronBody" tabindex="-1">
  ${f.folio?'<div class="folioCopy">':''}
  <div class="chronDate">${f.time}</div><h2>${f.title}</h2>
@@ -149,11 +145,11 @@ function showStep(n){
  ${f.poem?'<details class="verseMore"><summary>读背景与赏析</summary>':''}
  <p>${f.text}</p>
  ${f.question?'<p class="ask">'+f.question+'</p>':''}
- ${items?`<div class="readType">${f.choices?(practice?'史实判断 · 可改选':'史实判断 · 选对后继续'):'点选赏析'}</div><div class="turns ${f.choices?'plans':''}">${items.map(([t],j)=>`<button aria-pressed="false" onclick="stepPick(${j})">${t}</button>`).join('')}</div><div class="unfold" role="status"></div>`:''}
+ ${items?`<div class="readType">${f.choices?(practice?'史实判断 · 选一项，看历史记录，可改选':'史实判断 · 选对后继续，可重新选择'):'点选赏析'}</div><div class="turns ${f.choices?'plans':''}">${items.map(([t],j)=>`<button aria-pressed="false" onclick="stepPick(${j})">${t}</button>`).join('')}</div><div class="unfold" role="status"></div>`:''}
  ${f.poem?'</details>':''}
  ${f.folio?folioSources(f.folio)+'</div>'+folioMarkup(f.folio):''}
  ${f.route?riverDiagram():''}
- <div class="chronBottom">${n>start&&!reel?'<button onclick="showStep(lesson.n-1)">上一幕</button>':''}<button onclick="stepSound()">▷ 重听</button>
+ <div class="chronBottom">${n&&!reel?'<button onclick="showStep(lesson.n-1)">上一幕</button>':''}<button onclick="stepSound()">▷ 重听</button>
  ${reel?mainBtn('返回连播','closeLesson()'):mainBtn(f.next||(practice?'返回选章':i===1?'留下手记':'回到队伍'),'showStep(lesson.n+1)')}</div>
  <small class="credit">${f.choices?'历史回望 · 不影响生命值':i===1?'史料据中央党校、中国军网、新华社':''}</small>
  </div></div>`
@@ -175,8 +171,8 @@ function stepPick(j,focus=true){
  notes[n]=j
  stageFilm.querySelectorAll('.turns button').forEach((b,k)=>b.setAttribute('aria-pressed',String(k===j)))
  const box=stageFilm.querySelector('.unfold')
- const tag=!f.choices?'':j===f.answer?'<strong>选对了</strong>':'<strong>与史实不符'+(lesson.practice?'':'，再想一想')+'</strong>'
- box.innerHTML=tag+description+(f.outcome&&(lesson.practice||j===f.answer)?'<div><b>历史进程　</b>'+f.outcome+'</div>':'')
+ const tag=!f.choices?'':j===f.answer?'<strong>选对了 · 与史实相符</strong>':'<strong>与史实不符 · 历史上选择了「'+f.choices[f.answer][0]+'」'+(lesson.practice?'':'，请再选一次')+'</strong>'
+ box.innerHTML=tag+description+(f.outcome?'<div><b>历史进程　</b>'+f.outcome+'</div>':'')
  if(scene!==undefined)stageFilm.querySelector('.sceneStill').style.backgroundImage='url('+frameArt(scene)+')'
  stageFilm.querySelector('.cta').disabled=!!f.choices&&!lesson.practice&&j!==f.answer
  if(focus&&box.getBoundingClientRect().bottom>innerHeight-50)box.scrollIntoView({block:'center'})

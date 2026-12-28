@@ -7,68 +7,67 @@ const steps=require('./steps.cjs')
   const errors=[]
   p.on('pageerror',e=>{errors.push(e.message);console.error(e.message)})
   p.setDefaultTimeout(15000)
-  await p.goto(process.env.URL||'http://127.0.0.1:18938/game.html')
+  await p.goto(process.env.URL||'http://127.0.0.1:8767/game.html')
   await p.evaluate(()=>{
    window.sequence=[]
    const play=Audio.prototype.play
    Audio.prototype.play=function(){
     if(this.src.match(/\/(thread|sound|tour|dialogue)\//)){
-     if(needsViews()&&playing)sequence.push([currentView().n,new URL(this.src).pathname])
-     this.playbackRate=this.defaultPlaybackRate=12
+     sequence.push(new URL(this.src).pathname)
+     this.playbackRate=this.defaultPlaybackRate=10
     }
     return play.call(this)
    }
   })
   await p.click('.character')
-  // Let the prologue finish naturally. Skipping it would mask a stale fallback timer.
   await p.waitForSelector('.packing[open]')
   await p.click('.packing .minor')
-  assert.deepEqual(await p.evaluate(()=>state.gear),[0,2])
   for(let i=0;i<12;i++){
    const views=await p.evaluate(i=>atSite(i).map(v=>v.n),i)
    for(const n of views){
-    await p.waitForFunction(n=>currentView()?.n===n&&rec?.walkView?.n===n&&rec.currentTime>0,n)
-    if(n===1||n===16){
-     const btn=p.locator(n===1?'.riverAction':'.helpUp')
-     await btn.click({delay:1100})
+    await p.waitForFunction(n=>currentView()?.n===n&&ready&&rec?.src.endsWith(assets.guide[n])&&rec.currentTime>0,n)
+    if(n===0){
+     await p.waitForFunction(()=>rec.ended)
+     await p.waitForTimeout(1800)
     }
+    if(n===1||n===16){
+     await p.locator(n===1?'.riverAction':'.helpUp').click({delay:1100})
+     await p.waitForFunction(()=>!encounter)
+    }
+    assert.equal(await p.evaluate(()=>currentView().n),n)
+    assert.equal(await p.innerText('.primaryTask button'),n===views.at(-1)?'看完，去寻迹':'看下一景')
+    await p.click('.primaryTask button')
    }
-   await p.waitForFunction(()=>!rec&&!encounter)
-   assert.equal(await p.innerText('.primaryTask button'),'去寻迹')
    assert.equal(await p.evaluate(()=>state.log.length),i)
    assert.equal(await p.locator('.packing[open]').count(),0)
    assert.deepEqual(await p.evaluate(()=>state.gear),[0,2])
-   console.log('station',i+1,'stopped for clues after',views)
    await steps.station(p)
-   assert(await p.evaluate(()=>!rec&&activeCue&&document.querySelector('.reading p').textContent.length<36))
-   if(i===1)assert(await p.evaluate(()=>clueLine(1).includes('收紧')))
    await p.click('.primaryTask button')
-   if(i===1)assert.equal(await p.evaluate(()=>lesson.n),3)
+   if(i===1)assert.equal(await p.evaluate(()=>lesson.n),0)
    await steps(p)
    assert.equal(await p.locator('.decision .option').count(),3)
    await p.locator('.option').nth([1,0,2,0,1,2,0,1,2,0,1,2][i]).click()
-   assert.equal(await p.locator('.outcome .personalNote').count(),1)
-   assert.equal(await p.locator('.outcome details[open]').count(),0)
-   assert.doesNotMatch(await p.innerText('.outcome'),/你选了/)
+   assert.equal(await p.locator('.outcome .journalAside').count(),0)
    await p.click('.outcome .cta')
    if(i<11)await p.click('.transfer .cta')
+   console.log('station',i+1,views)
   }
   await p.waitForSelector('.reunion')
-  assert.equal(await p.locator('#retrace').count(),0)
-  await p.waitForFunction(()=>finalVoice?.currentTime>0&&finalVoice.src.includes('/sound/13.mp3'))
-  await p.getByText('重看路线',{exact:true}).click()
-  await p.waitForSelector('#retrace')
-  assert.match(await p.innerText('#whoThen'),/举高/)
-  await p.click('#skipRecall')
-  assert.match(await p.innerText('.reunion'),/1936/)
   const seq=await p.evaluate(()=>sequence)
-  assert.equal(new Set(seq.map(([n])=>n)).size,27)
-  assert.equal(seq.filter(([,s])=>!s.includes('/dialogue/')).length,27)
-  assert.deepEqual(seq.filter(([,s])=>s.includes('/thread/')).map(([n])=>n),[5,6,22,26])
-  assert(!seq.some(([,s])=>s.includes('/tour/story13.mp3')))
-  assert.equal(seq.filter(([,s])=>s.includes('/dialogue/')).length,8)
-  assert(await p.evaluate(()=>gestures.has('lamp')&&gestures.has('hand')&&state.stage==='end'))
+  assert.equal(seq.filter(s=>s.includes('/tour/story')).length,27)
+  assert(!seq.some(s=>s.includes('/thread/')))
+  assert(await p.evaluate(()=>!inStory&&!touring&&state.stage==='end'))
+  const before=await p.evaluate(()=>localStorage.getItem(key))
+  await p.getByText('翻阅手记',{exact:true}).click()
+  assert.equal(await p.locator('.journalAside').count(),2)
+  assert.equal(await p.locator('.journalAside[open]').count(),0)
+  for(const [i,words] of [/落在最后/,/装回去了没有/].entries()){
+   const aside=p.locator('.journalAside').nth(i)
+   await aside.locator('summary').click()
+   assert.match(await aside.innerText(),words)
+  }
+  assert.equal(await p.evaluate(()=>localStorage.getItem(key)),before)
   assert.deepEqual(errors,[])
-  console.log('27 single-voice panoramas, 4 callbacks, 8 dialogue lines, gestures and choices passed')
+  console.log('27 manual views, dialogue gestures, 12 choices and two optional journal entries passed')
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

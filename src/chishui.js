@@ -53,7 +53,7 @@ function riverCanvas(k,preview=false){
 function openRiver(k=0){
  if(riverBox.open)return
  if(presenting)demoPause()
- if(touring)pauseGuide()
+ if(touring)readingBreak()
  riverReturn=rec&&!rec.paused&&!rec.ended?rec:null
  riverReturn?.pause()
  if(lesson)stopSceneSound()

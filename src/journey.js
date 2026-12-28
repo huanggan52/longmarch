@@ -1,14 +1,28 @@
-// One shared march. Chapter notes and gestures also survive a restart.
+// Story progress is independent of the optional challenge save.
 const parts=['离家','失去','寻路','相扶','抵达']
 const partAt=i=>[0,1,1,2,2,2,3,3,3,4,4,4][i]
 const partTitle=i=>'第'+'一二三四五'[partAt(i)]+'章 · '+parts[partAt(i)]
+let inStory=false,bookmark=0
+try{
+ const n=Number(localStorage.getItem('march-scene'))
+ if(Number.isInteger(n)&&exhibits360[n])bookmark=n
+}catch{}
+function readingBreak(){
+ if(!inStory)return pauseGuide()
+ autoGuide=false
+ encounter?.stop(false)
+ tourStop()
+ $('tourVoice').innerHTML=icon('audio')+'听讲解'
+ $('continuous').textContent='连续讲解'
+ $('continuous').setAttribute('aria-pressed','false')
+}
 // Recall the player's own gestures without making either one compulsory.
 const gestures=new Set()
 try{
  for(const id of ['lamp','hand'])if(localStorage.getItem('march-gesture-'+id))gestures.add(id)
 }catch{}
 function keepGesture(id){
- if(!playing||touring||presenting)return
+ if(!inStory)return
  gestures.add(id)
  try{localStorage.setItem('march-gesture-'+id,'1')}catch{}
 }
@@ -18,55 +32,86 @@ function rememberedLine(i){
  if(i===11&&gestures.has('lamp'))return '走到陕北，你还记得河面上那盏灯。'
  return notebookLines[i]
 }
-// One voice per panorama. The full lecture remains available in the gallery.
-const walkVoices={2:1,8:4,11:5,13:6,16:8,19:9}
-function walkLine(n){
- if(assets.thread[n])return [...assets.thread[n],'昌奉']
- const id=walkVoices[n]
- return id?[readings[id],assets.audio[id],'昌奉']:[assets.brief[n],assets.guide[n],'讲解']
+function beginStory(n=bookmark){
+ inStory=true
+ autoGuide=true
+ enterTour(n)
+ if(!narratorOn){autoGuide=false;guideAudio()}
 }
-// The remaining conversations can still be played on request.
-const storyTalks=new Set([1,3,16,25])
-// The story may advance only within this station, up to the clue search.
-function readAloudGuide(n){
- if(muted)sound()
- silence()
- const v=currentView()
- if(!v||v.n!==n||!ready||muted)return
- const [text,url,who]=walkLine(n)
- const a=rec=new Audio(url)
- a.walkView=v
- a.volume=.91
- $('walkVoice').textContent='停播'
- function active(){
-  if(rec!==a)return false
-  if(!playing||reviewing!==null||touring||presenting||session||muted||!needsViews()||currentView()!==v||
-     document.hidden||document.querySelector('dialog[open]')){
-   silence()
-   return false
+function storyScene(v){
+ bookmark=v.n
+ try{localStorage.setItem('march-scene',v.n)}catch{}
+ const s=v.site
+ rememberPlace(s)
+ document.querySelector('.catalog').insertAdjacentHTML('beforebegin','<button class="myNotes" onclick="openNotebook()">手记</button>')
+ const line=document.querySelector(".guideText p")
+ const next=document.querySelector('.nextScene')
+ const onwardLabels=['去河边','回望浮桥','赶往湘江','回头看','听点名','抬头看','走到岔路口','转向贵州','走近小楼','沿河走','上娄山关','赶往渡口','进石洞','沿江急行','抬头看桥','上夹金山','翻过雪山','探路','找地方过夜','翻过腊子口','展开报纸','向北走','登上山顶','走下山梁','去看炊烟','回望于都']
+ if(onwardLabels[v.n])next.innerHTML=onwardLabels[v.n]+icon('arrow')
+ line.className="storyLine"
+ line.textContent=assets.brief[v.n]
+ $("readPanel").textContent="读懂本站"
+ const header=document.querySelector('.viewTitle')
+ header.querySelector('.viewScene').remove()
+ header.querySelector('.viewDate').textContent=chapters[s].place+'　'+(tourDates[v.picture]||chapters[s].date)
+ document.querySelector('.tourStamp').outerHTML=`<button class="pathMeter" onclick="tourMap()" aria-label="查看行军路线">
+ <span>${partTitle(s)}　${pad(s+1)}/12</span><i>${chapters.map((c,i)=>`<b class="${i===s?'here':i<s?'past':''}"></b>`).join('')}</i></button>`
+}
+function storyIndex(){
+ readingBreak()
+ modal('从于都到陕北','五章十二站',parts.map((title,k)=>
+ `<div class="partRow"><strong>${'一二三四五'[k]} · ${title}</strong>${chapters.map((c,i)=>partAt(i)===k?`<button aria-current="${i===touring.site}" onclick="goView(${atSite(i)[0].n})">${c.place}</button>`:'').join('')}</div>`).join('')+
+ '<button class="minor" onclick="beginStory(0)">从头出发</button>',true)
+}
+
+// Each beat has its own order. All other modes retain their full guide recordings.
+function storyBeats(n){
+ const guide=[assets.brief[n],assets.guide[n],'讲解']
+ const chen=id=>[readings[id],assets.audio[id],'昌奉']
+ const echo=assets.thread[n]&&[...assets.thread[n],'昌奉']
+ switch(n){
+  case 0:return [chen(1),guide]
+  case 2:return [echo,guide]
+  case 4:return [chen(2),guide]
+  case 5:return [guide,echo]
+  case 6:case 24:case 26:return [echo]
+  case 7:return [chen(3),guide]
+  case 8:return [chen(4)]
+  case 9:case 22:return [echo,guide]
+  case 10:return [chen(5),guide]
+  case 11:case 13:case 17:return [guide,echo]
+  case 15:return [guide,chen(16)]
+  case 16:return [chen(8)]
+  case 19:return [chen(9)]
+  case 21:return [chen(10),guide]
+  case 23:return [chen(17),guide]
+  default:return [guide]
+ }
+}
+const storyTalks=new Set([1,3,12,14,16,20,25])
+function playBeats(a,beats,done){
+ let index=0
+ function playNext(){
+  if(a!==tourAudio)return
+  if(index===beats.length)return done()
+  const [text,url,who]=beats[index++]
+  a.src=url
+  followVoice(a,text,who)
+  a.onended=()=>{
+   if(a!==tourAudio)return
+   if(index===beats.length)return done()
+   nextTimer=setTimeout(playNext,touring.n===5?1750:620)
   }
-  return true
+  a.onerror=()=>{
+   if(a!==tourAudio||!a.onerror)return
+   a.onerror=null
+   pauseGuide()
+   notify('点“听讲解”重试')
+  }
+  const fail=a.onerror
+  playSpeech(a).catch(()=>{if(a.onerror===fail)fail()})
  }
- function later(fn,ms){
-  a.walkTimer=setTimeout(()=>{if(active())fn()},ms)
- }
- function finish(){
-  if(exhibits360[n+1]?.site!==v.site)return silence()
-  later(confirmView,1300)
- }
- followVoice(a,text,who)
- a.onended=()=>{
-  if(!active())return
-  a.ontimeupdate=a.onended=a.onerror=null
-  if(storyTalks.has(n))later(()=>converse(v.site,false,finish,a),520)
-  else finish()
- }
- const fail=a.onerror=()=>{
-  if(rec!==a||a.onerror!==fail)return
-  silence()
-  notify('讲解暂时无法播放，点“重听”重试')
- }
- playSpeech(a).catch(fail)
+ playNext()
 }
 function followVoice(a,text,who){
  const line=document.querySelector('.storyLine')
@@ -74,7 +119,7 @@ function followVoice(a,text,who){
  const phrases=text.match(/[^。！？]+[。！？]”?/g)||[text]
  let shown=-1
  function update(){
-  if(a!==rec||!line.isConnected)return
+  if(a!==tourAudio||!line.isConnected)return
   const progress=a.duration?a.currentTime/a.duration:0
   let i=0,count=phrases[0].length
   while(i<phrases.length-1&&count<text.length*progress)count+=phrases[++i].length
@@ -106,11 +151,53 @@ function historyPage(v,source,poem){
  modal(chapters[i].place+'　·　'+chapters[i].date,title,`
  <div class="factChain">${steps.split('｜').map((x,k)=>`<span style="--k:${k}">${x}</span>`).join('')}</div>
  <p class="teach">${text}</p>
- ${v.picture==='cave'?'':`<details><summary>近看 · ${v.item}</summary><p>${v.story}</p><p>${v.detail}</p></details>`}
+ <details><summary>近看 · ${v.item}</summary><p>${v.story}</p><p>${v.detail}</p></details>
  ${poem?.length?`<details><summary>沿途诗词</summary>${poem.map(p=>'<h3>'+p.poem+'</h3><p>'+p.lines.join('<br>')+'</p>').join('')}<small>${poemSource}</small></details>`:''}
  <details><summary>史料与影像</summary><p>${source}　${references([['陈昌奉《跟随毛主席长征》',mainSource]])}</p>${filmLink(i)}</details>
- <div class="row"><button class="minor" onclick="${i===4?'openRiver()':'route()'}">${i===4?'看四渡推演':'查看路线'}</button>${mainBtn('继续环视','dlg.close()')}</div>`,true)
+ <div class="row"><button class="minor" onclick="${i===4?'openRiver()':'tourMap()'}">${i===4?'看四渡推演':'查看路线'}</button>${mainBtn('继续环视','dlg.close()')}</div>`,true)
  dlg.classList.add('historyPage')
+}
+
+const roadLines=[
+ '越过三道封锁线，前面就是湘江。','越过老山界，队伍又走到了岔路口。','从湘西转向贵州，一条新路在乌江对岸展开。',
+ '走出遵义，前方是赤水河谷。','渡过赤水还不够。金沙江上的船，在哪里？','江水越来越急，大家沿河奔向同一座桥。',
+ '河谷渐远，山路越走越高。','翻过雪山，脚下又换成了水和草。','穿过草地，越过腊子口，终于又见到了街市。',
+ '有了陕北的消息，山那边就有了方向。','又是十月。离开于都，已经一年了。'
+]
+function onward(n){
+ const v=exhibits360[n]
+ if(!inStory||!v||partAt(touring.site)===partAt(v.site)||session)return goView(n)
+ const prev=touring,i=prev.site
+ tourStop()
+ encounter?.stop(false)
+ const panel=document.createElement('dialog')
+ panel.className='onRoad'
+ panel.innerHTML=atlas(v.site,true)+`<section><small>${partTitle(v.site)}</small>
+ <h2>${chapters[i].place} → ${chapters[v.site].place}</h2>
+ <p>${roadLines[i]}</p>${partAt(i)!==partAt(v.site)?`<div class="roadQuestion">${todayPrompts[partAt(i)]}</div>`:''}<button class="minor">抵达${chapters[v.site].place} ›</button></section>`
+ document.body.append(panel)
+ panel.showModal()
+ const leg=panel.querySelector('#leg'),pin=panel.querySelector('#traveler')
+ const start=performance.now(),reduced=matchMedia('(prefers-reduced-motion:reduce)').matches
+ function finish(){
+  if(!panel.isConnected)return
+  panel.close()
+  panel.remove()
+  if(touring===prev)goView(n)
+ }
+ panel.oncancel=e=>{e.preventDefault();finish()}
+ panel.querySelector('button').onclick=finish
+ function tick(t){
+  if(!panel.isConnected)return
+  if(touring!==prev){panel.remove();return}
+  const progress=reduced?1:Math.max(0,Math.min(1,(t-start-400)/4000))
+  const point=leg.getPointAtLength(leg.getTotalLength()*progress)
+  leg.style.strokeDashoffset=1-progress
+  pin.setAttribute('transform',`translate(${point.x} ${point.y})`)
+  if(t-start>=5700)return finish()
+  requestAnimationFrame(tick)
+ }
+ tick(start)
 }
 
 const todayPrompts=[
@@ -131,13 +218,11 @@ try{
  for(let k=0;k<5;k++)chapterNotes[k]=localStorage.getItem('march-note-'+k)||''
 }catch{}
 function rememberPlace(i){
- for(let j=0;j<=i;j++){
-  if(seenSites.has(j))continue
-  seenSites.add(j)
-  try{localStorage.setItem('march-seen-'+j,'1')}catch{}
- }
+ seenSites.add(i)
+ try{localStorage.setItem('march-seen-'+i,'1')}catch{}
 }
-function openNotebook(k=partAt(reviewing??state.i)){
+function openNotebook(k=partAt(touring.site)){
+ readingBreak()
  const places=Array.from(seenSites).sort((a,b)=>a-b).filter(i=>partAt(i)===k)
  modal('行军手记　·　'+parts[k],'写给今天',`
  <div class="noteTabs">${parts.map((part,i)=>`<button aria-pressed="${i===k}" onclick="openNotebook(${i})">${part}</button>`).join('')}</div>
@@ -145,7 +230,7 @@ function openNotebook(k=partAt(reviewing??state.i)){
  ${k===3?'<details><summary>从照护者的角度</summary><p>六盘山上，昌奉掉队后，同行的人回头发现了他。在见习或志愿服务中，谁最容易因为不主动求助而被忽略？</p></details>':''}
  <label for="myNote">${todayPrompts[k]}</label>
  <textarea id="myNote" maxlength="300" rows="2" placeholder="愿意的话，写下一句话"></textarea>
- <div class="row"><small id="savedNote" role="status">手记只保存在本机</small><button class="minor" onclick="journal()">见闻与选择</button>${mainBtn('返回旅程','dlg.close()')}</div>`,true)
+ <div class="row"><small id="savedNote" role="status">手记只保存在本机</small>${mainBtn('返回旅程','dlg.close()')}</div>`,true)
  dlg.classList.add('myBook')
  const field=$('myNote')
  field.value=chapterNotes[k]||''
@@ -159,13 +244,14 @@ function openNotebook(k=partAt(reviewing??state.i)){
 }
 
 function rememberJourney(){
- silence()
+ tourStop()
  encounter?.stop(false)
+ autoGuide=false
  modal('回望来路','那年，他十九岁。',`
  <div id="retrace">${atlas(1,true)}
  <section><div class="memoryImage"></div>
  <small id="whereThen"></small><p id="whoThen"></p>
- <button class="minor" id="skipRecall" onclick="end(false)">返回尾声 ›</button></section></div>`,true)
+ <button class="minor" id="skipRecall" onclick="afterJourney()">走进尾声 ›</button></section></div>`,true)
  dlg.classList.add('finalPage','recall')
  syncScore()
  const panel=$('retrace'),routes=panel.querySelectorAll('.track'),pins=panel.querySelectorAll('.site')
@@ -177,7 +263,7 @@ function rememberJourney(){
  function drawMemory(t){
   if(!dlg.open||!panel.isConnected)return
   const elapsed=Math.max(0,t-started)/3400
-  if(elapsed>=12)return end(false)
+  if(elapsed>=12)return afterJourney()
   const i=Math.floor(elapsed)
   if(i!==index){
    index=i
@@ -198,4 +284,18 @@ function rememberJourney(){
   requestAnimationFrame(drawMemory)
  }
  drawMemory(started)
+}
+function afterJourney(){
+ modal('回望来路　·　吴起镇','那年，他十九岁。',`
+ <div class="arrival"><span><b>1935 年 10 月</b>中央红军抵达陕北吴起镇</span>
+ <span><b>1936 年 10 月</b>红军三大主力会师，长征胜利结束</span></div>
+ <div class="keepsake"><p>从于都到陕北，你最想记住谁？</p>
+ <button class="minor" id="finalRead" onclick="toggleFinal()">听尾声</button></div>
+ <div class="row"><button class="minor" onclick="rememberJourney()">重看路线</button>
+ <button class="minor" onclick="openNotebook()">翻手记</button>
+ <button class="minor sendThought" onclick="askExit(leaveTour,true)">留下感想</button>
+ ${mainBtn('回到封面','leaveTour()')}</div>`,true)
+ dlg.classList.add('finalPage','arrivalPage')
+ if(narratorOn)playFinal()
+ syncScore()
 }

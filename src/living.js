@@ -1,8 +1,8 @@
 const equipment=[
- ['草鞋','三站失误时少扣 4 点','赤水、泸定桥、六盘山，失误时少扣 4 点。',[4,6,10]],
- ['干粮','加餐两次，每次恢复 8 点','可在行囊中加餐两次，每次恢复 8 点生命值。',[]],
- ['棉衣','攀登雪山省三成体力','雪山攀登消耗降低三成，夹金山和草地失误少扣 6 点。',[7,8]],
- ['识字本','拼报纸时多复原两片','遵义和哈达铺失误少扣 5 点，拼残报时额外复原两片。',[3,9]]
+ ['草鞋','多走一段','赤水、泸定桥、六盘山，失误时少扣 4 点。',[4,6,10]],
+ ['干粮','分给同行人','可在行囊中加餐两次，每次恢复 8 点生命值。',[]],
+ ['棉衣','抵御风雪','雪山攀登消耗降低三成，夹金山和草地失误少扣 6 点。',[7,8]],
+ ['识字本','随行认字','遵义和哈达铺失误少扣 5 点，拼残报时额外复原两片。',[3,9]]
 ]
 const memories=[
  [0,'河边那盏灯','同行者','一盏灯来回照，先让别人看清脚下，自己也能借光看清前路。',14],
@@ -19,17 +19,7 @@ const today=[
 const mainSource='https://www.81.cn/wh_208594/9917604.html'
 const bagBonus=()=>equipment.reduce((s,e,i)=>s+((state.gear||[]).includes(i)&&e[3].includes(state.i)?[4,0,6,5][i]:0),0)
 let rec,air,ambTimer,weatherAnim,openingTimer,openedSound=false
-function silence(){
- if(!rec)return
- const voice=rec
- rec=null
- if(voice.walkView){
-  clearTimeout(voice.walkTimer)
-  voice.onended=voice.onerror=voice.ontimeupdate=null
-  if($('walkVoice'))$('walkVoice').textContent='重听'
- }
- voice.pause()
-}
+function silence(){if(rec){rec.pause();rec=null}}
 function readAloud(id){
  silence()
  if(muted)return
@@ -76,16 +66,13 @@ function weather(i){
   box.appendChild(flake)
  }
 }
-function listen(i){
- // Leave space for observation. The player can request the full recollection.
- silence();weather(i);atmosphere(i)
-}
+function listen(i){weather(i);atmosphere(i);if(!muted&&state.stage==='walk'&&!session)readAloud(i+1)}
 function embark(){
  dlg.close()
  if(muted&&!openedSound)sound()
  if(state.started)return play()
  const marker=$('intro')
- marker.innerHTML=`<div class="introwall" style="background-image:url(${assets.preview[0]})"></div><div class="introcopy"><span>一九三四年十月　·　江西于都</span><h2>临走时，我背上了两床毯子。</h2><p>谁能想到，这一走，就是两万五千里。</p></div><button onclick="packing()">跳过序章　→</button>`
+ marker.innerHTML=`<div class="introwall" style="background-image:url(${assets.preview[0]})"></div><div class="introcopy"><span>一九三四年十月　·　江西于都</span><h2>那一年，我十九岁。</h2><p>临走时，背上两床毯子。<br>我不知道，这一走，就是两万五千里。</p></div><button onclick="packing()">跳过序章　→</button>`
  marker.showModal();marker.oncancel=e=>{e.preventDefault();packing()}
  syncScore();atmosphere(0);readAloud(0);clearTimeout(openingTimer)
  if(rec){
@@ -97,29 +84,21 @@ function embark(){
    openingTimer=setTimeout(packing,600)
   }
  }
- openingTimer=setTimeout(packing,rec?15000:7000)
+ openingTimer=setTimeout(packing,rec?23000:10500)
 }
 let picked=[]
 function packing(){
  if(!$('intro').open||state.started)return
  clearTimeout(openingTimer);silence();$('intro').close();picked=[]
- modal('临行前','随身带哪两件？',`<div class="loadout">${equipment.map(([name,use],i)=>`<button onclick="packSelect(${i})" aria-pressed="false"><b>${name}</b><small>${use}</small></button>`).join('')}</div>
- <div class="row"><button class="minor" onclick="beginWith([0,2])">直接出发 · 草鞋和棉衣</button>${mainBtn('出发','beginWith(picked)')}</div>`,true)
+ modal('序章　·　临行前','背包里还剩两个空位',`<p>两床毯子压在肩上，再带点什么？选两件随身物品，一路都用得上。</p><div class="loadout">${equipment.map(([name,s,desc],i)=>`<button onclick="packSelect(${i})" aria-pressed="false"><b>${name}</b><span>${s}</span><small>${desc}</small></button>`).join('')}</div><div class="row"><button class="minor" onclick="beginWith([0,2])">用草鞋和棉衣出发</button>${mainBtn('装进行囊','beginWith(picked)')}</div>`,true)
  dlg.classList.add('packing')
- updatePacking()
+ dlg.querySelector('.cta').disabled=true
 }
 function packSelect(n){
  if(picked.includes(n))picked=picked.filter(k=>k!==n)
  else {if(picked.length===2)picked.shift();picked.push(n)}
- updatePacking()
-}
-function updatePacking(){
- dlg.querySelector('.minor').hidden=picked.length>0
- const go=dlg.querySelector('.cta')
- go.hidden=!picked.length
- go.disabled=picked.length!==2
- go.firstChild.textContent=picked.length===1?'再选一件':'出发'
  dlg.querySelectorAll('.loadout button').forEach((b,j)=>b.setAttribute('aria-pressed',String(picked.includes(j))))
+ dlg.querySelector('.cta').disabled=picked.length!==2
 }
 function beginWith(list){
  if(state.started||!dlg.open||!dlg.classList.contains('packing')||list.length!==2)return
@@ -155,7 +134,7 @@ function moment(j){
 }
 function sceneLinks(i){
  const a=memories.findIndex(row=>row[0]===i),b=today.findIndex(row=>row[0]===i)
- return `<div class="extras"><button onclick="voiceAgain(${i+1})">▷ 听回忆</button>${a>=0&&(i!==5||state.stage==='result')?`<button onclick="moment(${a})">${memories[a][1]}</button>`:''}${b>=0?`<button onclick="compareAt(${b})">今昔对照</button>`:''}</div>`
+ return `<div class="extras"><button onclick="voiceAgain(${i+1})">▷ 旁白</button>${a>=0?`<button onclick="moment(${a})">${memories[a][1]}</button>`:''}${b>=0?`<button onclick="compareAt(${b})">今昔对照</button>`:''}</div>`
 }
 function museum(){
  modal('长征行记 · 数字展厅','沿途见证',`<div class="row resources"><button class="minor guideEntry" onclick="enterTour(0,playing)">全景导览</button><button class="minor routeEntry" onclick="route()">行军路线</button><button class="minor verseEntry" onclick="selection()">诗词里的长征</button></div>
@@ -235,7 +214,7 @@ function reflection(){
  modal('行军回望 · 个人学习记录','写给一九三四年的你',`<p>从于都的门板到六盘山的热水，哪一件事让你停下来想了想？如果把长征精神带回自己的生活，你准备从哪件具体的小事做起？</p>
  <textarea id="myWords" placeholder="亲爱的陈昌奉……" maxlength="480" aria-label="我的寄语"></textarea><div class="footnote">文字只保存在本浏览器，随手记一起导出。</div>
  <div class="fact">走过 ${state.log.length} 站　·　研读 ${Object.keys(state.study||{}).length} 章　·　见闻 ${found()}/24<br>随身物品　${(state.gear||[]).map(n=>equipment[n][0]).join('、')||'未记录'}<br>收集印记　${ensureBadges().map((b,i)=>b?prizes[i]:'').filter(Boolean).join('、')||'尚未收集'}</div>
- <div class="row"><button onclick="end(false)">返回结局</button>${mainBtn('保存学习报告','download()')}</div>`,true)
+ <div class="row"><button onclick="end()">返回结局</button>${mainBtn('保存学习报告','download()')}</div>`,true)
  $('myWords').value=state.words||''
  $('myWords').oninput=e=>{state.words=e.target.value;save()}
 }

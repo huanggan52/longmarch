@@ -177,10 +177,10 @@ function vrPoster(){
  text(ch.place+' · '+ch.title+'    '+ch.date+(i===1?'':'    生命值 '+state.hp),2028,top+37,25,'#ffd28e')
  if(observing&&reviewing===null&&needsViews()){
  const v=currentView()
- block(v.place+'　'+walkLine(v.n)[0],top+82,29)
+ block(v.title+'　'+v.story,top+82,29)
  btn(2028,top+211,365,stepName(),confirmView)
  }else if(observing){
- block(reviewing===null?clueLine(i):narrative(i),top+82,29)
+ block(narrative(i),top+82,29)
  ch.clues.forEach(([name,,az,el],j)=>{
  btn(2310+az/360*4800,Math.min(1298,1169-el/180*2400),180,(state.seen[i].includes(j)?'✓ ':'◇ ')+name,()=>{
  if(i===state.i&&needsViews())return
@@ -188,7 +188,7 @@ function vrPoster(){
  go('clue'+j)
  },'#433626e6')
  })
- if(reviewing===null&&hasClues(i))btn(2028,top+211,280,needsReading()?'读行军史实':'作出选择',()=>{vrNotes={};go(needsReading()?'study'+firstReading(i):'pick')})
+ if(reviewing===null&&hasClues(i))btn(2028,top+211,280,needsReading()?'读行军史实':'作出选择',()=>{vrNotes={};go(needsReading()?'study0':'pick')})
  text(hasClues(i)?'按选择键继续':'寻找两处光点 '+state.seen[i].length+'/2',2322,top+242,20)
  }else if(vrPage.startsWith('study')){
  const n=Number(vrPage.slice(5)),steps=campaign[i].steps,f=steps[n]

@@ -15,7 +15,7 @@ function enterTour(index=0,fromWalk=false){
  goView(index)
 }
 function tourStop(){
- encounter?.stop(false)
+ if(inStory)encounter?.stop(false)
  clearTimeout(nextTimer)
  if(tourAudio){tourAudio.ontimeupdate=tourAudio.onerror=tourAudio.onended=null;tourAudio.pause();tourAudio=null}
 }
@@ -42,6 +42,7 @@ function guideAudio(){
  if(!narratorOn)return syncScore()
  const a=tourAudio=new Audio()
  a.volume=.91
+ if(inStory)return playBeats(a,storyBeats(touring.n),finish)
  a.src=assets.guide[touring.n]
  a.onended=finish
  function finish(){
@@ -51,7 +52,7 @@ function guideAudio(){
   const n=touring.n,site=touring.site
   nextTimer=setTimeout(()=>{
    if(tourAudio!==a||touring?.n!==n)return
-   if(dialogueStops.has(n))converse(site,false,afterTalk,a)
+   if((inStory?storyTalks:dialogueStops).has(n))converse(site,false,afterTalk,a)
    else afterTalk()
   },520)
  }
@@ -61,7 +62,7 @@ function guideAudio(){
    nextTimer=setTimeout(()=>{if(tourAudio===a&&autoGuide)tourClosePage()},1500)
    b.innerHTML=icon('audio')+'即将进入尾声'
   }else if(autoGuide){
-   nextTimer=setTimeout(()=>{if(tourAudio===a&&autoGuide)goView(touring.n+1)},2100)
+   nextTimer=setTimeout(()=>{if(tourAudio===a&&autoGuide)onward(touring.n+1)},inStory?(touring.n===5?3200:touring.n===3?550:1300):2100)
    b.innerHTML=icon('audio')+'即将转场'
   }else{
    b.innerHTML=icon('audio')+'重听讲解'
@@ -78,6 +79,12 @@ function flipVoice(){
  narratorOn=true;guideAudio()
 }
 function flipGuide(){
+ if(inStory&&tourAudio&&!tourAudio.ended){
+  autoGuide=!autoGuide
+  $('continuous').textContent=autoGuide?'停止连播':'连续讲解'
+  $('continuous').setAttribute('aria-pressed',String(autoGuide))
+  return
+ }
  if(autoGuide)return pauseGuide()
  autoGuide=true;narratorOn=true;guideAudio()
 }
@@ -89,7 +96,7 @@ function goView(n){
  if(!v)return
  dlg.close();tourStop();stopAir();silence()
  const s=v.site,group=atSite(s),last=n===exhibits360.length-1
- touring=v;playing=true;document.body.className='game touring'
+ touring=v;playing=true;document.body.className='game touring'+(inStory?' story':'')
  $('weather').innerHTML=''
  if(['blizzard','camp',7,10,1,'east'].includes(v.picture))weather(v.picture==='camp'?10:s)
  tourBar()
@@ -113,38 +120,41 @@ function goView(n){
  </section>
  <section class="filmStrip"><div class="viewSet">${group.map(tourThumb).join('')}</div>
  <div class="stepLine"><button onclick="goView(${n-1})" class="prevScene" ${n?'':'disabled'}>${icon('back')} 上一景</button><span>${pad(n+1)} <small>/ ${exhibits360.length}</small></span>
- <button class="nextScene" onclick="${last?'tourClosePage()':'goView('+(n+1)+')'}">${last?'走进尾声':exhibits360[n+1].site===s?'下一景':'前往'+chapters[s+1].place} ${icon('arrow')}</button></div>
+ <button class="nextScene" onclick="${last?'tourClosePage()':'onward('+(n+1)+')'}">${last?'走进尾声':exhibits360[n+1].site===s?'下一景':'前往'+chapters[s+1].place} ${icon('arrow')}</button></div>
  </section></div>
  <div class="tourFoot">拖动环视</div>`
+ if(inStory)storyScene(v)
  loadScene(v.picture)
  guideAudio()
 }
 function tourClosePage(){
+ if(inStory)return rememberJourney()
  const voiced=narratorOn
  pauseGuide()
  finalPage('tour',voiced)
 }
 function tourCatalogue(){
+ if(inStory)return storyIndex()
  pauseGuide()
  modal('十二站　·　二十七幅全景','全景目录',`<div class="sceneMenu">${chapters.map((ch,i)=>`<section><h3>${pad(i+1)}　${ch.place}　<small>${tourLabels[i]}</small></h3><div class="viewSet">${atSite(i).map(tourThumb).join('')}</div></section>`).join('')}</div>`,true)
  dlg.classList.add('panMenu')
  dlg.querySelector('[aria-current="true"]')?.scrollIntoView({block:'nearest'})
 }
 function tourMap(i=touring.site){
- pauseGuide()
+ readingBreak()
  modal('中央红军长征　·　路线示意','沿线看全景',`<div class="atlas-layout"><div>${atlas(i,false,true)}<div class="mapfine">点选地名，查看各站</div></div>
  <div class="profile"><div class="date">${chapters[i].date}</div><h3>${chapters[i].place} · ${tourLabels[i]}</h3><p>${chapters[i].fact}</p>
  <div class="viewSet">${atSite(i).map(tourThumb).join('')}</div></div></div>`,true)
  dlg.classList.add('mapDialog')
 }
 function tourDetails(){
- if(touring)pauseGuide()
- const v=touring||currentView(),s=v.site
+ readingBreak()
+ const v=touring,s=v.site
  const source=s===1?references():v.picture==='torches'?'陆定一《老山界》、中共党史出版社《红军长征史》':
   s===4?references(folios.pass.sources):s===10?references(folios.sky.sources):
   s===5||v.picture===3?references([['陈昌奉《跟随毛主席长征》',mainSource]]):'党史参阅《中国共产党简史》第三章'
  const poem=campaign[s]?.steps.filter(step=>step.poem)
- if(!touring)return historyPage(v,source,poem)
+ if(inStory)return historyPage(v,source,poem)
  modal(v.place+'　·　'+(tourDates[v.picture]||chapters[s].date),'细读 · '+v.item,`<p>${v.story}</p><p>${v.detail}</p>
  ${s===1?'<div class="tourNumbers"><b>于都出发　约 8.6 万人</b><i></i><b>湘江战役后　3 万余人</b><i></i></div>':''}
  <div class="teach"><b>放回历史中看　</b>${chapters[s].fact}</div>

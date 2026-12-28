@@ -23,14 +23,14 @@ const passages=[
  '从赣南出发，中央红军原计划去湘西与红二、红六军团会合。经过粤北、湘南，突破三道封锁线，前方就是湘江。',
  '渡过湘江后，队伍翻越老山界，向湘桂交界的通道前进。巨大的牺牲让行军方向成了迫切的问题。',
  '队伍转向贵州，经黎平、猴场，突破乌江，抵达遵义。地图上的这次西折，背后是几场接连召开的会议。',
- '离开遵义，队伍向北走。土城一战后，原定北渡长江的计划有了变化。',
- '南渡乌江后，红军向贵阳方向佯动，随后转向云南，直奔金沙江。',
+ '从遵义向北，队伍经土城来到赤水河边。从1935年1月下旬到3月下旬，红军四次渡过赤水河。',
+ '从土城到茅台，再到太平渡一带，红军四次渡过赤水河。此后南渡乌江、进入云南，在皎平渡等处渡过金沙江。',
  '金沙江以北，队伍穿过彝族聚居区。彝海结盟后，前进的路通向大渡河，安顺场与泸定桥成为重要渡河地点。',
- '过大渡河后，警卫班长胡长保在空袭中牺牲了。队伍继续向雪山行进。',
- '从懋功向北，队伍经毛儿盖走进草地。脚下的冰雪换成了泥水。',
- '走出草地，队伍经过巴西、俄界，前方是两山夹峙的腊子口。',
+ '从大渡河谷往北，路面渐渐升高。经天全、芦山、宝兴一带，队伍走向第一座大雪山夹金山。',
+ '越过夹金山，在懋功地区与红四方面军会师。再往北，经毛儿盖进入草地，脚下的冰雪换成了泥水。',
+ '走出草地后，北上的队伍经过巴西、俄界，突破腊子口，来到甘肃哈达铺。这里的报纸带来了陕北的消息。',
  '在哈达铺，北上红军改编为陕甘支队。榜罗镇会议确定落脚陕北。跨过西兰公路，前面还有六盘山。',
- '从甘肃环县向东，越过眼前的山梁，陕北就近了。'
+ '翻过六盘山，队伍经甘肃环县继续东进。越过黄土高原的一道道山梁，终于抵达陕北吴起镇。'
 ]
 const watchFor=[
  '渡口的百姓怎样为大队人马搭起浮桥？','湘江之后，队伍为什么需要重新考虑行军方向？',
@@ -83,7 +83,7 @@ function atlas(selected,trip=false,guided=false){
 function route(i=reviewing??state.i){
  const ch=chapters[i],l=state.log[i],viewed=i<=state.i
  const detail=['于都县城一带','全州一带','通道县境','遵义城区','以土城为代表点','以皎平渡为代表点','泸定桥','夹金山一带','以川西北草地为代表点','哈达铺镇','六盘山一带','今吴起县'][i]
- const control=i===state.i&&!playing?mainBtn(state.started?'继续旅程':'从于都出发','embark()'):viewed?mainBtn('全景回看','review('+i+')'):'<small>到达此站后解锁全景</small>'
+ const control=i===state.i&&!playing?mainBtn(state.started?'继续旅程':'从于都出发','play()'):viewed?mainBtn('全景回看','review('+i+')'):'<small>到达此站后解锁全景</small>'
  modal('中央红军 · 1934 — 1935','行军路线',`
  <div class="atlas-layout"><div>${atlas(i)}<div class="mapfine">路线示意 · 点击地名查看史实 · 地形及水系 Natural Earth</div></div>
  <div class="profile"><div class="pager">${roundBtn('上一站','back','route('+((i+11)%12)+')')}<b>第 ${pad(i+1)} 站　${ch.place}</b>${roundBtn('下一站','arrow','route('+((i+1)%12)+')')}</div>
@@ -100,8 +100,8 @@ function travel(){
  if(state.i===11)return advance()
  const j=state.i,i=j+1
  const slow=matchMedia('(prefers-reduced-motion:reduce)').matches
- modal(partTitle(i)+' · '+pad(j+1)+' 至 '+pad(i+1),chapters[j].place+' → '+chapters[i].place,
- '<div class="atlas-layout">'+atlas(i,true)+'<div class="profile journey"><div class="date">'+chapters[i].date+'　·　'+chapters[i].region+'</div><h3>'+chapters[i].title+'</h3><p>'+passages[j]+'</p><div class="clockbar"><i></i></div><div class="row"><button class="minor" id="pause">暂停</button>'+mainBtn('直接抵达','arrive()')+'</div></div></div>',true)
+ modal('行军途中 · '+pad(j+1)+' 至 '+pad(i+1),chapters[j].place+' → '+chapters[i].place,
+ '<div class="atlas-layout">'+atlas(i,true)+'<div class="profile journey"><div class="date">'+chapters[i].date+'　·　'+chapters[i].region+'</div><h3>'+chapters[i].title+'</h3><p>'+passages[j]+'</p><div class="mapfine">行军路线示意 · 仅标主要节点</div><div class="clockbar"><i></i></div><div class="row"><button class="minor" id="pause">暂停</button>'+mainBtn('直接抵达','arrive()')+'</div></div></div>',true)
  dlg.classList.add('mapDialog','transfer')
  const path=$('leg'),token=$('traveler'),len=path.getTotalLength(),bar=dlg.querySelector('.clockbar i')
  let elapsed=0,last=performance.now(),paused=slow
