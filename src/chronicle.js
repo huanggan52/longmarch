@@ -26,7 +26,7 @@ const campaign={
  text:'前三道封锁线已经突破。第四道，就在湘江。先头部队已经渡江，后续纵队带着沉重的辎重，还在赶往渡口。谁来为他们争取时间？',next:'走近阻击战场'},
  {time:'1934.11.28 — 12.01　桂北',title:'渡口还能走多久？',voice:19,scene:'east',fx:2,
  text:'12月1日，战斗到了最激烈的一天。硝烟遮住江面，鲜血染红湘江。两岸的阻击部队仍在为主力抢渡争取时间。',quote:'“一日战斗，关系我野战军全部”',credit:'12月1日紧急电报节录 · 据《中国国防报》',
- tabs:[['光华铺','兴安境内，阵地数次易手。红五师第十团团长沈述清牺牲，接任的杜中美也牺牲了。通往界首渡口的路仍在红军手中。'],['新圩','灌阳境内，11月28日凌晨，红五师遭到桂军猛烈进攻。主力在江边多等一天，阻击部队就要多坚持一天。'],['脚山铺','全州以南，红一军团第一师、第二师反复争夺阵地。有的连队只剩十几人，还在为渡江的队伍坚持。']],next:'随队渡江'},
+ tabs:[['光华铺','兴安境内，阵地数次易手。红五师第十团团长沈述清牺牲，接任的杜中美也牺牲了。通往界首渡口的路仍在红军手中。'],['新圩','灌阳境内，11月28日凌晨，红五师遭到桂军猛烈进攻。主力在江边多等一天，阻击部队就要多坚持一天。'],['脚山铺','全州以南，红一军团第一师、第二师反复争夺阵地。有的连队只剩十几人，还在为渡江的队伍坚持。']],next:'直接看点名'},
  {time:'1934.12.01　湘江西岸',title:'又点了一遍名。',voice:20,scene:'litter',quiet:true,
  text:'我听见有人在点名。念到一个名字，等了很久。又念了一遍。江那边，还是没有人回答。',next:'回望东岸'},
  {time:'战后追记　红五军团第三十四师',title:'没能过江的人',voice:33,scene:'east',quiet:true,
@@ -103,7 +103,7 @@ function chapterFilm(i,practice=false,step=0,reel=false){
  if(!stageFilm.open)stageFilm.showModal()
  showStep(practice?step:0)
 }
-stageFilm.oncancel=e=>{e.preventDefault();closeLesson()}
+stageFilm.oncancel=e=>{e.preventDefault();if(lesson?.cancelCrossing)lesson.cancelCrossing();else closeLesson()}
 function closeLesson(done=false){
  const {i,practice,notes,reel}=lesson
  if(done&&!practice&&campaign[i].steps.some((f,n)=>f.choices&&notes[n]!==f.answer))return
@@ -149,7 +149,7 @@ function showStep(n){
  ${f.poem?'</details>':''}
  ${f.folio?folioSources(f.folio)+'</div>'+folioMarkup(f.folio):''}
  ${f.route?riverDiagram():''}
- <div class="chronBottom">${n&&!reel?'<button onclick="showStep(lesson.n-1)">上一幕</button>':''}<button onclick="stepSound()">▷ 重听</button>
+ <div class="chronBottom">${i===1&&n===1&&!reel?'<button class="crossingEntry" onclick="enterCrossing()">随队渡江 · 3D</button>':''}${n&&!reel?'<button onclick="showStep(lesson.n-1)">上一幕</button>':''}<button onclick="stepSound()">▷ 重听</button>
  ${reel?mainBtn('返回连播','closeLesson()'):mainBtn(f.next||(practice?'返回选章':i===1?'留下手记':'回到队伍'),'showStep(lesson.n+1)')}</div>
  <small class="credit">${f.choices?'历史回望 · 不影响生命值':i===1?'史料据中央党校、中国军网、新华社':''}</small>
  </div></div>`

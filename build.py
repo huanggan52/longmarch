@@ -15,7 +15,7 @@ def data(name):
   target.parent.mkdir(parents=True,exist_ok=True)
   target.write_bytes(raw)
   return f'art/{name}?v={hashlib.sha256(raw).hexdigest()[:12]}'
- return 'data:'+('audio/mpeg' if name.endswith('mp3') else 'font/woff2' if name.endswith('woff2') else 'image/webp')+';base64,'+base64.b64encode(raw).decode()
+ return 'data:'+('audio/mpeg' if name.endswith('mp3') else 'font/woff2' if name.endswith('woff2') else 'image/jpeg' if name.endswith('.jpg') else 'image/webp')+';base64,'+base64.b64encode(raw).decode()
 def read(name):return (root/'src'/name).read_text()
 css=read('atlas.css').replace('__terrain__',data('terrain.webp'))+'\n'+read('style.css').replace('__brush__',data('brush.woff2')).replace('__button__',data('button.webp')).replace('__cover__',data('cover.webp'))
 assets={str(i):data('xiang.webp' if i==1 else f'{i}.webp') for i in range(12)}
@@ -28,6 +28,7 @@ assets['folio']={p.stem:data('folio/'+p.name) for p in sorted((root/'art/folio')
 assets['score']={p.stem:data('score/'+p.name) for p in sorted((root/'art/score').glob('*.mp3'))}
 assets['now']=[data(f'now{i}.webp') for i in [10,11,14,13]]
 assets['terrain']=data('terrain.webp')
+assets['bank']={p.stem:data('bank/'+p.name) for p in sorted((root/'art/bank').glob('*')) if p.suffix in {'.jpg','.webp'}}
 assets['threelicense']=(root/'art/THREE-LICENSE.txt').read_text()
 css+='\n'+read('living.css')
 css+='\n'+read('chronicle.css')
@@ -55,7 +56,8 @@ css+='\n'+read('journey.css')
 assets['thread']={int(n):[t,data('thread/'+n+'.mp3')] for n,t in json.loads(read('thread.json')).items()}
 assets['title']=data('title.webp')
 assets['license']=(root/'art/OFL.txt').read_text()
-code='\n'.join(read(f+'.js') for f in ['three.min','depth','voices','encounter','landscape','living','story','panorama','videos','atlas','field','trials','chronicle','folio','tour','learning','screen','feedback','progress','demo','score','chishui','journey','app'])
+code='\n'.join(read(f+'.js') for f in ['three.min','depth','voices','encounter','landscape','living','story','panorama','videos','atlas','field','trials','bank','crossing','chronicle','folio','tour','learning','screen','feedback','progress','demo','score','chishui','journey','app'])
+code=code.replace("'__CROSSING_HTML__'",json.dumps(read('crossing.html')))
 html=read('base.html').replace('/*CSS*/',css).replace('/*CODE*/',code).replace('/*ASSETS*/',json.dumps(assets))
 if web:
  # Keep the same HTML payload for desktop and mobile without a second network request.

@@ -254,6 +254,7 @@ function visitDemo(){
  if(gameWindow.location.hash==='#poetry')return selection()
  const illustrated=folioScenes.find(v=>gameWindow.location.hash==='#'+v.hash)
  if(illustrated)return chapterFilm(illustrated.site,true,illustrated.step)
+ if(gameWindow.location.hash==='#xiangjiang-3d'){chapterFilm(1,true,1);return enterCrossing()}
  if(gameWindow.location.hash==='#xiangjiang')return chapterFilm(1,true)
  if(gameWindow.location.hash==='#loushan')return chapterFilm(4,true)
  if(gameWindow.location.hash==='#loushan-4')return chapterFilm(4,true,3)

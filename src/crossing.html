@@ -1,0 +1,72 @@
+<style>
+*{box-sizing:border-box}
+:host{--ivory:#f4eddf;--gold:#eec38b;--song:var(--serif);font:16px/1.8 'PingFang SC','Microsoft Yahei','Noto Sans CJK SC',sans-serif}
+[hidden]{display:none!important}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;color:inherit;border:0;background:none;touch-action:manipulation}
+:focus-visible{outline:3px solid #d67d2f;outline-offset:4px}
+h1,h2,h3,p,figure{margin:0}h1,h2,h3{font-family:var(--song);line-height:1.45;letter-spacing:.02em}
+.prime{min-height:48px;background:#942e21;border:1px solid #c05d3f;border-radius:3px;padding:10px 24px;color:#fff6e3;font-weight:650;letter-spacing:.04em}
+.prime:hover{background:#b63c26}#stage{--left:max(22px,var(--safeL,0px));--right:max(22px,var(--safeR,0px));--bt:max(18px,var(--safeB,0px));position:fixed;inset:0;z-index:10;background:#141818;color:#fff7eb;user-select:none;-webkit-user-select:none;touch-action:none;height:100dvh;width:100%;isolation:isolate;overflow:hidden}
+#stage canvas,.shade{position:absolute;width:100%;height:100%;inset:0}
+.shade{pointer-events:none;background:linear-gradient(#070c11c4,transparent 23%,transparent 65%,#090c0fc7),radial-gradient(ellipse at center,transparent 49%,#1210127d)}
+#hud{position:absolute;inset:0;pointer-events:none}#stick,#buttons{pointer-events:auto}
+#topbar{position:absolute;inset:max(12px,env(safe-area-inset-top)) var(--right) auto var(--left);display:flex;gap:10px;align-items:center;text-shadow:0 1px 6px #000;pointer-events:none}
+#topbar>*{pointer-events:auto}
+#topbar b{flex:1;letter-spacing:.06em;font-size:clamp(13px,1.26vw,19px)}
+#topbar small{color:#ffdaa4;font-size:.82em;letter-spacing:0;margin-left:12px}
+.glass,#stage .pad,#stick{background:#13171592;border:1px solid #fff2d38c;text-shadow:0 1px 4px #080808;box-shadow:0 3px 16px #18150f30}
+.glass{min-width:50px;min-height:43px;border-radius:6px;padding:5px 14px;font-size:15px}
+#stick{--size:clamp(110px,29dvh,174px);position:absolute;right:calc(var(--right) + 2.2vw);bottom:calc(var(--bt) + 2dvh);width:var(--size);height:var(--size);border-radius:50%;touch-action:none;display:grid;place-items:center;background:radial-gradient(circle,#311e1480 0%,#100e1130 62%,#2a1e14b3)}
+#stick::before{position:absolute;content:"◆";color:#ffe7be;top:3%;font-size:12px}
+#knob{width:43%;height:43%;border-radius:50%;background:#f7eedb61;border:1px solid #ffe2b0;display:grid;place-items:center;color:#fff;font-size:clamp(12px,3dvh,16px);letter-spacing:.025em;box-shadow:0 2px 18px #0b0e0fc0}
+#buttons{position:absolute;left:calc(var(--left) + 1.6vw);bottom:calc(var(--bt) + 2dvh);display:flex;gap:clamp(14px,1.6vw,30px);align-items:flex-end}
+#stage .pad{--size:clamp(74px,18.8dvh,105px);border-radius:50%;height:var(--size);width:var(--size);padding:0;color:var(--ivory);font-size:clamp(14px,3.7dvh,18px);letter-spacing:.08em;font-weight:650;line-height:1.48;touch-action:none}
+#stage #jump{--size:clamp(60px,15.6dvh,87px);transform:translateY(-38%);background:#0e13138f}
+#stage #attack{background:radial-gradient(circle,#a5482dc9,#5a201ccc);border-color:#efb984}
+#stage .pad.on,#stage .glass:active,#stage #attack.on{background-color:#c65b35;box-shadow:0 0 0 5px #ffc47554,0 2px 12px #674337aa;border-color:white}
+.pad svg{width:39%;display:block;margin:0 auto 3px;fill:none;stroke:#fff4df;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+#aim{position:absolute;left:50%;top:50%;width:5px;height:5px;pointer-events:none;transform:translate(-50%,-50%);background:#fff7cf;border-radius:50%;box-shadow:0 1px 5px #000,0 0 1px 2px #313026a6}
+#cue{position:absolute;left:50%;transform:translate(-50%);bottom:calc(var(--bt) + 4dvh);text-align:center;pointer-events:none;max-width:43%;font-size:clamp(15px,3.8dvh,22px);line-height:1.58;font-weight:600;color:white;text-shadow:0 1px 7px #000;white-space:pre-line}
+#cue span{display:inline-block;background:#100f0caa;border-left:3px solid #f5c18e;border-radius:2px;padding:5px 13px}
+#cue.urgent span{background:#842e1cda;border-color:#ffcca0}
+#meter{width:100%;height:3px;background:#ffddab42;margin-top:6px}
+#bar{height:100%;width:0;background:#f8c477}#bar.hide,#meter.hide{display:none}
+#panels,#rotate{position:absolute;inset:0;background:#0c1012b5;display:grid;place-items:center;overflow:auto;touch-action:pan-y;z-index:5}
+#panels{background:linear-gradient(90deg,#090d10ed,#101214ce 40%,#0c0f1157 100%)}
+#panels>div,#rotate>div{max-width:min(840px,94vw);width:100%;padding:clamp(10px,3dvh,45px) clamp(17px,4vw,60px);margin:auto}
+#panels h2,#rotate h2{font-size:clamp(23px,6.6dvh,49px);margin:6px 0 11px}
+#panels p,#rotate p{font-size:clamp(14px,3.45dvh,18px);margin:5px 0;line-height:1.65;max-width:37em;color:#eee8da}
+#panels button{margin:8px 7px 0 0;padding:8px 17px;font-size:clamp(14px,3.4dvh,17px);min-height:44px}
+#panels .kicker{font-size:clamp(12px,2.75dvh,15px);color:var(--gold)}
+#panels label{display:inline-flex;gap:5px;align-items:center;margin:10px 18px 2px 0;color:#f4e1c1;font-size:14px}
+#panels input{width:18px;height:18px;accent-color:#a74129}
+#panels .row{display:flex;flex-wrap:wrap;gap:3px;margin-top:10px}
+#panels .picked,#panels .glass:hover{border-color:#fbdb99;color:#fcd697;background:#664438ab}
+#rotate{display:none;z-index:8;background:#191b1b}
+@media(orientation:portrait){#rotate{display:grid}}
+@media(max-height:450px){
+ #topbar{gap:7px;top:6px}#topbar small{display:none}
+ #panels>div{max-width:91vw}#panels p{font-size:14px}
+ #topbar .glass{font-size:14px;padding:4px 10px;min-height:42px}
+ #panels .row{margin-top:6px}
+}
+@media(max-width:680px){#cue{max-width:38%;font-size:14px}#cue span{padding:4px 7px}#stage{--left:12px;--right:12px}}
+</style>
+<section id="stage">
+ <canvas id="world" aria-label="第一人称渡口与浮桥"></canvas><div class="shade"></div>
+ <div id="hud" hidden>
+ <div id="topbar"><b id="goal"></b><button id="mute" class="glass">声音开</button><button id="pause" class="glass">暂停</button></div>
+ <div id="aim"></div><div id="stick" role="group" aria-label="推动摇杆移动，推到底冲刺"><div id="knob">前进</div></div>
+ <div id="buttons">
+ <button id="attack" class="pad"><svg viewBox="0 0 36 26"><path d="M3 21l7-8 3 1 13-10 2 3-13 11-3-1-6 7zM26 5l6-4M18 11l3 4M14 17l2 5"/></svg>攻击</button>
+ <button id="jump" class="pad"><svg viewBox="0 0 36 26"><path d="M6 23h24M10 16l8-10 8 10M18 6v15"/></svg>跳跃</button>
+ </div>
+ <div id="cue"><span id="tip" role="status"></span><div id="meter" class="hide"><div id="bar"></div></div></div>
+ </div>
+ <div id="panels"><div>
+ <div class="kicker" id="phase"></div><h2 id="headline"></h2><p id="words" style="white-space:pre-line"></p>
+ <div id="config"><label><input type="checkbox" id="calm">减弱晃动</label><label><input type="checkbox" id="silent">静音</label></div>
+ <div id="opts" class="row"></div>
+ </div></div>
+ <div id="rotate"><div><h2>请横过手机</h2><p>双手横握，左手操作，右手移动。</p><button class="glass" id="quit">返回战场</button></div></div>
+</section>
