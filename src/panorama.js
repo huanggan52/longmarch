@@ -55,16 +55,6 @@ function firstPanHint(id){
  $('ui').append(hint)
  function show(){
   if(id!==loadNo||!hint.isConnected||!playing||presenting||session)return
-  const voice=gallery?tourAudio:rec
-  if(voice&&!voice.paused&&!voice.ended&&!voice.error){
-   const events=['ended','pause','error']
-   const stopped=()=>{
-    for(const event of events)voice.removeEventListener(event,stopped)
-    show()
-   }
-   for(const event of events)voice.addEventListener(event,stopped)
-   return
-  }
   if(document.hidden||document.body.classList.contains('quiet')||document.querySelector('dialog[open]')){
    setTimeout(show,350)
    return
@@ -75,7 +65,7 @@ function firstPanHint(id){
   hint.innerHTML=icon('back')+'左右滑动查看全景'+icon('arrow')
   setTimeout(()=>hint.remove(),5200)
  }
- setTimeout(show,1200)
+ show()
 }
 function loadScene(n,onReady,source=assets[n]){
  encounter?.stop(false)

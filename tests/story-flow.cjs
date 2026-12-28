@@ -27,8 +27,8 @@ const steps=require('./steps.cjs')
    for(const n of views){
     await p.waitForFunction(n=>currentView()?.n===n&&ready&&rec?.src.endsWith(assets.guide[n])&&rec.currentTime>0,n)
     if(n===0){
+     assert(await p.locator('#panHint').isVisible())
      await p.waitForFunction(()=>rec.ended)
-     await p.waitForSelector('#panHint:visible')
      await p.waitForSelector('#panHint',{state:'detached'})
     }else{
      assert.equal(await p.locator('#panHint').count(),0)

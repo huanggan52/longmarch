@@ -184,6 +184,6 @@
  #panHint{animation:panHintFade 5.2s ease both}
  #panHint svg{animation:panArrow 1.3s ease-in-out infinite}
  #panHint svg:first-child{--shift:-5px}
- @keyframes panHintFade{0%,100%{opacity:0}8%,88%{opacity:1}}
+ @keyframes panHintFade{0%,88%{opacity:1}100%{opacity:0}}
  @keyframes panArrow{50%{translate:var(--shift,5px) 0}}
 }

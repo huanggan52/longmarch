@@ -72,17 +72,32 @@ function embark(){
  if(muted&&!openedSound)sound()
  if(state.started)return play()
  const marker=$('intro')
- marker.innerHTML=`<div class="introwall" style="background-image:url(${assets.preview[0]})"></div><div class="introcopy"><span>一九三四年十月　·　江西于都</span><h2>我叫陈昌奉</h2><p>江西宁都人，今年十九岁。<br>我是毛主席身边的警卫员。</p><p>临走时，我背上了两床毯子。<br>谁能想到，这一走，就是两万五千里。</p></div><button onclick="packing()">跳过序章　→</button>`
+ marker.innerHTML=`<div class="introwall" style="--bridge:url(${assets.preview[0]})"></div>
+ <div class="introcopy">
+  <div class="introdate">一九三四年十月　·　江西于都</div>
+  <div class="identity">
+   <h2><span>我叫</span>陈昌奉<em>序章</em></h2>
+   <p>江西宁都人，今年十九岁。<br>我是毛主席身边的警卫员。</p>
+  </div>
+  <div class="departure">
+   <p>临走时，我背上了两床毯子。<br>谁能想到，这一走，就是</p>
+   <h2>两万五千里</h2>
+  </div>
+ </div>
+ <button onclick="packing()">跳过序章 ${icon('arrow')}</button>`
  marker.showModal();marker.oncancel=e=>{e.preventDefault();packing()}
  syncScore();atmosphere(0);readAloud(0);clearTimeout(openingTimer)
- if(rec){
-  const voice=rec
-  const [identity,departure]=marker.querySelectorAll('.introcopy p')
+ const voice=rec,copy=marker.querySelector('.introcopy')
+ const depart=()=>copy.classList.add('leaving')
+ // Keep both titles readable even if speech is muted or cannot start.
+ const fallback=setTimeout(()=>{
+  if(!voice||voice.error||!voice.currentTime)depart()
+ },voice?6700:5250)
+ marker.onclose=()=>clearTimeout(fallback)
+ if(voice){
   // The two original recordings meet at the pause after “警卫员”.
   voice.ontimeupdate=()=>{
-   if(!marker.open||rec!==voice)return
-   identity.hidden=voice.currentTime>=6.7
-   departure.hidden=!identity.hidden
+   if(marker.open&&rec===voice&&voice.currentTime>=6.7)depart()
   }
   voice.onended=()=>{
    if(!marker.open||rec!==voice)return
