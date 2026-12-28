@@ -18,7 +18,7 @@ function stepName(){
  if(state.stage==='walk'&&!hasClues(state.i))return '找一找 · '+current().clues[state.seen[state.i].includes(0)?1:0][0]
  if(state.stage==='retry'||state.stage==='fail')return '重新作答'
  if(state.stage==='walk'){
-  if(needsReading())return '先读'+campaign[state.i].name
+  if(needsReading())return state.i===1?'战后追记':'先读'+campaign[state.i].name
   return reasons[state.i].length?'做抉择':'写手记'
  }
  return {result:'查看结果',end:'查看结局'}[state.stage]
@@ -90,9 +90,10 @@ function updateJourney(){
 }
 function stationPanel(){
  const i=state.i,v=currentView()
- return `<div class="location"><div>${pad(i+1)} <small>/ 12</small>　${partTitle(i)}　${chapters[i].place}</div><h2>${v.title}</h2><span>${tourDates[v.picture]||chapters[i].date}</span></div>
+ const title=({2:'浮桥上的门环',11:'折回来的路',13:'金沙江北岸的石洞'})[v.n]||v.title
+ return `<div class="location"><div>${pad(i+1)} <small>/ 12</small>　${partTitle(i)}　${chapters[i].place}</div><h2>${title}</h2><span>${tourDates[v.picture]||chapters[i].date}</span></div>
  ${controls()}
  <div class="narrative"><div class="reading"><div class="speaker">${star}${v.place}<div class="extras">${conversationButton(i)}<button id="walkVoice" onclick="rec?.walkView?silence():readAloudGuide(${v.n})">听讲解</button><button id="readPanel" onclick="tourDetails()">读懂本站</button></div></div>
- <p class="storyLine">${assets.brief[v.n]}</p></div>
+ <p class="storyLine">${walkLine(v.n)[0]}</p></div>
  <div class="task">${stepLine()}<div class="primaryTask">${mainBtn(stepName(),'stationAction()')}</div></div></div>`
 }

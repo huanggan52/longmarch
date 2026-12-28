@@ -17,7 +17,6 @@
 }
 .historyPage details{border-bottom:1px solid #9b774955;padding:.65em 0}
 .historyPage summary{cursor:pointer;font-weight:600}
-.roadQuestion{border-left:2px solid #ab4835;padding-left:1em;margin-bottom:1em;font:500 clamp(13px,1.3vw,18px)/1.65 var(--serif)}
 .noteTabs{display:flex;gap:1.3em}
 .noteTabs button{min-height:36px}
 .noteTabs [aria-pressed=true]{color:#9d3024;border-bottom:2px solid currentColor}

@@ -77,10 +77,8 @@ function weather(i){
  }
 }
 function listen(i){
+ // Leave space for observation. The player can request the full recollection.
  silence();weather(i);atmosphere(i)
- // Only introduce a station here if its panoramas didn't already carry this monologue.
- const told=atSite(i).some(v=>storyBeats(v.n).some(([,url])=>url===assets.audio[i+1]))
- if(!told&&!muted&&state.stage==='walk'&&!session)readAloud(i+1)
 }
 function embark(){
  dlg.close()
@@ -140,7 +138,7 @@ function moment(j){
 }
 function sceneLinks(i){
  const a=memories.findIndex(row=>row[0]===i),b=today.findIndex(row=>row[0]===i)
- return `<div class="extras"><button onclick="voiceAgain(${i+1})">▷ 旁白</button>${a>=0?`<button onclick="moment(${a})">${memories[a][1]}</button>`:''}${b>=0?`<button onclick="compareAt(${b})">今昔对照</button>`:''}</div>`
+ return `<div class="extras"><button onclick="voiceAgain(${i+1})">▷ 听回忆</button>${a>=0&&(i!==5||state.stage==='result')?`<button onclick="moment(${a})">${memories[a][1]}</button>`:''}${b>=0?`<button onclick="compareAt(${b})">今昔对照</button>`:''}</div>`
 }
 function museum(){
  modal('长征行记 · 数字展厅','沿途见证',`<div class="row resources"><button class="minor guideEntry" onclick="enterTour(0,playing)">全景导览</button><button class="minor routeEntry" onclick="route()">行军路线</button><button class="minor verseEntry" onclick="selection()">诗词里的长征</button></div>
@@ -220,7 +218,7 @@ function reflection(){
  modal('行军回望 · 个人学习记录','写给一九三四年的你',`<p>从于都的门板到六盘山的热水，哪一件事让你停下来想了想？如果把长征精神带回自己的生活，你准备从哪件具体的小事做起？</p>
  <textarea id="myWords" placeholder="亲爱的陈昌奉……" maxlength="480" aria-label="我的寄语"></textarea><div class="footnote">文字只保存在本浏览器，随手记一起导出。</div>
  <div class="fact">走过 ${state.log.length} 站　·　研读 ${Object.keys(state.study||{}).length} 章　·　见闻 ${found()}/24<br>随身物品　${(state.gear||[]).map(n=>equipment[n][0]).join('、')||'未记录'}<br>收集印记　${ensureBadges().map((b,i)=>b?prizes[i]:'').filter(Boolean).join('、')||'尚未收集'}</div>
- <div class="row"><button onclick="end()">返回结局</button>${mainBtn('保存学习报告','download()')}</div>`,true)
+ <div class="row"><button onclick="end(false)">返回结局</button>${mainBtn('保存学习报告','download()')}</div>`,true)
  $('myWords').value=state.words||''
  $('myWords').oninput=e=>{state.words=e.target.value;save()}
 }

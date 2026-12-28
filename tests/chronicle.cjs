@@ -17,7 +17,7 @@ const url=process.env.URL||'file://'+require('path').resolve('release/index.html
  await p.waitForFunction(()=>activeCue?.name==='xiang')
  await shot('fire')
  await click('#chronicle .cta')
- assert(await p.evaluate(()=>!activeCue&&cueForPage()===null))
+ await p.waitForFunction(()=>activeCue?.name==='names'&&cueForPage()==='names')
  await click('#chronicle .cta')
  await p.waitForFunction(()=>activeCue?.name==='names')
  await p.emulateMedia({reducedMotion:'reduce'})
@@ -33,6 +33,7 @@ const url=process.env.URL||'file://'+require('path').resolve('release/index.html
     assert.equal(await p.locator('.riverEntry').count(),i===3&&n===3?1:0)
     const btns=p.locator('.turns button')
     if(await p.locator('.plans').count())assert(await p.locator('#chronicle .cta').isDisabled())
+    if(await p.locator('.verseMore').count())await click('.verseMore summary')
     for(let j=0;j<await btns.count();j++){
      await btns.nth(j).click();assert(await p.locator('.unfold').innerText())
     }
@@ -59,7 +60,8 @@ const url=process.env.URL||'file://'+require('path').resolve('release/index.html
  await p.keyboard.press('Escape')
  assert.equal(await p.evaluate(()=>state.study),undefined)
  await click('.primaryTask .cta')
- for(let k=0;k<5;k++)await click('#chronicle .cta')
+ assert.equal(await p.evaluate(()=>lesson.n),3)
+ for(let k=3;k<5;k++)await click('#chronicle .cta')
  await p.locator('.plans button').first().click();assert(await p.locator('#chronicle .cta').isDisabled())
  await p.locator('.plans button').last().click();await click('#chronicle .cta')
  await p.locator('.option').nth(1).click()

@@ -18,38 +18,23 @@ function rememberedLine(i){
  if(i===11&&gestures.has('lamp'))return '走到陕北，你还记得河面上那盏灯。'
  return notebookLines[i]
 }
-// Each beat has its own order. All other modes retain their full guide recordings.
-function storyBeats(n){
- const guide=[assets.brief[n],assets.guide[n],'讲解']
- const chen=id=>[readings[id],assets.audio[id],'昌奉']
- const echo=assets.thread[n]&&[...assets.thread[n],'昌奉']
- switch(n){
-  case 0:return [chen(1),guide]
-  case 2:return [echo,guide]
-  case 4:return [chen(2),guide]
-  case 5:return [guide,echo]
-  case 6:case 24:case 26:return [echo]
-  case 7:return [chen(3),guide]
-  case 8:return [chen(4)]
-  case 9:case 22:return [echo,guide]
-  case 10:return [chen(5),guide]
-  case 11:case 13:case 17:return [guide,echo]
-  case 15:return [guide,chen(16)]
-  case 16:return [chen(8)]
-  case 19:return [chen(9)]
-  case 21:return [chen(10),guide]
-  case 23:return [chen(17),guide]
-  default:return [guide]
- }
+// One voice per panorama. The full lecture remains available in the gallery.
+const walkVoices={2:1,8:4,11:5,13:6,16:8,19:9}
+function walkLine(n){
+ if(assets.thread[n])return [...assets.thread[n],'昌奉']
+ const id=walkVoices[n]
+ return id?[readings[id],assets.audio[id],'昌奉']:[assets.brief[n],assets.guide[n],'讲解']
 }
-const storyTalks=new Set([1,3,12,14,16,20,25])
+// The remaining conversations can still be played on request.
+const storyTalks=new Set([1,3,16,25])
 // The story may advance only within this station, up to the clue search.
 function readAloudGuide(n){
  if(muted)sound()
  silence()
  const v=currentView()
  if(!v||v.n!==n||!ready||muted)return
- const a=rec=new Audio(),beats=storyBeats(n)
+ const [text,url,who]=walkLine(n)
+ const a=rec=new Audio(url)
  a.walkView=v
  a.volume=.91
  $('walkVoice').textContent='停播'
@@ -69,25 +54,19 @@ function readAloudGuide(n){
   if(exhibits360[n+1]?.site!==v.site)return silence()
   later(confirmView,1300)
  }
- function speak(k){
-  const [text,url,who]=beats[k]
-  a.src=url
-  followVoice(a,text,who)
-  a.onended=()=>{
-   if(!active())return
-   if(k+1<beats.length)return later(()=>speak(k+1),n===5?1750:620)
-   a.ontimeupdate=a.onended=a.onerror=null
-   if(storyTalks.has(n))later(()=>converse(v.site,false,finish,a),520)
-   else finish()
-  }
-  const fail=a.onerror=()=>{
-   if(rec!==a||a.onerror!==fail)return
-   silence()
-   notify('讲解暂时无法播放，点“重听”重试')
-  }
-  playSpeech(a).catch(fail)
+ followVoice(a,text,who)
+ a.onended=()=>{
+  if(!active())return
+  a.ontimeupdate=a.onended=a.onerror=null
+  if(storyTalks.has(n))later(()=>converse(v.site,false,finish,a),520)
+  else finish()
  }
- speak(0)
+ const fail=a.onerror=()=>{
+  if(rec!==a||a.onerror!==fail)return
+  silence()
+  notify('讲解暂时无法播放，点“重听”重试')
+ }
+ playSpeech(a).catch(fail)
 }
 function followVoice(a,text,who){
  const line=document.querySelector('.storyLine')
@@ -127,7 +106,7 @@ function historyPage(v,source,poem){
  modal(chapters[i].place+'　·　'+chapters[i].date,title,`
  <div class="factChain">${steps.split('｜').map((x,k)=>`<span style="--k:${k}">${x}</span>`).join('')}</div>
  <p class="teach">${text}</p>
- <details><summary>近看 · ${v.item}</summary><p>${v.story}</p><p>${v.detail}</p></details>
+ ${v.picture==='cave'?'':`<details><summary>近看 · ${v.item}</summary><p>${v.story}</p><p>${v.detail}</p></details>`}
  ${poem?.length?`<details><summary>沿途诗词</summary>${poem.map(p=>'<h3>'+p.poem+'</h3><p>'+p.lines.join('<br>')+'</p>').join('')}<small>${poemSource}</small></details>`:''}
  <details><summary>史料与影像</summary><p>${source}　${references([['陈昌奉《跟随毛主席长征》',mainSource]])}</p>${filmLink(i)}</details>
  <div class="row"><button class="minor" onclick="${i===4?'openRiver()':'route()'}">${i===4?'看四渡推演':'查看路线'}</button>${mainBtn('继续环视','dlg.close()')}</div>`,true)
@@ -186,7 +165,7 @@ function rememberJourney(){
  <div id="retrace">${atlas(1,true)}
  <section><div class="memoryImage"></div>
  <small id="whereThen"></small><p id="whoThen"></p>
- <button class="minor" id="skipRecall" onclick="end()">走进尾声 ›</button></section></div>`,true)
+ <button class="minor" id="skipRecall" onclick="end(false)">返回尾声 ›</button></section></div>`,true)
  dlg.classList.add('finalPage','recall')
  syncScore()
  const panel=$('retrace'),routes=panel.querySelectorAll('.track'),pins=panel.querySelectorAll('.site')
@@ -198,7 +177,7 @@ function rememberJourney(){
  function drawMemory(t){
   if(!dlg.open||!panel.isConnected)return
   const elapsed=Math.max(0,t-started)/3400
-  if(elapsed>=12)return end()
+  if(elapsed>=12)return end(false)
   const i=Math.floor(elapsed)
   if(i!==index){
    index=i

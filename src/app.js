@@ -154,7 +154,7 @@ function draw(){
  <button class="hint" onclick="resetView()">${icon('hand')}拖动环视 · 点击光点</button>
  ${markers(state.i)}
  ${controls()}
- <div class="narrative"><div class="reading"><div class="speaker">${star}陈昌奉 <small>警卫员</small>${sceneLinks(state.i)}</div><p>${narrative(state.i)}</p></div>
+ <div class="narrative"><div class="reading"><div class="speaker">${star}陈昌奉 <small>警卫员</small>${sceneLinks(state.i)}</div><p>${clueLine(state.i)}</p></div>
  <div class="task">${stepLine()}<div class="primaryTask">${mainBtn(stepName(),'stationAction()')}</div></div></div>`
  paint()
 }
@@ -216,16 +216,16 @@ function result(){
  (state.i===1?'<div class="teach">“英雄血染湘江渡，江底尽埋英烈骨。”　——桂北民谣</div>':'')+
  '<div class="fact"><h3>史实　·　'+c.date+'</h3>'+c.fact+'</div>'+filmLink(state.i)+(a.open?'':'</details>')+
  (fail?'<p>重答会恢复到答题前的 '+e.before+' 点生命值。</p>':'')+'</div>'+
- '<div class="row"><button class="minor" onclick="journal()">'+icon('book')+'行军手记</button>'+(retry?mainBtn('重答此题','retryAnswer()'):mainBtn(state.i===11?'回望来路':'前往'+chapters[state.i+1].place,'travel()'))+'</div>')
+ '<div class="row"><button class="minor" onclick="journal()">'+icon('book')+'行军手记</button>'+(retry?mainBtn('重答此题','retryAnswer()'):mainBtn(state.i===11?'走进尾声':'前往'+chapters[state.i+1].place,'travel()'))+'</div>')
  dlg.classList.add('outcome')
 }
 function advance(){
  if(!passed())return
- if(state.i===11){state.stage='end';save();draw();if(!session)rememberJourney();return}
+ if(state.i===11){state.stage='end';save();draw();if(!session)end();return}
  state.i++
  state.stage='walk';play()
 }
-function end(){finalPage('journey',!muted)}
+function end(read=!muted){finalPage('journey',read)}
 let reviewFromGame=false
 $('embers').innerHTML=Array.from({length:28},(_,i)=>'<i style="left:'+Math.random()*100+'%;animation-delay:-'+Math.random()*18+'s;animation-duration:'+(10+Math.random()*10)+'s"></i>').join('')
 updateJourney()

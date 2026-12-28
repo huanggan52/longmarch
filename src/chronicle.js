@@ -95,13 +95,16 @@ const frameArt=id=>assets.preview[id]||assets.thumbs[id]||assets[id]
 function selection(){
  modal('选章研读　·　独立体验','诗词里的长征',`<div class="study-grid">${lessons.map((i,n)=>`<button style="--view:url(${frameArt(['1','dawn',3,'pass',5,10][n])})" onclick="chapterFilm(${i},true)"><b>${campaign[i].name}</b><small>${['五昼夜 · 灯火对照','十六字令 · 循光登山','十六字令 · 其三','忆秦娥 · 战役五日','七律 · 长征','清平乐 · 风雨对读'][n]}</small></button>`).join('')}</div><p class="footnote">沿行军路线配读。战役推演和诗词赏析不计分，不改主线存档。<br>${poemSource}</p>`,true)
 }
+// The walk has already crossed the river and heard roll call. Keep original
+// indices for saved answers and gallery deep links.
+const firstReading=i=>i===1?3:0
 function chapterFilm(i,practice=false,step=0,reel=false){
  lesson?.unmount?.()
  dlg.close();silence();stopAir()
  lesson={i,practice,reel,n:0,notes:{}}
  if(!openedSound&&navigator.userActivation?.isActive)sound()
  if(!stageFilm.open)stageFilm.showModal()
- showStep(practice?step:0)
+ showStep(practice?step:firstReading(i))
 }
 stageFilm.oncancel=e=>{e.preventDefault();closeLesson()}
 function closeLesson(done=false){
@@ -124,6 +127,7 @@ function stepSound(toggle=false){
 }
 function showStep(n){
  const {i,practice,notes,reel}=lesson,c=campaign[i],f=c.steps[n]
+ const start=practice?0:firstReading(i)
  const prior=c.steps[lesson.n]
  if(n>lesson.n&&!practice&&prior.choices&&notes[lesson.n]!==prior.answer)return
  if(!f)return closeLesson(true)
@@ -134,7 +138,7 @@ function showStep(n){
  stageFilm.setAttribute('aria-label',c.name+' · '+f.title)
  stageFilm.innerHTML=`<div class="sceneStill"></div>${f.fx?'<canvas id="sparks" aria-hidden="true"></canvas>':''}
  <div class="chronShade"></div><div class="chronContent">
- <div class="chronHead"><button onclick="closeLesson()">${icon('back')}${reel?'连播':practice?'选章':'全景'}</button><span>${c.name}　${reel?'图解':pad(n+1)+' / '+pad(c.steps.length)}</span><div class="stageTools"><button id="readStep" onclick="stepSound(true)"></button>${fullButton()}</div></div>
+ <div class="chronHead"><button onclick="closeLesson()">${icon('back')}${reel?'连播':practice?'选章':'全景'}</button><span>${c.name}　${reel?'图解':pad(n-start+1)+' / '+pad(c.steps.length-start)}</span><div class="stageTools"><button id="readStep" onclick="stepSound(true)"></button>${fullButton()}</div></div>
  <div class="chronBody" tabindex="-1">
  ${f.folio?'<div class="folioCopy">':''}
  <div class="chronDate">${f.time}</div><h2>${f.title}</h2>
@@ -149,7 +153,7 @@ function showStep(n){
  ${f.poem?'</details>':''}
  ${f.folio?folioSources(f.folio)+'</div>'+folioMarkup(f.folio):''}
  ${f.route?riverDiagram():''}
- <div class="chronBottom">${n&&!reel?'<button onclick="showStep(lesson.n-1)">上一幕</button>':''}<button onclick="stepSound()">▷ 重听</button>
+ <div class="chronBottom">${n>start&&!reel?'<button onclick="showStep(lesson.n-1)">上一幕</button>':''}<button onclick="stepSound()">▷ 重听</button>
  ${reel?mainBtn('返回连播','closeLesson()'):mainBtn(f.next||(practice?'返回选章':i===1?'留下手记':'回到队伍'),'showStep(lesson.n+1)')}</div>
  <small class="credit">${f.choices?'历史回望 · 不影响生命值':i===1?'史料据中央党校、中国军网、新华社':''}</small>
  </div></div>`

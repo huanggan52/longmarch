@@ -34,7 +34,7 @@ for(let i=0;i<12;i++){
   await click('.transfer .cta')
  }
 }
-await click('#skipRecall')
+await p.waitForSelector('.reunion')
 let s=await get()
 assert.equal(Object.keys(s.study).length,6);assert.equal(s.stage,'end');assert.equal(s.hp,100);assert.equal(s.seen.flat().length,24)
 await p.screenshot({path:'work/end.jpg'})
