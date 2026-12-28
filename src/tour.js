@@ -153,13 +153,11 @@ function tourDetails(){
  const source=s===1?references():v.picture==='torches'?'陆定一《老山界》、中共党史出版社《红军长征史》':
   s===4?references(folios.pass.sources):s===10?references(folios.sky.sources):
   s===5||v.picture===3?references([['陈昌奉《跟随毛主席长征》',mainSource]]):'党史参阅《中国共产党简史》第三章'
- const poem=campaign[s]?.steps.filter(step=>step.poem)
- if(inStory)return historyPage(v,source,poem)
+ if(inStory)return historyPage(v,source)
  modal(v.place+'　·　'+(tourDates[v.picture]||chapters[s].date),'细读 · '+v.item,`<p>${v.story}</p><p>${v.detail}</p>
  ${s===1?'<div class="tourNumbers"><b>于都出发　约 8.6 万人</b><i></i><b>湘江战役后　3 万余人</b><i></i></div>':''}
  <div class="teach"><b>放回历史中看　</b>${chapters[s].fact}</div>
- ${poem?.length?`<details><summary>沿途配读　·　毛泽东诗词</summary>${poem.map(p=>'<h3>'+p.poem+'</h3><p>'+p.lines.join('<br>')+'</p>').join('')}<small>${poemSource}</small></details>`:''}
- <p class="footnote">${source}</p>
+ ${riverReview(s)}<p class="footnote">${source}</p>
  ${filmLink(s)}<div class="row"><button class="minor" onclick="tourMap()">路线图</button>${mainBtn('继续环视','dlg.close()')}</div>`,true)
 }
 function tourPoster(g,text,block,btn){

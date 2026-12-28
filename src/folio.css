@@ -5,7 +5,6 @@
 .illustrated .citations{margin-top:1em;font-size:13px;line-height:1.8}
 .illustrated .citations a{display:inline-block;text-underline-offset:3px}
 #chronicle.illustrated .chronBody h2{font-size:clamp(33px,3.85vw,64px)}
-.illustrated .verse b{font-size:clamp(17px,1.65vw,30px)}
 .illustrated .chronBottom{gap:14px;flex-wrap:wrap}
 .folio{grid-column:2;grid-row:1 / span 3;align-self:center;min-width:0;position:sticky;top:24px;padding:0 16px;background:linear-gradient(118deg,#18191bf7,#0e1217f2);box-shadow:0 18px 60px #07070877;border:1px solid #f4c07c66;border-top:2px solid #d49b59;color:#f6e7d1;text-shadow:none}
 .folioTop,.folioRail{display:flex;align-items:center;justify-content:space-between}
@@ -96,9 +95,6 @@
  #chronicle.illustrated .chronBody{width:100%;padding-top:3px}
  #chronicle.illustrated .chronBody h2{font-size:29px;margin:3px 0}
  .illustrated .chronDate{font-size:12px;letter-spacing:.05em}
- .illustrated .verse{padding-left:10px;margin:5px 0}
- .illustrated .verse div{font-size:12px;margin-bottom:4px}
- #chronicle.illustrated .verse b{font-size:16px;line-height:1.45}
  #chronicle.illustrated .chronBody p,.illustrated .unfold{font-size:14px;line-height:1.6}
  .illustrated .chronBottom{font-size:13px}
  .illustrated .turns button{font-size:14px;min-height:38px}

@@ -66,5 +66,5 @@ dialog.onRoad{width:min(94vw,1050px);padding:clamp(12px,2.8vw,36px)}
 #dialog .resources{margin:0 0 .6em;gap:5px}
 .resources button{flex:1;margin:0;padding:5px 0;border:1px solid #ae835e70;color:#893722;font:600 clamp(12px,1.4vw,16px) var(--serif);letter-spacing:0}
 .resources button:hover{background:#a4402212}
-.resources .verseEntry{flex:1.35}
-.resources .verseEntry:before{display:none}
+.resources .historyEntry{flex:1.35}
+.resources .historyEntry:before{display:none}

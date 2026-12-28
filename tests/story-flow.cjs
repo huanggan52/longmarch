@@ -66,9 +66,11 @@ const steps=require('./steps.cjs')
   assert(await p.evaluate(()=>!inStory&&!touring&&state.stage==='end'))
   const before=await p.evaluate(()=>localStorage.getItem(key))
   await p.getByText('翻阅手记',{exact:true}).click()
+  assert.equal(await p.locator('.extraReading').count(),2)
+  assert.equal(await p.locator('.extraReading[open]').count(),0)
   assert.equal(await p.locator('.journalAside').count(),2)
   assert.equal(await p.locator('.journalAside[open]').count(),0)
-  for(const [i,words] of [/落在最后/,/装回去了没有/].entries()){
+  for(const [i,words] of [/落在最后/,/胡长保班长/].entries()){
    const aside=p.locator('.journalAside').nth(i)
    await aside.locator('summary').click()
    assert.match(await aside.innerText(),words)

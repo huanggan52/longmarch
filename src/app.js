@@ -72,7 +72,7 @@ function home(){
  reviewing=null;dlg.close();playing=false;ready=false;sensor=false;document.body.className='cover';tools();syncScore()
  $('ui').innerHTML='<div class="hero">'+
  '<h1><img alt="重走长征路" src="'+assets.title+'"><em>长征<br>行记</em></h1>'+
- '<div class="byline">浙江中医药大学　林佳静</div><p>那年，我十九岁。</p>'+
+ '<div class="byline">浙江中医药大学　林佳静</div>'+
  '<div class="actions"><button class="cta character" onclick="embark()">互动行军<small>'+(state.stage==='end'?'查看结局':state.started?'继续行军':'看全景 · 寻迹 · 抉择')+'</small></button><button class="ghost quick" onclick="demoStart()">快速回顾<small>十二站连播</small></button></div>'+
  (state.started?'<div class="resume">'+(state.stage==='end'?'已抵达陕北':'第 '+pad(state.i+1)+' 站 · '+current().place)+'　<button onclick="restart()">重新出发</button></div>':'')+'</div>'+trail()
 }
@@ -89,7 +89,7 @@ dlg.addEventListener('click',e=>{if(e.target===dlg){const r=dlg.getBoundingClien
 function info(){
  modal('作品说明','一位警卫员的长征',`
  <p>陈昌奉（1915—1986），江西宁都人。长征时，他是毛泽东的警卫员。红军长征历时两年（1934年10月—1936年10月）。陈昌奉的十二站行程从1934年10月的于都出发，到1935年10月的吴起镇收束。</p>
- <h3>互动行军</h3><p>逐景环视，找到两处线索，再替昌奉做一次选择。用“行囊”里的行军手记回看一路的见闻。</p><details><summary>其他模式与操作</summary><h3>二十七景 · 全景导览</h3><p>点展厅里的全景导览，拖动画面环视，点缩略图切换场景。可以连播，也可以点图中标注细读。另有十二幅寻迹近景，随互动行军逐站展开。导览独立于行军手记。</p><button class="eat" onclick="museum()">进入行军展厅　→</button><h3>从战场到诗词</h3><p>互动行军以陈昌奉的手记为线索。在湘江、通道、遵义、赤水、哈达铺、六盘山配读六章。湘江战役不扣生命值、不评星。诗词按行程配读，场景日期与创作时间分别标注。每章中的个人判断和所读诗句可以在手记中回看。其余十一站可在行囊中选择额外体验，可留下 1 到 3 星的印记，每星可抵消本站 1 点选择损失。自由试玩不计入存档。</p><p>${poemSource} 老山界的行军细节参照陆定一《老山界》。</p><p>${references()}</p><h3>怎样体验</h3><p>快速回顾每站精选一景，自动讲解至尾声，可暂停和选站，不改变行军进度。快速回顾和全景导览可点音符单独开关配乐。</p><p>互动行军每站分三步。先拖动环视，逐景确认。再点“看完，去寻迹”，点亮两处光点。最后研读史实、做抉择，答对才能前进。湘江和吴起镇的手记任选一项。答错可以重答，两处见闻会保留。生命值从100开始，归零可恢复答题前的体力。进度${volatile?'仅在本窗口保留':'自动保存在本浏览器'}。在行军路线中点选地名，查看各站史实和央视网节目。行军转场可暂停或直接抵达，关闭转场会留在当前站。已到达的站点可重温全景。</p>
+ <h3>互动行军</h3><p>逐景环视，找到两处线索，再替昌奉做一次选择。用“行囊”里的行军手记回看一路的见闻。</p><details><summary>其他模式与操作</summary><h3>二十七景 · 全景导览</h3><p>点展厅里的全景导览，拖动画面环视，点缩略图切换场景。可以连播，也可以点图中标注细读。另有十二幅寻迹近景，随互动行军逐站展开。导览独立于行军手记。</p><button class="eat" onclick="museum()">进入行军展厅　→</button><h3>长征纪事</h3><p>互动行军以陈昌奉的手记为线索。在湘江、通道、遵义、赤水、哈达铺、六盘山穿插六章史实互动。湘江战役不扣生命值、不评星。手记保留史实判断和查看过的历史背景。其余十一站可在行囊中选择额外体验，可留下 1 到 3 星的印记，每星可抵消本站 1 点选择损失。自由试玩不计入存档。</p><p>老山界的行军细节参照陆定一《老山界》。</p><p>${references()}</p><h3>怎样体验</h3><p>快速回顾每站精选一景，自动讲解至尾声，可暂停和选站，不改变行军进度。快速回顾和全景导览可点音符单独开关配乐。</p><p>互动行军每站分三步。先拖动环视，逐景确认。再点“看完，去寻迹”，点亮两处光点。最后研读史实、做抉择，答对才能前进。湘江和吴起镇的手记任选一项。答错可以重答，两处见闻会保留。生命值从100开始，归零可恢复答题前的体力。进度${volatile?'仅在本窗口保留':'自动保存在本浏览器'}。在行军路线中点选地名，查看各站史实和央视网节目。行军转场可暂停或直接抵达，关闭转场会留在当前站。已到达的站点可重温全景。</p>
  <p>支持方向传感器的手机可尝试体感环视。在支持 WebXR 的环境中，头显按钮可进入全景模式。向正前方稍低处看，用头部朝向控制金色准星，对准按钮或线索按手柄选择键。</p>
  </details><h3>史实与创作</h3><p>“史实”栏对应公开史料。作品以陈昌奉的回忆为线索，部分对白、见闻和互动情节经过艺术化创作。</p>
  <p>地图采用 Natural Earth 地形与河流数据。路线图标出沿途主要地点。央视网节目由原网站提供，需联网观看。</p><h3>主要参考</h3><p>陈昌奉《跟随毛主席长征》，<a target="_blank" rel="noopener noreferrer" href="https://www.81.cn/wh_208594/9917604.html">中国军网转载原文 ↗</a>。识字、金沙江搭桌、胡长保牺牲、六盘山受助等情节取材于此。</p>
@@ -122,7 +122,7 @@ function journalAside(i){
 function journal(){
  modal('见闻 '+found()+' / 24','行军手记',state.seen.map((list,i)=>{
  const ch=chapters[i],l=state.log[i]
- return !l&&!list.length&&!state.study?.[i]&&!ensureBadges()[i]?'':'<h3>'+pad(i+1)+'　'+ch.place+' · '+ch.title+'</h3>'+(ensureBadges()[i]?'<div class="medals">'+games[i][0]+'　'+starText(state.badges[i])+'　印记 · '+prizes[i]+'</div>':'')+studyNotes(i).map(t=>'<p class="teach">'+t+'</p>').join('')+list.map(j=>'<p>'+ch.clues[j][0]+'　'+ch.clues[j][1]+'</p>').join('')+(l?responseCard(i,l.pick)+'<p class="choice">'+ch.options[l.pick][2]+'</p>'+journalAside(i)+'<details><summary>回看史实 · '+ch.date+'</summary><p>'+ch.fact+'</p></details>':'')
+ return !l&&!list.length&&!state.study?.[i]&&!ensureBadges()[i]?'':'<h3>'+pad(i+1)+'　'+ch.place+' · '+ch.title+'</h3>'+(ensureBadges()[i]?'<div class="medals">'+games[i][0]+'　'+starText(state.badges[i])+'　印记 · '+prizes[i]+'</div>':'')+studyNotes(i).map(t=>'<p class="teach">'+t+'</p>').join('')+list.map(j=>'<p>'+ch.clues[j][0]+'　'+ch.clues[j][1]+'</p>').join('')+(l?responseCard(i,l.pick)+'<p class="choice">'+ch.options[l.pick][2]+'</p>'+journalAside(i)+extraReading(i)+'<details><summary>回看史实 · '+ch.date+'</summary><p>'+ch.fact+'</p></details>':'')
  }).join('')||'<p>手记还是空的。进入全景，点击光点，把沿途见闻记下来。</p>',true)
  dlg.insertAdjacentHTML('beforeend','<div class="row"><button class="minor" onclick="route()">行军路线</button>'+(Object.values(chapterNotes).some(Boolean)?'<button class="minor" onclick="openNotebook(partAt(state.i))">五章感悟</button>':'')+(state.started?mainBtn('保存手记','download()'):'')+'</div>')
 }
@@ -140,7 +140,7 @@ function download(){
  parts.forEach((part,k)=>{if(chapterNotes[k])text+='\n'+part+' · 写给今天\n'+chapterNotes[k]+'\n'})
  text+='\n个人回望　'+starsCount()+' / 33 星 · 见闻 '+found()+' / 24\n行囊　'+(state.gear||[]).map(n=>equipment[n][0]).join('、')+'\n寄语　'+(state.words||'尚未填写')+'\n参考　陈昌奉《跟随毛主席长征》　'+mainSource+'\n'
  if(state.stage==='end')text+='\n尾声　'+Object.values(lastPage).join('\n')+'\n'
- text+=poemSource+'\n'+xiangSources.map(row=>row.join('　')).join('\n')+'\n'
+ text+=xiangSources.map(row=>row.join('　')).join('\n')+'\n'
  const a=document.createElement('a');a.download='重走长征路-行军手记.txt';a.href=URL.createObjectURL(new Blob(['\ufeff',text],{type:'text/plain;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
 }
 function controls(){
@@ -198,7 +198,7 @@ function action(){
  if(needsReading())return stationAction()
  silence()
  const i=state.i
- modal(c.place+' · 第 '+pad(i+1)+' 站',i===1?'记住他们':i===11?'寄给故乡的信':contextNotes[i][0],promptCard(i))
+ modal(c.place+' · 第 '+pad(i+1)+' 站',i===1?'记住他们':i===11?'写给于都乡亲的信':contextNotes[i][0],promptCard(i))
  dlg.classList.add('decision')
 }
 function choose(pick){
@@ -219,8 +219,7 @@ function result(){
  (a.open?'':'<div class="health '+(delta<0?'bad':'')+'">'+icon('heart')+' 生命值 '+(delta>0?'+':'')+(delta||'不变')+'　'+state.hp+' / 100</div><div class="hpbar"><i style="--prior:'+e.before+'%;width:'+state.hp+'%"></i></div><button class="explain" onclick="readOnlyComparison()">对照三种做法 →</button>')+
  (a.open?'':'<details class="moreHistory" '+(state.i===5?'open':'')+'><summary>手记与史实 · '+c.date+'</summary>')+
  '<p class="personalNote">'+c.options[e.pick][2]+'</p>'+
- (state.i===1?'<div class="teach">“英雄血染湘江渡，江底尽埋英烈骨。”　——桂北民谣</div>':'')+
- '<div class="fact"><h3>史实　·　'+c.date+'</h3>'+c.fact+'</div>'+filmLink(state.i)+(a.open?'':'</details>')+
+ '<div class="fact"><h3>史实　·　'+c.date+'</h3>'+c.fact+'</div>'+filmLink(state.i)+(a.open?'':'</details>')+riverReview(state.i)+
  (fail?'<p>重答会恢复到答题前的 '+e.before+' 点生命值。</p>':'')+'</div>'+
  '<div class="row"><button class="minor" onclick="journal()">'+icon('book')+'行军手记</button>'+(retry?mainBtn('重答此题','retryAnswer()'):mainBtn(state.i===11?'写下结语':'前往'+chapters[state.i+1].place,'travel()'))+'</div>')
  dlg.classList.add('outcome')
@@ -251,7 +250,7 @@ function visitDemo(){
  const scene=gameWindow.location.hash.match(/^#tour(?:-(\d{1,2}))?$/)
  if(scene&&exhibits360[(scene[1]||1)-1])return enterTour((scene[1]||1)-1)
  if(gameWindow.location.hash==='#ending')return finalPage('demo')
- if(gameWindow.location.hash==='#poetry')return selection()
+ if(['#poetry','#history'].includes(gameWindow.location.hash))return selection()
  const illustrated=folioScenes.find(v=>gameWindow.location.hash==='#'+v.hash)
  if(illustrated)return chapterFilm(illustrated.site,true,illustrated.step)
  if(gameWindow.location.hash==='#xiangjiang-3d'){chapterFilm(1,true,1);return enterCrossing()}

@@ -221,7 +221,7 @@ function vrPoster(){
  }else if(vrPage.startsWith('study')){
  const n=Number(vrPage.slice(5)),steps=campaign[i].steps,f=steps[n]
  text(f.title,2028,top+82,28,'#ffd28e')
- block((f.lines?.join('')||'')+f.text+(f.question&&f.choices?f.question:f.outcome||''),top+125)
+ block(f.text+(f.question&&f.choices?f.question:f.outcome||''),top+125)
  if(f.choices&&vrNotes[n]!==f.answer){
  f.choices.forEach(([t],j)=>btn(2028,top+260+j*72,720,t,()=>{vrNotes[n]=j;go(vrPage)}))
  if(vrNotes[n]!=null)text('与史实不符，请再选一次',2028,top+438)

@@ -6,8 +6,8 @@
 .cover .cta,.touring .cta{background:linear-gradient(100deg,#711c18,#b33828,#78221a)}
 .secondary{display:flex;gap:28px;align-items:center;margin:1.4vh 0 0 4px}
 .secondary button{padding:6px 0;color:#f8dfb4;font-size:15px}
-.secondary .verseEntry{margin:0}
-.secondary .verseEntry:before{display:none}
+.secondary .historyEntry{margin:0}
+.secondary .historyEntry:before{display:none}
 .secondary .character svg{color:#f4ba85}
 .secondary button:hover{color:#fff}
 .moreViews{display:flex;margin-top:12px;font-size:14px;background:#11181dbd;color:#ffe1b8;padding:7px 11px;border:1px solid #ffe5bc55;border-radius:3px}

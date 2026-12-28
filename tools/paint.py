@@ -41,97 +41,6 @@ def flag(x,y,s,col='c02417',direction=1):
   line([xy(u,v),xy(min(u+U(.01,.15),1),v-.016)],mix(col,'7c100e',U(.1,.9)),s*.002)
  line([xy(t/150,0) for t in range(151)],'ff7740',s*.005)
  line([xy(.008,0),xy(.008,1)],'d29a66',s*.01)
-def walker(x,y,h,col='161d20',banner=False,flip=1,step=1):
- # Local pose randomness must not disturb the seeded scenery around the column.
- rng=R.Random(int(x*337+y*11+h*101))
- recede=rng.choice([-1,1])
- lean=rng.uniform(.3,4.7)
- spread=max(.12,min(step,1.2))
- tone=mix(col,'727986',rng.uniform(.19,.41))
- shadow=mix(col,'080a10',.46)
- brown=mix(col,'985732',.40)
- face=mix(col,'cf8257',.54)
- cloth=mix(tone,'aaa292',.21)
- lit=mix(tone,'cda576',.47)
- rim=mix(tone,'ffd28a',.86)
- def point(a,b):return x+(a-lean*max(0,b-47)/53)*flip*h*.01,y-b*h*.01
- def poly2(shade,*pts):poly([point(*t) for t in pts],shade)
- def stroke(shade,w,*pts):line([point(*t) for t in pts],shade,h*w*.01)
- def dot(shade,a,b,r,q):oval(*point(a,b),r*h*.01,q*h*.01,shade)
- # Staggered gait, puttees and straw soles.
- for sign in [-recede,recede]:
-  hip=sign*4.8
-  knee=hip+sign*spread*2.2
-  raised=spread*rng.uniform(2,7) if sign==recede else 0
-  ankle=hip+sign*(1+spread*rng.uniform(1.2,4.7))
-  hem=26+raised*.72
-  shoe=raised+4
-  tone2=mix(tone,shadow,.26 if raised else .12)
-  poly2(shadow,(ankle-3,shoe+1),(ankle+2.7,shoe+1),(ankle+3.6,raised+.9),(ankle+1,raised),(ankle-7,raised),(ankle-7,raised+2))
-  stroke(lit,.62,(ankle-6,raised+.45),(ankle-.7,raised+.4),(ankle+2,raised+1))
-  poly2(tone2,(knee-4,hem+4),(knee+4,hem+4),(knee+4,hem-4),(ankle+2.5,shoe),(ankle-2,shoe-1),(ankle-3.6,shoe),(knee-4,hem-5))
-  for i in range(5):
-   t=(i+.8)*.18;a=ankle+(knee-ankle)*t;b=shoe+(hem-shoe)*t
-   stroke(mix(cloth,shadow,.29),.55,(a-2.8,b+.6),(a,b-1),(a+2.2,b-.4))
-  stroke(lit,.6,(knee-3.5,hem-1),(knee-3.5,hem-6),(ankle-2.5,shoe))
-  poly2(tone2,(hip-5.5,49),(hip+6,48),(hip+6,43),(knee+6,hem+10),(knee+5,hem+8),(knee+6.6,hem+5),(knee+5,hem+1),(knee+2,hem-1),(knee-4,hem),(knee-6,hem+2),(knee-5,hem+6),(knee-6,hem+12))
-  poly2(shadow,(knee+4,hem+2),(knee-2,hem+1),(knee+2,hem+5),(knee-4,hem+7),(knee+3,hem+7),(hip+2,45),(hip+6,47))
-  stroke(cloth,.75,(knee-5,hem+4),(knee-2,hem+3),(knee+1,hem+4))
-  stroke(lit,.53,(hip-5,44),(knee-5,hem+11),(knee-4,hem+8),(knee-5,hem+4))
- # Head and an octagonal cap, seen in three-quarter rear view.
- dot(shadow,0,88.6,6.5,8.3)
- poly2(face,(-6,92),(-6.1,89),(-7.7,86),(-6.4,85),(-5.8,82),(-4,81),(-3,78),(4,80),(3,86),(-2,88),(-3,92))
- dot(brown,-1.5,87,1.6,2.2)
- stroke(lit,.65,(-6,89),(-7.3,86),(-6,86))
- poly2(tone,(-11,91.2),(-7,94),(-6,97),(-.7,100),(5.3,99),(7.6,96),(6.2,91.8),(3,90),(-3.5,92))
- poly2(cloth,(-6,96),(-1,99.5),(3.6,98.8),(.5,97),(-.6,94.4),(-7,94))
- stroke(shadow,.7,(-10,91),(-6,93),(-2,93),(5.8,92))
- stroke(rim,.68,(-10.6,91.4),(-7,94.2),(-6,97),(-.6,100),(4,99))
- # Tunic, cuffs and rolled sleeves.
- poly2(shadow,(-8,81),(5,81),(13,77),(16,69),(10,54),(12,45),(5,42),(-13,45),(-11,57),(-15,73))
- poly2(tone,(-9,78),(-3,82),(6,81),(11,78),(8,55),(11,46),(-2,45),(-12,46),(-9,57))
- poly2('762d22',(-6,82),(5,82),(5,79),(-6,78))
- stroke(lit,.7,(-11,47),(-5,46),(1,46.5))
- for s in [-1,1]:
-  elbow=s*rng.uniform(14,18)
-  hand=elbow+(rng.uniform(-6,-1) if s>0 else rng.uniform(-2,3))
-  z=46+(5 if s==recede else 0)+rng.uniform(-2,4)
-  if banner and s==1:hand,z=20,70
-  poly2(tone,(s*10,78),(s*13.5,76),(elbow+s*3,65),(elbow+s*3.3,61),(elbow+s*1.6,59),(elbow-s*3,60),(elbow-s*4,66),(s*8,70))
-  stroke(cloth,4,(elbow,63),(hand,z+3))
-  stroke(tone,4.4,(elbow,62),(hand,z+4))
-  stroke(shadow,.8,(s*13.5,70),(elbow-s*2.5,63),(elbow+s*1.3,64))
-  stroke(lit,1,(elbow-s*3,61),(elbow+s*2,61.7))
-  dot(face,hand,z,2.45,3.28)
-  if s==-1:stroke(rim,.69,(-8,79),(-13,76),(elbow-3,65),(elbow-2,61),(hand-2,z+3))
- if banner:
-  flag(x+22*h*flip/100,y-138*h/100,h*1.28,direction=flip)
-  stroke('432920',1.6,(13,32),(23,141));stroke(rim,.45,(12,32),(22.1,141))
- elif h>53 and rng.random()<.69:
-  stroke(shadow,2.1,(4,49),(16,94))
-  stroke(brown,3.8,(2,42),(6,54),(10,72))
-  stroke(lit,.56,(9.5,72),(16,96))
-  stroke(shadow,1.3,(15,91),(18,91))
- # Waist belt, satchel, canteen and two straps around the bedroll.
- stroke(shadow,3.5,(-10,55),(1,54),(10,55))
- stroke(brown,1.5,(-10,55.5),(1,54.5),(10,55.5))
- poly2(brown,(3,56),(12,57),(13,49),(11,47),(4,47))
- stroke(lit,.65,(4,52),(8,51),(12,52))
- dot(shadow,-10,51,4.1,6.2);dot(brown,-10,51,3.7,5)
- stroke(lit,.75,(-12.9,50),(-13,54),(-10,56))
- poly2(shadow,(-9,76),(10,76),(9,57),(4,55),(-8,56))
- poly2(mix(tone,brown,.32),(-8,75),(8.5,75),(8,58),(0,56.5),(-7,58))
- poly2(cloth,(-8,74),(9,74),(8,68),(2,66),(-7,67))
- stroke(shadow,1,(-8,67),(0,66),(8,68))
- stroke(lit,.56,(-8,68),(-1,67),(8,69))
- stroke(shadow,10,(-9,76),(9,76.9))
- stroke(brown,8,(-9,76),(9,76.9))
- stroke(lit,2.3,(-10,78.2),(1,79),(9,78.4))
- dot(shadow,9,77,4.5,4.7);dot(cloth,9.1,77,3.6,3.5);dot(brown,9.4,77,2.6,2.3)
- for i in (-5.3,5):
-  stroke(shadow,1.8,(i,81),(i-.5,77),(i,73),(i+.9,56))
-  stroke(cloth,.45,(i-.9,80),(i-1.4,77),(i-.9,73),(i,57))
- stroke(rim,.53,(-13,76),(-12,79),(-8,80.7),(-4,80.8),(4,81))
 def house(x,y,w,wall,roof,levels=1):
  h=w*.36
  for j in range(levels):
@@ -147,7 +56,6 @@ def house(x,y,w,wall,roof,levels=1):
   for b in [-.42,-.22,0,.22,.42]:line([(x+b*w,a),(x+b*w,a-h)],roof,w*.024)
 def boat(x,y,w,col):
  poly([(x+u*w,y+v*w) for u,v in [(-.55,-.14),(-.4,0),(.35,0),(.55,-.16),(.3,-.11),(-.36,-.1)]],col)
- walker(x-.21*w,y-.06*w,.28*w,col)
  line([(x-w*.34,y-w*.35),(x-w*.04,y+w*.045)],col,w*.014)
  oval(x+.19*w,y-.15*w,w*.024,w*.034,'ffac3b')
 def grade():
@@ -242,9 +150,6 @@ def poster():
  shore(b,'12191c')
  for x in [89,205,278,313,351,451,484,580,640,715,2290,2315,2380]:
   pine(x,b[x]+10,U(125,460) if x<500 else U(76,225),'161b1e')
- for j,x in enumerate([1080,1111,1143,1183,1220,1265,1320,1380,1442,1510,1595,1770,1965,2080,2210]):
-  h=[52,54,63,65,70,87,100,123,141,170,211,366,260,230,176][j]
-  walker(x,b[x]+6,h,'17191a',j in [5,11],step=U(.38,1.22))
  for i in range(42):
   x=R.randrange(700,2400);y=U(980,1150)
   for j in range(18):
@@ -277,8 +182,6 @@ def bridge(x,y,susp=False):
      line([pt(t),pt(u)],'896956',1+t*6)
      if i%2==0:oval(*pt(t),2+t*9,2+t*7,'231f1b')
     if not susp and i%10==0:line([(x+k*b(t),a(t)+7),(pt(t)[0],pt(t)[1]-6)],'261d19',5+t*15)
- for t in [.01,.05,.09,.155,.24,.34]:
-  walker(x+R.choice([-1,1])*b(t)*.32,a(t),b(t)*.99,'212020',t==.155,step=U(.4,1.1))
 def arch(x,y,w):
  for i in range(4):
   a=x+w*(i-1.5)*.26
@@ -334,7 +237,7 @@ def scene(n):
   if flat:
    for j in range(14):
     xx=C+int(j*27-160+sin(j*.44)*80);yy=1280+j*11
-    oval(xx,yy,87,11,'635536');walker(xx,yy,53+j*3,terra,j==6,step=U(.4,1.05))
+    oval(xx,yy,87,11,'635536')
  else:
   a=1280+fb(W,1,360,1,.5,7)[0]*19
   if not town:a-=np.sin((x-C)*2*pi/1450)*77+np.minimum(1,np.abs(x-C)/1050)*24
@@ -359,9 +262,6 @@ def scene(n):
    for i in range(3700):
     xx=R.randrange(W);yy=R.randrange(H)
     line([(xx,yy),(xx-7,yy+23)],mix(I[yy,xx],'ffffff',U(.15,.5)))
-  for j in range(13):
-   X=C+int(j*35-187);Y=(1332+j*7 if town else a[X]-206)
-   walker(X,Y,U(85,115) if town else U(95,137),mix(terra,'101a1b',.6),j==8,step=U(.3,1.08))
  # silhouettes on the banks
  for X in range(73,W-20,121):
   if abs(C-X)<345:continue
@@ -373,12 +273,8 @@ def scene(n):
     continue
    elif not (snow or n in (8,10)) and R.random()<.54:
     house(X,a[X]+7,U(132,271),mix(terra,low,.36),mix(terra,'111417',.48))
-   else:
-    walker(X,a[X]+3,U(142,242),mix(terra,'111416',.69),R.random()<.06,flip=R.choice([-1,1]),step=U(.25,1.11))
    continue
   if R.random()<.33 and not snow and not flat:pine(X,a[X]+23,U(174,478),terra)
-  else:walker(X,a[X]+5,U(171,303),mix(terra,'111416',.69),R.random()<.07,step=U(.42,1.04))
- if n not in (0,6,8):walker(C+313,a[C+313]-6,302,'1a2022',True)
  if n==0:
   oval(C-127,1326,11,5,'291e19')
   oval(C-127,1326,8,3,'966844')

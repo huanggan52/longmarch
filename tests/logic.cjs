@@ -7,7 +7,7 @@ tools=draw=save=result=end=play=action=()=>{}
 const session=null,touring=null,presenting=false
 const atSite=i=>views.filter(v=>v[0]===i)
 const reset=i=>{state=blank();state.i=i;return state}
-;({choose,advance,chapters,narrative,reset,atSite,passed,retryAnswer,campaign,updateJourney})`,{
+;({choose,advance,chapters,narrative,reset,atSite,passed,retryAnswer,campaign,updateJourney,studyNotes})`,{
  views:require('../src/tour.json'),clamp:(n,min,max)=>Math.max(min,Math.min(max,n)),dlg:{addEventListener(){}}
 })
 assert.equal(game.chapters.length,12)
@@ -56,3 +56,14 @@ legacy.stage='result';legacy.log[2]={pick:2,before:100,after:100}
 game.updateJourney()
 assert.equal(legacy.stage,'walk');assert.equal(legacy.views[1],3);assert(!legacy.views[2])
 console.log(paths,'answers checked for gates, retry and travel. Legacy progress retained.')
+
+// Old verse tab indices must never turn into invented historical choices.
+const saved=game.reset(4)
+saved.study={4:{0:1,2:0}}
+assert.equal(game.studyNotes(4).length,1)
+saved.study[4].topics={2:1}
+assert.match(game.studyNotes(4)[1],/追记战友/)
+const storyFiles=['tour.json','viewTalk.json','thread.json','brief.json','voices.js','story.js','folio.js','journey.js']
+const text=storyFiles.map(f=>fs.readFileSync('src/'+f,'utf8')).join('')+JSON.stringify(game.campaign)
+assert.doesNotMatch(text,/十六字令|清平乐|忆秦娥|七律|望断南飞雁|从头越|离天三尺三|诗词|赏析|少了一扇门|包过炒面的纸/)
+assert.match(game.chapters[0].clues[0][1],/门环/)

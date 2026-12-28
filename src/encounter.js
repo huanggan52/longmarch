@@ -1,7 +1,7 @@
 // Dialogue is a separate optional layer. It never advances a checkpoint.
 let encounter=null
 // One panorama per station, shared by the walk, tour and quick reel.
-const dialogueStops=new Set([1,3,7,9,11,12,14,16,18,20,23,25])
+const dialogueStops=new Set(Object.keys(assets.viewTalk).map(Number))
 // Leave room for a breath after the snowfield and the final arrival.
 function replyDelay(n){
  if([3,12,14,18,20].includes(n))return 320
@@ -15,10 +15,7 @@ function converse(site,quick=false,after=null,player=null){
  if(encounter||session)return
  const n=(touring||(quick?demoReel[demoIndex]:currentView()))?.n
  if(!dialogueStops.has(n))return after?.()
- const script=assets.viewTalk[n]||assets.dialogue[site]
- // Keep the outstretched hand on the snowfield and the reflection at Wuqi.
- const lines=!assets.viewTalk[n]&&site===7?script.slice(1,3)
-  :!assets.viewTalk[n]&&site===11?[script[2],script[3]]:script.slice(0,2)
+ const lines=assets.viewTalk[n]
  const box=document.createElement('dialog')
  const soundTrack=player||new Audio()
  const scene=encounter={site,box,quick,soundTrack}
@@ -166,7 +163,7 @@ function offerLantern(box,lifted){
  const control=document.createElement('button')
  control.className='riverAction'
  control.textContent='长按举灯照路'
- control.setAttribute('aria-label','长按举灯，为后面的队伍照亮河面')
+ control.setAttribute('aria-label','长按举灯，为后面的同志照亮桥板')
  box.append(control)
  let timer,done=false
  function cancel(){if(!done){clearTimeout(timer);control.classList.remove('holding')}}
@@ -186,7 +183,7 @@ function offerLantern(box,lifted){
    const label=document.createElement('div')
    label.className='riverCue'
    label.setAttribute('role','status')
-   label.textContent='灯光照亮了河面'
+   label.textContent='看清脚下的桥板了'
    box.append(label)
    lifted()
   },720)

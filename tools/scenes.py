@@ -124,9 +124,6 @@ def g3():
   line([(a,b),(a+U(2,46),b)],mix('393037','f29951',U(0,.42)),2)
  for a in [1914,2051,2951,3490,660]:bare(a,1356,U(575,790),'191923')
  for a in [x-313,x+314]:lantern(a,1159,22)
- walker(2268,1441,231,'141820',False,-1,.25)
- walker(2710,1480,255,'1c1a24',False,1,.21)
- for a in [450,864,1260,1750,3200,3420]:walker(a,1391,196)
 def cliff(a,b,base,top,col):
  for u in range(a,b,26):
   y=top+U(-57,32)+57*sin(u/108)
@@ -145,8 +142,7 @@ def g5():
  for j in range(5600):
   u=U(0,W);v=U(1294,1743)
   line([(u,v),(u+U(3,90),v-2)],mix(p.I[int(v),int(u)],'faaf68',U(.06,.35)),2)
- for x,y,w,n in [(2560,1332,144,3),(2235,1456,454,7),(3110,1484,196,4)]:
-  for j in range(n):walker(x+w*(-.16+.064*j),y-w*.06,w*U(.13,.19),ink,False,-1,.17)
+ for x,y,w in [(2560,1332,144),(2235,1456,454),(3110,1484,196)]:
   boat(x,y,w,ink)
   line([(x-w*.31,y-w*.17),(x+w*.49,y+w*.06)],'201a1e',w*.012)
   line([(x-w*.41,y-w*.015),(x+w*.34,y+w*.004)],'bc7541',w*.012)
@@ -161,10 +157,6 @@ def g7():
   ridge(y,79,'415978','bcd1da',237,0,.64,True)
  haze(1119,217,'e3eef0',.82)
  a=ground(1330+45*np.cos(X/113),'b3cad7',13)
- for k in [-1,1]:
-  for j in range(12 if k>0 else 19):
-   x=C+k*(59+j*22)+U(-8,8)
-   walker(x,1317+j*(3 if k>0 else 8)+U(-13,8),U(63,80)+j*(3 if k>0 else 6),'263038',j==(2 if k>0 else 8),-k,U(.2,.91))
  for u in [1810,2030,2850,3310,741,4231]:pine(u,1510,325,'233c4b')
  ground(1514+68*np.cos(X/250),'849fae',44)
 def vertical(text,x,y,size,col):
@@ -188,9 +180,6 @@ def g9():
     rect(u-j*58,y-w*1.07,u-j*7,y-w*.47,'903127' if j<0 else 'c39b60')
     vertical('布庄' if j>0 else '茶' if n==4 else '杂货',u-j*32,y-w*1.07+6,39,'34211e' if j>0 else 'f3cd85')
  for u in [1220,1680,3138,3733,3960]:bare(u,1460,588,'322931')
- for j in range(17):
-  a=C+U(-176,174);y=U(1300,1411)
-  walker(a,y,70+(y-1300)*.65,ink,False,R.choice([-1,1]),U(.28,1))
  for a,b in [(2150,1496),(2730,1488),(3120,1540)]:
   beam(a-89,b-63,a+120,b-63,23)
   for t in [-62,88]:beam(a+t,b-62,a+t,b,11)
@@ -205,9 +194,6 @@ def g10():
  for i in range(60):
   x=R.randrange(W)
   if abs(x-C)>399:pine(x,a[x],U(68,374),'1a272a')
- for i in range(14):
-  x=2068+i*38;walker(x,a[x]+28,63+i*6,'212931',False,1,U(.38,.85))
- for x in [2510,2556,2626]:walker(x,1445+U(-9,7),202,'172329',False,-1,.55)
  for x in [1051,1750,2844,3801]:bare(x,a[x]+21,594,'20272c')
  haze(1354,189,'91a4ad',.36)
  rain(12800)
@@ -231,8 +217,6 @@ def g11():
  ground(1298+46*np.sin(X/233),'86543d',18)
  for x in [174,455,1199,1915,2971,3281,4282]:
   for k in range(3):loess(x+k*111,1364,109,'ad7252')
- for x in [2312,2364,2410,2500,2554,2628,2679]:
-  walker(x,1380+U(-15,20),160,ink,False,1 if x<2420 else -1,U(.1,.93))
  for x in [1822,2167,2849,3551,800]:
   bare(x,1480,U(445,710),'35222a')
  for x in [1520,2010,2772,3071,3799]:
@@ -263,14 +247,11 @@ def t0():
   beam(x,y+102,x,y-432,25)
   beam(x-116,y-391,x+111,y-391,13)
   lantern(x-80,y-265,47)
- for k in range(9):
-  walker(C+U(-68,78),1172+k*14,63+k*12,'1e1a20',False,1,.57)
  timber(2374,1354,272,206)
  for x in [2180,2540]:beam(x,1346,x,1530,22)
  for r,col in [(55,'1f1916'),(48,'af7b4d'),(43,'513720')]:oval(2320,1413,r,r*.51,col)
  oval(2320,1413,16,13,'27221f')
  for r,col in [(51,'161618'),(46,'eeb662'),(43,'423028'),(35,'271d1b'),(32,'82563d')]:oval(2320,1447,r,r*.71,col)
- for x in [570,1270,3300,3615,4207]:walker(x,1663,388,ink)
 def t1():
  bank(74,'100e16 4c2e33 b44625',1226,1304,'30212a',0)
  for u in [450,1088,1501,1860,2170,2510,2610,2820,3080,3300,4070]:
@@ -282,15 +263,6 @@ def t1():
  a=ground(1420,'2c2121',26,True)
  for x in [755,1547,1841,2825,3215,3905]:
   bare(x,a[x]+16,U(440,840),'18131a')
- for x in [100,514,970,1390,3285,3600,4176]:
-  for j in range(5):walker(x+66*j,a[x]+15,U(148,220),ink)
- # Litter in transit
- for x in [2028,2538]:walker(x,1510,318,'211c24',False,1,.77)
- poly([(2092,1342),(2162,1284),(2289,1298),(2442,1327),(2482,1350),(2456,1430),(2320,1450),(2100,1408)],'72614d')
- for j in range(46):
-  x=U(2165,2424);line([(x,1310),(x+U(-24,16),U(1370,1410))],mix('564139','a78762',U(.15,.76)),U(2,15))
- for y in [1332,1368]:beam(1988,y,2602,y-20,14,'8f5d43')
- walker(2793,1594,474,'19171a',False,-1,.9)
  haze(1430,127,'9b5132',.19)
 def basket(x,y,r):
  for i in range(26):
@@ -316,7 +288,6 @@ def t2():
  basket(2240,1421,141);basket(2040,1470,91)
  beam(1919,1554,2406,1101,12,'936038')
  for x in [914,3339,3461,4112]:basket(x,1502,125)
- for x in [2457,2513,3088]:walker(x,1351,152)
 def t3():
  street(88,'111221 22283f 54464b')
  # Covered gallery seen from the street corner
@@ -329,12 +300,10 @@ def t3():
  for x in range(2040,3141,22):beam(x,1059,x,1160,9)
  for y in [1051,1148,1171]:beam(2030,y,3140,y,17)
  for x in [1686,1960,3315,923]:bare(x,1460,762,'11151e')
- for i in range(4):walker(1730+i*60,1336,107)
  # Street-side writing practice, no document facsimile.
  beam(1891,921,1891,1583,31)
  rect(1829,1022,1954,1276,'946d47')
  vertical('遵义',1894,1047,94,'36231e')
- walker(2168,1532,348,'141723',False,-1,.16)
 def t4():
  # Low on the boat: gunwales framing the river.
  start(104,'1f2331 845140 ce855c',1880,1012,35)
@@ -362,7 +331,6 @@ def t5():
  river(1240,2460,'392731')
  for i in range(3):boat(2253+156*i,1294+57*i,186,'201923')
  poly([(1890,1180),(2151,1190),(2226,1220),(2490,1241),(2680,1255),(1870,1264)],'574138')
- for i in range(18):walker(2130+i*21,1247,U(37,61),'30232a')
  # The irregular mouth of the shelter
  delta=np.abs(X-C)
  r=904+np.maximum(0,delta-106)*.54+fb(W,1,85)[0]*17
@@ -400,7 +368,6 @@ def t6():
  for k in [-1,1]:
   for m in [0,.56,.96]:line([xy(t,k,m) for t in np.linspace(0,1,81)],'272329',7)
   for t in np.linspace(0,1,22):line([xy(t,k),xy(t,k,1)],'292428',5)
- for j in range(6):walker(*xy(.04+j*.06,-.22),64+18*j,ink)
  for x in [1637,2120,3420,3720]:beam(x,1034,x,1598,17)
  line([(1637,1080),(2120,1129)],'261d1a',5)
  for j,col in enumerate(['bcab8e','7f7267','d6c7ab']):
@@ -410,7 +377,7 @@ def t6():
    line([(x+k,y+k*.1),(x+k-20,y+184+l*6)],mix(col,'514740',.25+l*.1),2)
  haze(1227,96,'d0d6c9',.23)
 def t7():
- # A snow cornice, footprints and a figure waiting at the saddle
+ # Snow cornice and a trail of footprints to the saddle
  start(78,'101e32 265174 b0d3d6',1293,660,48)
  for j in range(3):ridge(931+j*132-187*np.cos(X/157+j*.35),97,'1f3753','a8c7de',246,0,.67,True)
  haze(1200,182,'e4e3df',.6)
@@ -424,8 +391,6 @@ def t7():
    u=x+k*44*t;v=y+k*11*t
    oval(u,v,6+29*t,4+16*t,'d7e7ef',-13)
    oval(u,v-5,5+28*t,3+11*t,'425865',-13)
- walker(2185,1171,148,'28323b',False,-1,.25)
- for j in range(2):walker(2232+46*j,1206,97,'213339')
  for j in [1012,1740,2829,3603]:
   for n in range(30):
    u=j+U(-85,83);v=a[int(u)]+U(28,312);s=U(47,122)
@@ -455,9 +420,6 @@ def t8():
   oval(x,y,137,14,'232323')
   reeds(x,y,67,'282024',12)
  a=ground(1473+70*np.sin(X/188),'201d1d',21,True)
- for i in range(18):
-  x=2510+i*19
-  walker(x,1257+i*5,U(46,84),'1a1e23',False,-1,.42)
  for x in [121,1065,1637,3055,3484,4000]:
   tent(x,a[x],196)
   bonfire(x+158,a[x]+71,85)
@@ -475,7 +437,6 @@ def t9():
   rect(x,756,x+73,946+sin(x*.004)*14,'925135' if j%2 else '783925')
   line([(x,871),(x,937)],'c47a51',2)
  for x in [177,911,1530,2065,2662,3215,3911,4377]:beam(x,736,x,1736,43)
- for x in [1611,1900,2716,2800,3546]:walker(x,1403,170,ink,False,-1,.4)
  # Stylised print blocks rather than an invented historic front page.
  beam(1910,985,2831,985,6)
  for j in range(4):
@@ -497,7 +458,7 @@ def t9():
    rect(x,y-j*4,x+161,y+5-j*4,mix('7d5234','d5c195',U(.31,1)))
  basket(3072,1467,141)
 def t10():
- # At eye level in rain with two companions turned back.
+ # At eye level in rain. The companions are a separate foreground layer.
  start(99,'111c24 42515a 909697',1392,983,19)
  ridges(1024,4,94,'384554','1c2a32','a1a5aa',49,91*np.sin(X*.006),23)
  ground(1411+64*np.sin(X*.006),'353739',27,True)
@@ -505,10 +466,6 @@ def t10():
   if abs(x-C)>475:pine(x,1440,U(216,590),'1a2730')
  haze(1222,250,'a4b5b7',.88)
  for x in [1418,1905,2024,2906,3611]:bare(x,1456,658,'1a272f')
- for x in [1723,2110,2180,2203,2247,2735]:
-  walker(x,1409,U(132,252),'232b30',False,-1,.49)
- walker(2537,1484,486,'1c2632',False,-1,.28)
- walker(2371,1470,376,'1b2531',False,1,.47)
  for x in range(320,4600,138):
   if abs(x-C)>335:reeds(x,1551,204,'222726')
  haze(1434,181,'8999af',.27)
@@ -519,8 +476,6 @@ def t11():
  for i in range(4):ridge(1142+i*61+64*np.sin(X/102+i),19,'814128','ffc172',141)
  for x in range(2126,2786,133):loess(x,1347,115,'a25e39')
  ground(1402,'573125')
- walker(2474,1392,182,'37252a',False,-1,.4)
- walker(2384,1390,204,'30232b',False,1,.28)
  outside=p.I.copy()
  p.I[:]=c('412823')
  for j in range(5300):

@@ -143,16 +143,16 @@ const turningPoints=[
  ['最后几步为什么最难？','高山空气稀薄，寒风和负重又加快体力消耗。风雪一来，连前人的脚印也很快消失。','缺氧｜严寒｜体力消耗'],
  ['满眼都是草，哪里能落脚？','草皮下面可能就是泥潭。更难的是，入夜后很难找到能让队伍休息的干地。','探路｜避开泥潭｜找干地'],
  ['一张报纸能指路吗？','报纸带来了陕北根据地的消息。结合其他信息，党中央随后在榜罗镇会议上确定了落脚点。','哈达铺｜榜罗镇｜陕北'],
- ['雁群南飞，队伍往哪走？','翻越六盘山，队伍继续向陕北前进。再读“望断南飞雁”，试着想象山顶的视野。','南飞雁｜北上人'],
+ ['谁帮昌奉翻过六盘山？','昌奉倒在山路上，曾先基去找卫生员钟福昌。等昌奉醒来，身上已经披着一件皮大衣。','发现掉队｜找卫生员｜继续北上'],
  ['长征在哪一年结束？','1935 年中央红军抵达吴起镇。1936 年红军三大主力会师，标志着红军长征胜利结束。','1935 吴起镇｜1936 三大主力会师']
 ]
-function historyPage(v,source,poem){
+function historyPage(v,source){
  const i=v.site,[title,text,steps]=turningPoints[i]
  modal(chapters[i].place+'　·　'+chapters[i].date,title,`
  <div class="factChain">${steps.split('｜').map((x,k)=>`<span style="--k:${k}">${x}</span>`).join('')}</div>
  <p class="teach">${text}</p>
+ ${riverReview(i)}
  <details><summary>近看 · ${v.item}</summary><p>${v.story}</p><p>${v.detail}</p></details>
- ${poem?.length?`<details><summary>沿途诗词</summary>${poem.map(p=>'<h3>'+p.poem+'</h3><p>'+p.lines.join('<br>')+'</p>').join('')}<small>${poemSource}</small></details>`:''}
  <details><summary>史料与影像</summary><p>${source}　${references([['陈昌奉《跟随毛主席长征》',mainSource]])}</p>${filmLink(i)}</details>
  <div class="row"><button class="minor" onclick="${i===4?'openRiver()':'tourMap()'}">${i===4?'看四渡推演':'查看路线'}</button>${mainBtn('继续环视','dlg.close()')}</div>`,true)
  dlg.classList.add('historyPage')
@@ -160,7 +160,7 @@ function historyPage(v,source,poem){
 
 const roadLines=[
  '越过三道封锁线，前面就是湘江。','越过老山界，队伍又走到了岔路口。','从湘西转向贵州，一条新路在乌江对岸展开。',
- '走出遵义，前方是赤水河谷。','渡过赤水还不够。金沙江上的船，在哪里？','江水越来越急，大家沿河奔向同一座桥。',
+ '走出遵义，前方是赤水河谷。','渡过赤水还不够。金沙江上的船，在哪里？','过了金沙江，再往北是大渡河。安顺场的船，能让大伙儿及时过河吗？',
  '河谷渐远，山路越走越高。','翻过雪山，脚下又换成了水和草。','穿过草地，越过腊子口，终于又见到了街市。',
  '有了陕北的消息，山那边就有了方向。','又是十月。离开于都，已经一年了。'
 ]
@@ -210,7 +210,7 @@ const todayPrompts=[
 const notebookLines=[
  '脚下的桥板，还带着门环。','点过名字，江面上只听见水声。','向贵州走，前面的路变了。',
  '小楼的灯亮了一夜。','草鞋快磨穿了，队伍又渡过赤水。','船刚靠岸，又得划回去。','桥上的人走过，铁索还在晃。',
- '伸出手的时候，风雪还没停。','一只搪瓷缸，几个人分。','一张旧报纸，带来了远方的消息。','醒来时，身上多了一件大衣。','放下两床毯子，又想起于都的门。'
+ '伸出手的时候，风雪还没停。','分炒面时，给队尾的两个人留出了两份。','一张旧报纸，带来了远方的消息。','醒来时，身上多了一件大衣。','大伙儿听说有人来接，拥到山梁上往前看。'
 ]
 const seenSites=new Set(),chapterNotes={}
 try{
@@ -247,7 +247,7 @@ function rememberJourney(){
  tourStop()
  encounter?.stop(false)
  autoGuide=false
- modal('回望来路','那年，他十九岁。',`
+ modal('回望来路','从于都到陕北',`
  <div id="retrace">${atlas(1,true)}
  <section><div class="memoryImage"></div>
  <small id="whereThen"></small><p id="whoThen"></p>
@@ -286,7 +286,7 @@ function rememberJourney(){
  drawMemory(started)
 }
 function afterJourney(){
- modal('回望来路　·　吴起镇','那年，他十九岁。',`
+ modal('回望来路　·　吴起镇','从于都到陕北',`
  <div class="arrival"><span><b>1935 年 10 月</b>中央红军抵达陕北吴起镇</span>
  <span><b>1936 年 10 月</b>红军三大主力会师，长征胜利结束</span></div>
  <div class="keepsake"><p>从于都到陕北，你最想记住谁？</p>

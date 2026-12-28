@@ -351,7 +351,7 @@ function tea(m){
 }
 function letter(m){
  const g=m.g,scenes=[0,6,7,11].map(i=>{let im=new Image();im.src=assets.preview[i];return im})
- const lines=['记得那扇搭桥的门，回想起送行的乡亲。','翻山时有人替我接过背包，冷风里我也有了依靠。','走过雪山草地，终于在陕北看见了灯火。']
+ const lines=['乡亲们，去年你们帮着架桥，我们连夜过了河。','翻山时有人替我接过背包，冷风里我也有了依靠。','走过雪山草地，终于在陕北看见了灯火。']
  let bg=-1,text=-1,stamp=false
  padControls('<button class="paperkey">换风景</button><button class="paperkey">换一句</button><button class="playkey">盖印</button>')
  const buttons=$('pad').children

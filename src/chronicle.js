@@ -1,23 +1,22 @@
-// Dates in the captions refer to the march. Verse dates belong to the work as a whole.
 const xiangSources=[
  ['中央党校 · 党史上的今天','https://www.ccps.gov.cn/dssdjt/202403/t20240328_161759.shtml'],
- ['中国军网 · 湘江战役','https://www.81.cn/yljnt_208627/lsda_208656/16454315.html'],
+ ['中国军网 · 湘江战役','https://www.81.cn/yljnt_208627/lsda_208656/16478649.html'],
  ['新华社 · 陈树湘','https://www.xinhuanet.com/politics/2017-07/09/c_1121289268.htm']
 ]
 const references=(sources=xiangSources)=>sources.map(([title,url])=>'<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+title+' ↗</a>').join('　')
 const poemSource='毛泽东《毛泽东诗词集》，中央文献出版社，1996年。'
 const contextNotes=[
- ['群众支前','渡河要木料。百姓卸下自家的门板、床板，木匠和船工也赶到江边。过桥的人越多，脚下的门板就越不能松。'],
+ ['群众支前','渡河要木料。百姓卸下自家的门板、床板，木匠和船工也赶到江边。木船并排系稳，铺上板材，队伍才能成批过河。'],
  ['生死攸关的五昼夜','从11月27日至12月1日，红军抢渡湘江。过了江的人，靠的是许多没能过江的人。'],
  ['实事求是','湘江战役后，原定去湘西会合的方向已有重兵堵截。通道会议讨论转兵，去向变了，沿路接应的人怎么办？'],
- ['独立自主','从湘江的惨痛教训到遵义的争论，党要靠自己总结经验、纠正错误。对在楼外传话的警卫员来说，第一步就是把不同的声音听准确。'],
- ['运动战','从土城到太平渡、二郎滩，再经茅台又回到太平渡一带。只标一个终点，能看出红军怎样一步步争取主动吗？'],
+ ['交接哨位','遵义会议期间，陈昌奉是毛泽东身边的警卫员。楼上讨论军事和组织问题，楼下值勤的同志要把每班的任务交代清楚。'],
+ ['路线复盘','从土城到太平渡、二郎滩，再经茅台又回到太平渡一带。同一处渡口，红军曾在不同时间通过。'],
  ['分工与责任','主力渡过金沙江需要时间。陈昌奉已经过江，另一岸还有人等待。他记得那间临时办公的石洞连桌子都没有。'],
  ['群众纪律','夺桥部队为后续队伍打开了通路。走过桥，部队要向百姓借宿。群众借出的是自家过日子要用的东西。'],
  ['团结互助','夹金山上又冷又缺氧。一个人的体力有极限，前后的人能不能彼此照应，关系到整支队伍能走多远。'],
  ['共同担险','毛儿盖会议进一步明确北上方针。穿越沼泽和草甸，难找干地，也难补粮。分一缸炒面时，谁最容易被忘记？'],
  ['调查与判断','北去哪里落脚？在哈达铺，报纸为红军了解陕北提供了线索。读错地名，传出去的可能就是另一条消息。'],
- ['战友之情','“不到长城非好汉”，可陈昌奉在回忆中写到，自己就在六盘山上昏倒了。一个人走不动的时候，谁带他继续往前？'],
+ ['战友之情','陈昌奉在回忆中写到，自己在六盘山上昏倒了。一个人走不动的时候，谁带他继续往前？'],
  ['胜利与记忆','到达吴起镇的是中央红军。此时别的红军部队还在长征路上。今天写家书，怎样讲清这一年，怎样记下没有走到这里的人？']
 ]
 const campaign={
@@ -26,63 +25,69 @@ const campaign={
  text:'前三道封锁线已经突破。第四道，就在湘江。先头部队已经渡江，后续纵队带着沉重的辎重，还在赶往渡口。谁来为他们争取时间？',next:'走近阻击战场'},
  {time:'1934.11.28 — 12.01　桂北',title:'渡口还能走多久？',voice:19,scene:'east',fx:2,
  text:'12月1日，战斗到了最激烈的一天。硝烟遮住江面，鲜血染红湘江。两岸的阻击部队仍在为主力抢渡争取时间。',quote:'“一日战斗，关系我野战军全部”',credit:'12月1日紧急电报节录 · 据《中国国防报》',
- tabs:[['光华铺','兴安境内，阵地数次易手。红五师第十团团长沈述清牺牲，接任的杜中美也牺牲了。通往界首渡口的路仍在红军手中。'],['新圩','灌阳境内，11月28日凌晨，红五师遭到桂军猛烈进攻。主力在江边多等一天，阻击部队就要多坚持一天。'],['脚山铺','全州以南，红一军团第一师、第二师反复争夺阵地。有的连队只剩十几人，还在为渡江的队伍坚持。']],next:'直接看点名'},
+ tabs:[['光华铺','兴安境内，阵地数次易手。红三军团第四师第十团团长沈述清牺牲，接任的杜中美也牺牲了。通往界首渡口的路仍在红军手中。'],['新圩','灌阳境内，11月28日，红三军团第五师遭到桂军猛烈进攻。主力在江边多等一天，阻击部队就要多坚持一天。'],['脚山铺','全州以南，红一军团第一师、第二师反复争夺阵地。有的连队只剩十几人，还在为渡江的队伍坚持。']],next:'直接看点名'},
  {time:'1934.12.01　湘江西岸',title:'又点了一遍名。',voice:20,scene:'litter',quiet:true,
- text:'我听见有人在点名。念到一个名字，等了很久。又念了一遍。江那边，还是没有人回答。',next:'回望东岸'},
+ text:'过江以后，队伍里开始点名。点到一个名字，没人答应。又叫了一遍，大家都往队尾看。',next:'回望东岸'},
  {time:'战后追记　红五军团第三十四师',title:'没能过江的人',voice:33,scene:'east',quiet:true,
  text:'红三十四师担负殿后任务。主力过了江，他们却被阻在东岸，突围中几近全军覆没。师长陈树湘负伤被俘，后来在押送途中牺牲。',names:['沈述清','杜中美','陈树湘'],credit:'谨以这些名字，纪念牺牲的红军将士',next:'翻开人数记录'},
  {time:'从于都到湘江　中央红军人数对照',title:'渡江后，还剩多少人？',voice:21,scene:'litter',quiet:true,folio:'lamps',
- text:'于都出发约8.6万人，湘江战役后只剩3万余人。',next:'战后追问'},
+ text:'从出发时的8.6万余人到湘江战役后的3万余人，减员包括沿途作战伤亡、伤病掉队等。两数之差不能当作湘江一战的牺牲人数。',next:'战后追问'},
  {time:'湘江之后　从牺牲到反思',title:'还按原计划走吗？',voice:32,scene:'dawn',
  text:'拼死掩护，才冲破第四道封锁线。红军内部开始反思此前机械照搬经验、脱离实际的错误。原定北上湘西的路上又有重兵堵截。',question:'中央红军随后选择了哪个方向？',
  answer:1,choices:[['继续北上湘西，争取会合','与红二、红六军团会合是原来的设想。可湘江一战后，队伍已大幅减员，原路又有重兵堵截。原有目标有意义，走法却需要重新判断。'],['转向贵州，再定去向','这与后来通道转兵的方向相合。改变原有计划，需要承认判断失误，也要把队伍的实际状况和前方形势放在一起看。']],
  outcome:'红军先翻越老山界。12月12日，通道会议讨论行军方向。12月18日，黎平会议正式决定改变战略方针。对失败原因的反思，延续到了遵义。'}
  ]},
  2:{name:'翻越老山界',steps:[
- {time:'1934年12月　翻越老山界',scene:'torches',title:'山有多高？',voice:22,folio:'trail',poem:'十六字令三首 · 其一',year:'1934—1935',
- lines:['山，快马加鞭未下鞍。','惊回首，离天三尺三。'],
- text:'陆定一写道，火把一路排到了天上。',question:'民谣说“马过要下鞍”，词里为何偏说“未下鞍”？',
- tabs:[['未','一个“未”字，写出和险山较劲的勇气。'],['惊','回头一望，才惊觉自己已登上这么高的山。']] }
+ {time:'1934年12月　广西 · 老山界',scene:'torches',title:'担架过不去，怎么办？',voice:22,folio:'trail',
+ text:'陆定一记下了老山界的夜路。山崖边架着几根圆木，伤病员得下担架。队伍在这里慢了下来。',
+ tabs:[['过栈道','战士们把伤病员背在身上，或是扶着他们，一步步挪过湿滑的圆木。'],['等后队','前面的人到了山腰，后面的人还在山脚。顺着火把看下去，哪一段最需要有人回身接应？']]}
  ]},
- 3:{name:'小楼里的转折',steps:[
- {time:'1935.01.15 — 17　贵州 · 遵义',scene:'meeting',title:'谁来撑住这片天？',voice:23,poem:'十六字令三首 · 其三',year:'1934—1935',
- lines:['山，刺破青天锷未残。','天欲堕，赖以柱其间。'],
- text:'遵义会议总结了第五次反“围剿”和长征初期的经验教训，集中解决军事和组织问题。',question:'“柱”让你想起了谁？',
- tabs:[['读“柱”','“柱”是支撑，山像挺身而出的人。'],['看转折','危急时刻，承认错误也需要勇气。']]}
+ 3:{name:'遵义会议',steps:[
+ {time:'1935.01.15 — 17　贵州 · 遵义',scene:'meeting',title:'小楼里讨论了什么？',voice:23,
+ text:'湘江战役后，红军转兵贵州。到了遵义，中共中央政治局召开扩大会议，追问第五次反“围剿”和长征初期失利的原因。',
+ tabs:[['总结教训','第五次反“围剿”中，红军同兵力、装备占优势的敌军硬拼阵地，失去了运动战的长处。湘江一战的损失，进一步促使大家反思军事指挥上的错误。'],['调整领导','会议增选毛泽东为中央政治局常委，开始确立以毛泽东同志为主要代表的马克思主义正确路线在党中央的领导地位。']]}
  ]},
  4:{name:'再越娄山关',steps:[
  {time:'1935年2月　川黔滇交界',scene:4,title:'要不要走回头路？',voice:24,
  text:'遵义会议后，红军原想在泸州、宜宾之间北渡长江。土城一战受挫，一渡赤水，到了云南扎西一带。追兵又逼近了，黔北的守军却少了。',question:'一渡赤水后，红军实际上怎样调整了行军方向？',
  answer:1,choices:[['按原定方向，继续争取北渡','北渡原本是为了摆脱围追堵截。可形势变了，继续按原线路行动，会让队伍受到新的牵制。'],['采用运动战，回师黔北','红军作出了这样的选择。回到曾经走过的地方，看似绕远，却与当时的形势变化相适应。']],
  outcome:'2月，中央红军二渡赤水，重返贵州北部。眼前又是娄山关。',next:'回到娄山关'},
- {time:'1935年2月下旬　黔北 · 娄山关',scene:'dawn',title:'霜晨月',voice:25,folio:'pass',poem:'忆秦娥·娄山关 · 上阕',year:'1935年2月',
- lines:['西风烈，长空雁叫霜晨月。','霜晨月，马蹄声碎，喇叭声咽。'],hoof:true,
- text:'2月25日至26日，红军激战娄山关。你先听见了什么？',tabs:[['碎','马蹄声又密又急。'],['咽','读作 yè。号声低沉，时断时续。']],next:'越过雄关'},
- {time:'1935年2月下旬　娄山关至遵义',scene:'passage',title:'从头越',voice:26,poem:'忆秦娥·娄山关 · 下阕',year:'1935年2月',
- lines:['雄关漫道真如铁，而今迈步从头越。','从头越，苍山如海，残阳如血。'],
- text:'红军再占遵义，邓萍却牺牲了。再读“残阳如血”，你读出了什么？',tabs:[['漫道','“漫道”意为“莫说”，语气坚定。'],['从头越','再越雄关，也有从挫折中重新起步的意味。']],next:'再看四次渡河'},
- {time:'1935年1月至3月　四渡赤水',scene:4,title:'山怎么会奔腾？',voice:27,route:true,poem:'十六字令三首 · 其二',year:'1934—1935',
- lines:['山，倒海翻江卷巨澜。','奔腾急，万马战犹酣。'],
- text:'西渡、东渡，再西渡、再东渡。红军在穿插中逐渐掌握主动。',tabs:[['卷','行军途中，群山像巨浪翻卷。'],['酣','“酣”写激战正盛。']]}
+ {time:'1935年2月下旬　黔北 · 娄山关',scene:'dawn',title:'通往遵义的山口',voice:25,folio:'pass',hoof:true,
+ text:'从桐梓南下，娄山关挡在前面。沿着图中的日期，看红军怎样夺下关口，又怎样守住它。',next:'跟到遵义城下'},
+ {time:'1935.02.27 — 28　贵州 · 遵义',scene:'passage',title:'再占遵义',voice:26,
+ text:'2月27日，红三军团参谋长邓萍在遵义前线牺牲，年仅二十七岁。次日，红军再次占领遵义。',
+ tabs:[['回看山口','25日至26日，红军同黔军反复争夺娄山关。守住关口，后续部队才能继续南下。','pass'],['追记战友','2月27日，红军已逼近遵义城。邓萍在前沿阵地观察敌情时中弹牺牲。','passage']],next:'看四次渡河'},
+ {time:'1935年1月至3月　四渡赤水',scene:4,title:'为什么又过这条河？',voice:27,route:true,
+ text:'依次点选四次渡河，留意追兵向哪一岸集中。红军怎样利用对方调动兵力的时间，给自己争取行动的余地？'}
  ]},
- 9:{name:'回望万水千山',steps:[
- {time:'1935年秋　从哈达铺到通渭',scene:'post',title:'真的“只等闲”吗？',voice:28,poem:'七律·长征',year:'1935年10月',
- lines:['红军不怕远征难，万水千山只等闲。','五岭逶迤腾细浪，乌蒙磅礴走泥丸。'],
- text:'五岭、乌蒙那么高，诗里为何把山越写越小？',
- tabs:[['细浪','绵延的五岭，像水面的小浪。'],['泥丸','巍峨的乌蒙山，成了脚下滚动的泥丸。']],next:'重看两条江'},
- {time:'行军回望　金沙江与大渡河',scene:5,title:'一暖，一寒',voice:29,poem:'七律·长征',year:'1935年10月',
- lines:['金沙水拍云崖暖，大渡桥横铁索寒。','更喜岷山千里雪，三军过后尽开颜。'],
- text:'点“暖”和“寒”，回看两处渡口。',
- tabs:[['暖','巧渡金沙江，脱险的喜悦化作一个“暖”字。',5],['寒','铁索横江，一个“寒”字让人想起夺桥的惊险。',6]]}
+ 9:{name:'哈达铺的报纸',steps:[
+ {time:'1935年9月　甘肃 · 哈达铺',scene:'post',title:'旧报纸带来什么消息？',voice:28,
+ text:'翻过腊子口，队伍来到哈达铺。报纸上有关陕北红军和根据地的消息，为寻找落脚点提供了线索。',
+ tabs:[['核实消息','一张报纸印出来，再送到街上，要隔多少天？先看日期、核准地名，才能判断消息说的是何时何地。'],['联系处境','长途行军消耗很大。哪里有根据地，哪里有可以相互支援的队伍，关系到下一步往哪里走。']],next:'沿路到榜罗镇'},
+ {time:'1935年9月下旬　甘肃 · 榜罗镇',scene:9,title:'在哪里定下落脚点？',voice:29,
+ text:'在哈达铺读到陕北的消息后，队伍继续北上。到了榜罗镇，党中央召开会议，确定把长征的落脚点放在陕北。',
+ tabs:[['哈达铺','红军从报纸等渠道进一步了解陕北的情况。在这里，北上红军改编为陕甘支队。','post'],['榜罗镇','党中央在榜罗镇召开会议，正式确定把长征的落脚点放在陕北。下一段路，队伍要翻越六盘山。']]}
  ]},
- 10:{name:'六盘山上',steps:[
- {time:'1935.10.07　宁夏 · 六盘山',scene:10,title:'回头，向南望',voice:30,folio:'sky',poem:'清平乐·六盘山 · 上阕',year:'1935年10月',
- lines:['天高云淡，望断南飞雁。','不到长城非好汉，屈指行程二万。'],
- text:'长途行军后，陈昌奉体力不支，在风雨中受寒昏倒，词中却写“天高云淡”。两种记述矛盾吗？',tabs:[['望断','目送雁阵直到看不见。南方有谁让你牵挂？'],['二万','“二万”回望来路，“长城”寄托北上抗日的志向。']],next:'向北看'},
- {time:'1935年10月　陕北在望',scene:'geese',title:'为什么以问句收尾？',voice:31,poem:'清平乐·六盘山 · 下阕',year:'1935年10月',
- lines:['六盘山上高峰，红旗漫卷西风。','今日长缨在手，何时缚住苍龙？'],
- text:'陕北在望，词人为何还问“何时”？',tabs:[['今日','从湘江到赤水，红军逐渐争取到主动。'],['何时','抵达陕北后，北上抗日的任务仍在前方。'],['两年后','1937年9月，八路军第一一五师取得平型关大捷。']]}
+ 10:{name:'翻越六盘山',steps:[
+ {time:'1935.10.07　宁夏 · 六盘山',scene:10,title:'昌奉倒在了山路上',voice:30,folio:'sky',
+ text:'毛泽东扶起陈昌奉，让曾先基去找卫生员。拖动分界线，看看陈昌奉后来怎样走下了六盘山。',next:'翻过山口'},
+ {time:'1935年10月　陕北在望',scene:'geese',title:'山那边还有多远？',voice:31,
+ text:'翻过六盘山，陕甘支队继续北上。回想从于都出发的那个夜晚，队伍是怎样一步步走到这里的？',
+ tabs:[['回望于都','乡亲们借出门板、床板和木船。木匠和船工连夜架桥，红军主力得以渡过于都河。',0],['再看山路','战友停下脚步，找来卫生员，递来热水。对昌奉来说，能不能走完这几步，关系到能不能跟上队伍。',10],['前往吴起镇','1935年10月19日，中央红军到达陕北吴起镇。此时，其他红军部队仍在长征途中。',11]]}
  ]}
+}
+
+function studyNotes(i){
+ const notes=state.study?.[i]
+ if(!notes||!campaign[i])return []
+ return campaign[i].steps.flatMap((f,n)=>{
+  // Legacy numeric tab indices referred to different content. Keep historical answers only.
+  const topic=notes.topics?.[n]??(i===1?notes[n]:undefined)
+  const item=f.choices?f.choices[notes[n]]:f.tabs?.[topic]
+  const lines=[]
+  if(item)lines.push((f.choices?(f.answer===notes[n]?'与史实相符 · ':'与史实不符 · '):'沿途思考 · ')+item[0]+'　'+item[1]+(f.outcome?'　'+f.outcome:''))
+  return lines
+ })
 }
 
 // Each step has a local reading. A standalone visit holds its annotations in memory only.
@@ -92,8 +97,47 @@ document.body.appendChild(stageFilm)
 const lessons=Object.keys(campaign).map(Number)
 let lesson=null,fxTimer,fxBus
 const frameArt=id=>assets.preview[id]||assets.thumbs[id]||assets[id]
+// Optional excerpts are confined to the gallery and the journal.
+const excerpts={
+ 4:['忆秦娥·娄山关','雄关漫道真如铁，而今迈步从头越。'],
+ 10:['清平乐·六盘山','天高云淡，望断南飞雁。']
+}
+function extraReading(i){
+ if(!excerpts[i])return ''
+ const [title,line]=excerpts[i]
+ return '<details class="extraReading"><summary>延伸阅读 · 《'+title+'》</summary><p>'+line+'</p><small>节选自'+poemSource+'</small></details>'
+}
+const riverHistory={
+ 5:['巧渡金沙江，“巧”在哪里？',[
+  ['4月　调动滇军','四渡赤水后，中央红军主力南渡乌江，进逼贵阳。滇军奉命增援，云南境内兵力减少。红军随即西进云南，威逼昆明，转而向北抢渡金沙江。'],
+  ['5月3日至9日　皎平渡','先遣部队控制两岸渡口。船工轮班摆渡，部队分批上船。主力渡江进入四川会理地区，摆脱了数十万敌军的围追堵截。'],
+  ['5月12日　会理会议','连续迂回行军，有人对指挥提出了疑问。中共中央政治局在会理召开扩大会议，总结遵义会议以来的作战经验，统一认识，明确继续北上的行动方针。']
+ ],[['中国军网 · 巧渡金沙江','https://www.81.cn/wh_208594/10016869.html'],['共产党员网 · 会理会议','https://www.12371.cn/2021/05/10/ARTI1620627600579703.shtml']]],
+ 6:['拿下安顺场，为什么还要夺桥？',[
+  ['5月22日　彝海结盟','红军先遣队尊重当地风俗，向沿途群众说明来意。刘伯承和彝族首领小叶丹按当地习俗结盟。在彝族群众引路、护送下，红军顺利通过彝族聚居区。'],
+  ['5月24日至25日　强渡大渡河','24日晚，红一团夺取安顺场南岸渡口。次日，17名勇士在船工帮助下，冒着对岸的火力乘船强渡，夺下北岸阵地。'],
+  ['5月26日至29日　飞夺泸定桥','水流湍急，船只有限，身后还有追兵。红军分两路沿两岸向上游急进。29日，红四团22名突击队员攀着铁索冲向对岸，后面的战士跟进铺板，为大部队开辟通路。']
+ ],[['彝海结盟','https://www.12371.cn/2021/04/16/VIDE1618529701955641.shtml'],['强渡大渡河','https://www.81.cn/tp_207717/16463016.html'],['飞夺泸定桥','https://www.12371.cn/2021/05/24/VIDE1621818302445676.shtml']]]
+}
+function riverReview(i){
+ if(!riverHistory[i])return ''
+ const [title,events,sources]=riverHistory[i]
+ return `<details class="marchTimeline riverReview"><summary>${title}</summary><ol>${events.map(([date,text])=>`<li><b>${date}</b>${text}</li>`).join('')}</ol><small>${references(sources)}</small></details>`
+}
+function marchTimeline(){
+ return `<details class="marchTimeline"><summary>1934—1936　各路红军的长征</summary>
+ <ol>
+ <li><b>1934年7月　北上抗日先遣队</b>日本侵华加剧，民族危机日益深重。红七军团改编为北上抗日先遣队，向闽浙皖赣边区进发。</li>
+ <li><b>1934年10月　中央红军出发</b>受“左”倾教条主义错误影响，中央苏区第五次反“围剿”失败。中共中央和中革军委率中央红军主力被迫实行战略转移。游戏的十二站从于都河畔开始。</li>
+ <li><b>1934年11月　红二十五军从河南出发</b>红二十五军从罗山出发，转战鄂豫陕，创建了新的根据地。1935年9月，他们先期到达陕北，与红二十六军、红二十七军会合，合编为红十五军团。</li>
+ <li><b>1935年3月至6月　两支队伍在懋功相遇</b>红四方面军强渡嘉陵江后向西转移。中央红军渡过金沙江和大渡河，翻越夹金山。6月，两军在四川懋功地区会师，两河口会议确定北上方针。</li>
+ <li><b>1935年9月至10月　落脚陕北</b>中共中央率红一方面军主力先行北上。俄界会议后，部队突破腊子口，在哈达铺改编为陕甘支队。随后，党中央在榜罗镇确定落脚陕北。10月19日，陕甘支队抵达吴起镇。</li>
+ <li><b>1935年11月至1936年7月　从桑植到甘孜</b>红二、红六军团从湖南桑植等地出发，在四川甘孜与红四方面军会师。此后，红二、红六军团和红三十二军组成红二方面军，同红四方面军一起北上。</li>
+ <li><b>1936年10月　会宁与将台堡</b>红一、红四方面军先在甘肃会宁会师。随后，红一、红二方面军在将台堡（今属宁夏西吉）会师。至此，红军三大主力胜利会师，长征胜利结束。</li>
+ </ol><small>${references([['共产党员网 · 多视角下看长征','https://www.12371.cn/2021/10/19/ARTI1634643519286309.shtml'],['中国共产党一百年大事记','https://www.12371.cn/2021/06/28/ARTI1624828749818652.shtml']])}</small></details>`
+}
 function selection(){
- modal('选章研读　·　独立体验','诗词里的长征',`<div class="study-grid">${lessons.map((i,n)=>`<button style="--view:url(${frameArt(['1','dawn',3,'pass',5,10][n])})" onclick="chapterFilm(${i},true)"><b>${campaign[i].name}</b><small>${['五昼夜 · 灯火对照','十六字令 · 循光登山','十六字令 · 其三','忆秦娥 · 战役五日','七律 · 长征','清平乐 · 风雨对读'][n]}</small></button>`).join('')}</div><p class="footnote">沿行军路线配读。战役推演和诗词赏析不计分，不改主线存档。<br>${poemSource}</p>`,true)
+ modal('数字展厅　·　独立体验','长征纪事',`${marchTimeline()}<div class="study-grid">${lessons.map((i,n)=>`<button style="--view:url(${frameArt([1,'torches','meeting','passage','post',10][n])})" onclick="chapterFilm(${i},true)"><b>${campaign[i].name}</b><small>${['阻击与渡江','山路上的互助','总结教训，纠正错误','回师黔北','从消息到决策','掉队的战友'][n]}</small></button>`).join('')}</div><p class="footnote">选章体验不计分，不改变行军进度。</p>${Object.keys(excerpts).map(extraReading).join('')}`,true)
 }
 function chapterFilm(i,practice=false,step=0,reel=false){
  lesson?.unmount?.()
@@ -120,7 +164,10 @@ function stepSound(toggle=false){
  stopSceneSound()
  $('readStep').innerHTML=icon(muted?'muted':'audio')+(muted?'开启声音':'静音')
  const f=campaign[lesson.i].steps[lesson.n]
- if(!muted){readAloud(f.voice);sceneSound(f)}
+ if(!muted){
+  readAloud(f.voice)
+  sceneSound(f)
+ }
 }
 function showStep(n){
  const {i,practice,notes,reel}=lesson,c=campaign[i],f=c.steps[n]
@@ -129,8 +176,8 @@ function showStep(n){
  if(!f)return closeLesson(true)
  lesson.unmount?.()
  lesson.n=n;syncScore()
- const items=f.tabs||f.choices,selected=f.choices?(notes[n]??null):null
- stageFilm.className=(f.fx?'battle':f.quiet?'hush':f.poem?'readingVerse':'inquiry')+(f.folio?' illustrated':'')
+ const items=f.tabs||f.choices,selected=f.choices?notes[n]:notes.topics?.[n]
+ stageFilm.className=(f.fx?'battle':f.quiet?'hush':'inquiry')+(f.folio?' illustrated':'')
  stageFilm.setAttribute('aria-label',c.name+' · '+f.title)
  stageFilm.innerHTML=`<div class="sceneStill"></div>${f.fx?'<canvas id="sparks" aria-hidden="true"></canvas>':''}
  <div class="chronShade"></div><div class="chronContent">
@@ -138,15 +185,12 @@ function showStep(n){
  <div class="chronBody" tabindex="-1">
  ${f.folio?'<div class="folioCopy">':''}
  <div class="chronDate">${f.time}</div><h2>${f.title}</h2>
- ${f.poem?`<div class="verse"><div>毛泽东　${f.poem}　<small>${f.year}</small></div>${f.lines.map(s=>'<b>'+s+'</b>').join('')}</div>`:''}
  ${f.quote?'<div class="dispatch">'+f.quote+'</div>':''}
  ${f.names?'<div class="honour">'+f.names.map(s=>'<b>'+s+'</b>').join('')+'</div>':''}
  ${f.credit?'<small>'+f.credit+'</small>':''}
- ${f.poem?'<details class="verseMore"><summary>读背景与赏析</summary>':''}
  <p>${f.text}</p>
  ${f.question?'<p class="ask">'+f.question+'</p>':''}
- ${items?`<div class="readType">${f.choices?(practice?'史实判断 · 选一项，看历史记录，可改选':'史实判断 · 选对后继续，可重新选择'):'点选赏析'}</div><div class="turns ${f.choices?'plans':''}">${items.map(([t],j)=>`<button aria-pressed="false" onclick="stepPick(${j})">${t}</button>`).join('')}</div><div class="unfold" role="status"></div>`:''}
- ${f.poem?'</details>':''}
+ ${items?`<div class="readType">${f.choices?(practice?'史实判断 · 选一项，看历史记录，可改选':'史实判断 · 选对后继续，可重新选择'):'点选查看详情'}</div><div class="turns ${f.choices?'plans':''}">${items.map(([t],j)=>`<button aria-pressed="false" onclick="stepPick(${j})">${t}</button>`).join('')}</div><div class="unfold" role="status"></div>`:''}
  ${f.folio?folioSources(f.folio)+'</div>'+folioMarkup(f.folio):''}
  ${f.route?riverDiagram():''}
  <div class="chronBottom">${i===1&&n===1&&!reel?'<button class="crossingEntry" onclick="enterCrossing()">随队渡江 · 3D</button>':''}${n&&!reel?'<button onclick="showStep(lesson.n-1)">上一幕</button>':''}<button onclick="stepSound()">▷ 重听</button>
@@ -154,7 +198,7 @@ function showStep(n){
  <small class="credit">${f.choices?'历史回望 · 不影响生命值':i===1?'史料据中央党校、中国军网、新华社':''}</small>
  </div></div>`
  stageFilm.querySelector('.sceneStill').style.backgroundImage='url('+frameArt(f.scene)+')'
- if(selected!==null)stepPick(selected,false)
+ if(selected!=null)stepPick(selected,false)
  else if(f.choices)stageFilm.querySelector('.cta').disabled=true
  stageFilm.scrollTop=0
  stageFilm.querySelector('.chronBody').focus({preventScroll:true})
@@ -168,24 +212,15 @@ function showStep(n){
 function stepPick(j,focus=true){
  const {i,n,notes}=lesson,f=campaign[i].steps[n]
  const [,description,scene]=(f.tabs||f.choices)[j]
- notes[n]=j
+ if(f.choices)notes[n]=j
+ else {notes.topics??={};notes.topics[n]=j}
  stageFilm.querySelectorAll('.turns button').forEach((b,k)=>b.setAttribute('aria-pressed',String(k===j)))
  const box=stageFilm.querySelector('.unfold')
- const tag=!f.choices?'':j===f.answer?'<strong>选对了 · 与史实相符</strong>':'<strong>与史实不符 · 历史上选择了「'+f.choices[f.answer][0]+'」'+(lesson.practice?'':'，请再选一次')+'</strong>'
+ const tag=!f.choices?'':j===f.answer?'<strong>选对了 · 与史实相符</strong>':'<strong>与史实不符 · 史实为「'+f.choices[f.answer][0]+'」'+(lesson.practice?'':'，请再选一次')+'</strong>'
  box.innerHTML=tag+description+(f.outcome?'<div><b>历史进程　</b>'+f.outcome+'</div>':'')
  if(scene!==undefined)stageFilm.querySelector('.sceneStill').style.backgroundImage='url('+frameArt(scene)+')'
  stageFilm.querySelector('.cta').disabled=!!f.choices&&!lesson.practice&&j!==f.answer
  if(focus&&box.getBoundingClientRect().bottom>innerHeight-50)box.scrollIntoView({block:'center'})
-}
-function studyNotes(i){
- const notes=state.study?.[i]
- if(!notes||!campaign[i])return []
- return campaign[i].steps.flatMap((f,n)=>{
-  const item=(f.tabs||f.choices)?.[notes[n]]
-  const lines=f.poem?[f.poem+'　'+f.lines.join('')]:[]
-  if(item)lines.push((f.choices?(f.answer===notes[n]?'与史实相符 · ':'与史实不符 · '):'读到这里 · ')+item[0]+'　'+item[1]+(f.outcome?'　'+f.outcome:''))
-  return lines
- })
 }
 function stopSceneSound(){
  clearInterval(fxTimer)

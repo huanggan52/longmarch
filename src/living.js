@@ -5,7 +5,7 @@ const equipment=[
  ['识字本','随行认字','遵义和哈达铺失误少扣 5 点，拼残报时额外复原两片。',[3,9]]
 ]
 const memories=[
- [0,'河边那盏灯','同行者','一盏灯来回照，先让别人看清脚下，自己也能借光看清前路。',14],
+ [0,'河边那盏灯','同行者','浮桥用木板拼接而成。夜里过桥，灯光能帮战士看清板缝和门环。',14],
  [5,'等着过江的人','陈昌奉 · 金沙江','陈昌奉起先忙着烧水。经毛泽东提醒，他找来一块堵洞口的小木板，两人一起把它架成了办公桌。',15],
  [7,'班长的位置','胡长保 · 大渡河之后','胡长保是陈昌奉所在警卫班的班长。行军中遭遇空袭后，卫生员钟福昌赶来救护。班长牺牲后，陈昌奉递上夹被，毛泽东为他盖上。',16],
  [10,'山顶前的几步','曾先基、钟福昌 · 六盘山','陈昌奉因虚弱和寒冷倒下。毛泽东让警卫员曾先基去找卫生员钟福昌。陈昌奉醒来时，曾先基端着水，身上多了一件皮大衣。',17]
@@ -159,7 +159,7 @@ function sceneLinks(i){
  return `<div class="extras"><button onclick="voiceAgain(${i+1})">▷ 旁白</button>${a>=0?`<button onclick="moment(${a})">${memories[a][1]}</button>`:''}${b>=0?`<button onclick="compareAt(${b})">今昔对照</button>`:''}</div>`
 }
 function museum(){
- modal('长征行记 · 数字展厅','沿途见证',`<div class="row resources"><button class="minor guideEntry" onclick="enterTour(0,playing)">全景导览</button><button class="minor routeEntry" onclick="route()">行军路线</button><button class="minor verseEntry" onclick="selection()">诗词里的长征</button></div>
+ modal('长征行记 · 数字展厅','沿途见证',`<div class="row resources"><button class="minor guideEntry" onclick="enterTour(0,playing)">全景导览</button><button class="minor routeEntry" onclick="route()">行军路线</button><button class="minor historyEntry" onclick="selection()">长征纪事</button></div>
  <div class="exhibits">${today.map(([i,n,,a],k)=>`<button onclick="compareAt(${k})" style="background-image:linear-gradient(#15121211,#151515d9),url(${assets.now[k]})"><b>${chapters[i].place}</b>今昔对照　↗</button>`).join('')}</div>
  <div class="row"><button class="minor" onclick="objects()">行军物件</button><button class="minor" onclick="lookup()">史料问答</button><button class="minor" onclick="classroom(0)">课堂讨论</button></div>
  <button class="freestyle" onclick="arcade()">附加互动 · 分站体验 →</button><details><summary>创作说明与授权</summary><p>对照照片来自维基共享资源，各图作者、原图与许可在对照页标明。实景照片已缩放并转为 WebP。实时三维使用 Three.js r160。</p><pre>${assets.threelicense}</pre></details>`,true)
@@ -178,8 +178,8 @@ function compareAt(k){
 }
 function objects(i=0){
  const exhibits=[
- ['门板','百姓把自家的木板借来搭桥。想象一下，少了这块板，家里的门会怎样？',0,'木板上的铁环'],
- ['背包','陈昌奉回忆，毛泽东的公文包有九个口袋。他自己背着毯子等行装。',0,'背影上的行装'],
+ ['门板','于都乡亲借出门板和床板，木匠把它们铺在并排系好的船上，搭成浮桥。',0,'木板上的铁环'],
+ ['背包','陈昌奉回忆，毛泽东的公文包有九个口袋。他自己背着毯子等行装。',0,'于都河上的浮桥'],
  ['木桌','金沙江边的石洞没有桌子。陈昌奉和毛泽东架起一块木板，让文件有了地方摆放。',5,'石山下的渡口'],
  ['桥索','桥上的铁索连接大渡河两岸。游戏取后续队伍的视角，让你体会高处行走时的紧张。',6,'大渡河上的桥'],
  ['旧报','红军在哈达铺从报纸等渠道进一步获知陕北红军和根据地的情况。',9,'哈达铺街市'],
@@ -212,7 +212,7 @@ function answerQuery(q){
  }
  rows.push(['青石嘴战斗发生在哪里？',exhibits360.find(v=>v.picture==='geese').detail,10,'六盘山 青石咀 陕甘支队',folios.sky.sources])
  for(const i of lessons)for(const f of campaign[i].steps){
-  if(f.poem||f.names||f.choices)rows.push([f.poem||f.title,(f.lines?.join('')||'')+f.text+(f.outcome||''),i,[f.time,f.names,f.title].join('')])
+  rows.push([f.title,f.text+(f.outcome||''),i,[f.time,f.names,f.title].join('')])
  }
  const query=q.replace(/[的了呢为什是样么哪谁？?，。\s]/g,'')
  const hits=rows.map(r=>{

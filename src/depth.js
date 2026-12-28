@@ -96,21 +96,6 @@ function depthScene(m){
    if(snow)solid('point',0xd9eaf7,x,y+size*(.49+j*.22),z,w*.87,size*.59,w*.87)
   }
  }
- function walker(x,y,z){
-  box(0x343937,x,y+1.04,z,.46,.64,.34)
-  for(let d of [-1,1]){
-   box(0x2c3333,x+d*.27,y+1.02,z,.11,.6,.15)
-   box(0x343d40,x+d*.13,y+.55,z+d*.064,.19,.45,.23)
-   box(0x4a4033,x+d*.13,y+.2,z+d*.11,.14,.33,.17)
-   box(0x202527,x+d*.13,y+.05,z+d*.11-.04,.16,.12,.29)
-  }
-  solid('ball',0x422e24,x,y+1.52,z,.29,.36,.3)
-  solid('rod',0x4b5452,x,y+1.67,z,.37,.12,.39)
-  box(0x773024,x,y+1.38,z,.32,.065,.33)
-  box(0x423525,x,y+1.1,z+.22,.38,.4,.22)
-  solid('rod',0x807560,x,y+1.32,z+.23,.19,.56,.19,[0,0,1.57])
-  for(let d of [-1,1])box(0xa48d61,x+d*.12,y+1.12,z+.34,.03,.52,.035)
- }
  if(!snow){
   const bank=night?16:43,base=night?-.76:-4.3
   const waterG=new T.PlaneGeometry(150,150,84,66);waterG.rotateX(-Math.PI/2)
@@ -141,7 +126,6 @@ function depthScene(m){
    for(let j=-2;j<=2;j++)box(night?0xffaf4b:0x4b3b33,x+j*.74,h-.85,z+2.02,.43,.88,.03,0,false)
    box(0x362b27,x,.85,z+2.04,.9,1.7,.05)
   }
-  for(let j=0;j<5;j++)walker((j%2-.5)*1.3,0,-bank-j*.71)
   cloth(1.22,0,-bank+.18,3.7)
   if(night){
    const pieces=[],lamp=[]
@@ -229,7 +213,6 @@ function depthScene(m){
    box(0x849bad,x,ground(x,z)+.012,-z,.145,.028,.293,[.24,0,0])
   }
   for(let i of [12,24,36,48])cloth(road(i)-1.15,ground(road(i)-1.15,i),-i,2.4)
-  for(let i of [49,50.6,52])walker(road(i),ground(road(i),i),-i)
   const geo=new T.BufferGeometry(),arr=new Float32Array(1800*3)
   for(let i=0;i<arr.length;i++)arr[i]=random()*20
   geo.setAttribute('position',new T.BufferAttribute(arr,3))

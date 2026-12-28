@@ -23,7 +23,15 @@ const url=process.env.URL||'file://'+require('path').resolve('release/index.html
  await p.emulateMedia({reducedMotion:'reduce'})
  await p.keyboard.press('Escape')
  await shot('chooser');await click('#close');await shot('front')
- await click('.gallery');await click('.verseEntry')
+ assert.doesNotMatch(await p.innerText('.hero'),/那年|十九岁|19岁/)
+ await click('.gallery');await click('.historyEntry')
+ assert.equal(await p.locator('.extraReading:not([open])').count(),2)
+ await click('.marchTimeline summary')
+ assert.match(await p.innerText('.marchTimeline'),/红二十五军.*先期到达陕北/s)
+ assert.match(await p.innerText('.marchTimeline'),/甘孜.*会宁.*将台堡/s)
+ await click('.marchTimeline summary')
+ await p.locator('.extraReading summary').first().click()
+ assert.match(await p.locator('.extraReading').first().innerText(),/从头越/)
  for(const [w,h] of [[1340,800],[390,844],[844,390]]){
   await p.setViewportSize({width:w,height:h})
   for(let i=0;i<6;i++){
@@ -33,7 +41,7 @@ const url=process.env.URL||'file://'+require('path').resolve('release/index.html
     assert.equal(await p.locator('.riverEntry').count(),i===3&&n===3?1:0)
     const btns=p.locator('.turns button')
     if(await p.locator('.plans').count())assert(await p.locator('#chronicle .cta').isDisabled())
-    if(await p.locator('.verseMore').count())await click('.verseMore summary')
+    assert.doesNotMatch(await p.locator('#chronicle').textContent(),/十六字令|清平乐|诗词|赏析|忆秦娥|七律|望断南飞雁|从头越/)
     for(let j=0;j<await btns.count();j++){
      await btns.nth(j).click();assert(await p.locator('.unfold').innerText())
     }

@@ -80,7 +80,6 @@ def boatNight():
  for X in [320,1060,1722,2410,2785,3810,4279]:
   Y=R.randint(1295,1452);w=U(204,340) if X!=2410 else 520
   boat(X,Y,w,'171c23')
-  for k in range(6):walker(X+w*(k*.07-.09),Y-w*.082,w*U(.138,.205),'17191d',step=.52)
   light(X+.19*w,Y-.15*w,40,[232,106,21])
   for n in range(36):
    t=U(0,1);u=X+.19*w+U(-1,1)*(t*41+3)
@@ -101,8 +100,6 @@ def east():
  for i in range(110):
   u=R.randrange(W)
   if abs(u-2400)>362:bare(u,a[u],U(182,413),'241f20')
- for i in range(24):
-  X=1880+i*38+U(-7,9);walker(X,a[int(X)],U(54,94),'191c1c',i==16,1,U(.49,1.22))
  haze(1212,195,'9d6950',.43)
  a=1512+np.sin(x*.004)*126+fb(W,1,337)[0]*32
  shore(a,'191b1a')
@@ -148,9 +145,8 @@ def lanterns():
   X=R.randrange(W);pine(X,a[X]+45,U(30,132),'11171f')
  for i in range(172):
   X=i*27+80;Y=a[X]+22;h=U(43,68)
-  walker(X,Y,h,'14161c',False,1,U(.58,1.3))
   if i%2:
-   line([(X-5,Y-.55*h),(X-19,Y-1.33*h)],'6d3c2b',3)
+   line([(X+5,Y),(X-19,Y-1.33*h)],'6d3c2b',3)
    oval(X-19,Y-1.34*h,3,7,'fff9bd');light(X-19,Y-1.34*h,14,[253,85,11])
  haze(1510,202,'52586b',.48)
  b=1620+np.sin(x*.0038)*144+fb(W,1,240)[0]*27
@@ -159,7 +155,7 @@ def lanterns():
   X=R.randrange(W)
   if abs(X-C)>320:pine(X,b[X],U(200,635),'0d131b')
  for X in [1785,1950,2692,3100,3340]:
-  h=203;walker(X,b[X],h,'161519')
+  line([(X,b[X]),(X-41,b[X]-235)],'342722',7)
   light(X-41,b[X]-235,48,[196,71,15]);oval(X-41,b[X]-235,6,12,'ffef8d')
  save('torches')
 def mountain():
@@ -171,7 +167,6 @@ def mountain():
  for k in range(63):
   X=k*70+195
   if abs(X-C)>516:pine(X,a[X],U(138,449),'191b20')
-  else:walker(X,a[X]+3,U(95,136),'181822',k==36,-1,U(.43,1.09))
  for u in [2010,2777]:bare(u,a[u],282,'181822')
  flock(2440,904,11)
  save('passage')
@@ -192,9 +187,6 @@ def bridge():
    line(l,'19191e',6)
  for i in range(1737,2987,43):
   y=1085-((i-2358)/627)**2*106;line([(i,y-85),(i,y+27)],'1e1d21',3)
- for i in range(25):
-  X=1866+i*40;Y=1085-((X-2358)/627)**2*106
-  walker(X,Y,U(57,67),'1c1b1f',i==16,-1,U(.25,.87))
  haze(1285,137,'d6cfc3',.4)
  b=1580+fb(W,1,340)[0]*31;shore(b,'23232a')
  for i in range(190):
@@ -207,9 +199,6 @@ def ice():
  ridges(991,4,104,'7c8a94','394857','d6d3cb',106,-np.clip(abs(x-C)/752,0,1)*295)
  a=1194-178*np.sin((x-C)*.0039)+fb(W,1,433)[0]*23
  shore(a,'9aabb6',False)
- for i in range(40):
-  X=1592+38*i;Y=a[X]+12
-  walker(X,Y,U(61,113),'232738',False,-1,U(.44,1.23))
  haze(1062,290,'c2cddb',.65)
  for t in np.arange(.01,1,.026):
   X=C+sin(t*5)*130;Y=1224+610*t
@@ -233,7 +222,6 @@ def camp():
  for X in [227,614,1582,2112,2688,3152,3851,4248]:
   tent(X,a[X],U(144,236))
   bonfire(X+145,a[X]+13,32)
- for X in [2332,2546]:walker(X,1450,218,'151823',False,(1 if X>2400 else -1),.26)
  bonfire(2430,1458,82)
  for X in [111,1344,1677,2187,2734,3097,3570]:reeds(X,a[X]+149,101,'161921')
  for k in range(3000):
@@ -248,8 +236,6 @@ def geese():
   X=R.randrange(W);reeds(X,a[X]+20,U(30,122),'3b3030',14)
  flock(2348,942,21);flock(1310,842,13)
  flag(2637,992,416,'a32521',-1);line([(2643,985),(2696,1489)],'281e1c',8)
- for i in range(14):
-  X=1550+i*46;walker(X,a[X],U(99,158),'222329',False,-1,U(.26,.87))
  save('geese')
 def plateau():
  start(10,'1d2031 574349 c76f50',2674,940,58)

@@ -26,6 +26,11 @@ for(let i=0;i<12;i++){
  const best=[1,0,2,0,1,2,0,1,2,0,1,2]
  await p.locator('.option').nth(best[i]).click()
  assert.equal((await get()).stage,'result')
+ if(i===5||i===6){
+  await click('.riverReview summary')
+  assert.match(await p.innerText('.riverReview'),i===5?/贵阳.*昆明.*皎平渡.*会理会议/s:/彝海结盟.*17名.*22名/s)
+  await click('.riverReview summary')
+ }
  if(i===3){await p.reload();await click('.character');assert.equal((await get()).stage,'result');await wait()}
  await click('#dialog .cta')
  if(i<11){
@@ -40,7 +45,7 @@ assert.equal(Object.keys(s.study).length,6);assert.equal(s.stage,'end');assert.e
 await p.screenshot({path:'work/end.jpg'})
 let [download]=await Promise.all([p.waitForEvent('download',{timeout:17000}),click('#dialog .cta')])
 assert.equal(fs.readFileSync(await download.path(),'utf8').split('史实 · ').length-1,12)
-assert(fs.readFileSync(await download.path(),'utf8').includes('苍山如海'))
+assert.doesNotMatch(fs.readFileSync(await download.path(),'utf8'),/苍山如海|望断南飞雁|毛泽东诗词集/)
 console.log('12 scenes, 24 clues, resume, export, ending passed')
 await click('#dialog .row .minor:first-child');await click('.resume button');await click('#dialog .cta');await p.click('#intro button');await p.click('#dialog .minor')
 await wait()

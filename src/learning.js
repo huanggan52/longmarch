@@ -1,6 +1,6 @@
 function promptCard(i){
  const c=chapters[i],open=!reasons[i].length
- return `<div class="kind">${open?'自由书写 · 任选一项，没有标准答案，不扣生命值':'情境判断 · 选对一项才能过站'}</div>
+ return `<div class="kind">${open?'自由书写 · 任选一项，没有标准答案，不扣生命值':i===4?'地图判断 · 选对一项才能过站':'情境判断 · 选对一项才能过站'}</div>
  <p class="questionText">${c.question}</p>
  <div class="choices">${c.options.map(([name],j)=>`<button class="option" onclick="choose(${j})"><b>${'甲乙丙'[j]}</b>${name}</button>`).join('')}</div>
  <details class="support"><summary>了解当时的处境</summary><p>${contextNotes[i][1]}</p></details>
@@ -27,7 +27,7 @@ function readOnlyComparison(){
 }
 const lastPage={
  title:'走过长征路，今天的路怎么走？',
- history:'1935年10月19日，中央红军抵达陕北吴起镇，完成长征。其他红军部队仍在途中。',
+ history:'1935年10月19日，中央红军抵达陕北吴起镇，完成长征。此前，红二十五军已于9月到达陕北。红二、红六军团则在11月才从湘鄂川黔根据地出发。',
  message:'于都的乡亲卸下自家的门板，湘江东岸的战士把过江的机会留给别人。湘江一战的惨痛教训促使人们反思。到了遵义，党独立自主地纠正错误，重新寻找前进的方向。',
  question:'今天，发现原来的办法行不通，我们有没有勇气讲出实情、一起改正？看见有人掉队，愿不愿意停下来，扶他一把？',
  line:'坚定理想，实事求是，和人民走在一起。我们怎样回答，长征精神就怎样活在今天。'
@@ -66,6 +66,7 @@ function finalPage(kind,read=false){
  ${journey?`<p class="lastMemory"><b>我的手记　</b>${memory}</p>`:''}
  <p>${f.history}</p>
  <section class="reunion"><b>1936年10月　·　三大主力胜利会师</b><div>红一、红四方面军在甘肃会宁会师。随后，红一、红二方面军在将台堡（今属宁夏）会师。三大主力会师，标志着红军长征胜利结束。长征保存了革命力量，也为北上抗日创造了条件。</div></section>
+ ${marchTimeline()}
  <p>${f.message}</p>
  <div class="todayQuestion">${f.question}</div>
  <p class="lastLine">${f.line}</p>

@@ -27,10 +27,6 @@
 .honour{gap:2em;letter-spacing:.15em;font:normal clamp(21px,2vw,29px) var(--serif);margin:4vh 0 1em}
 .honour b{font-weight:500;animation:filmFade 1.5s both}
 .honour b:nth-child(2){animation-delay:.5s}.honour b:nth-child(3){animation-delay:1s}
-.verse{padding-left:20px;border-left:3px solid #bd4c37;margin:2vh 0}
-.verse div{color:#f3c892;font-size:14px;margin-bottom:.7em}
-.verse b{display:block;font:600 clamp(19px,1.84vw,31px)/1.7 var(--serif);letter-spacing:.05em;text-wrap:balance}
-.verse b+b{animation:filmFade .85s .4s both}
 .turns{gap:10px;flex-wrap:wrap;margin:2vh 0 1.4vh}
 .turns button{padding:.45em 1.3em;background:#1310157d;border:1px solid #f1d7a958;min-height:42px;min-width:5em;font-weight:bold}
 .turns button[aria-pressed=true]{color:#ffdfac;background:#79291fde;border-color:#da9767}
@@ -42,14 +38,14 @@
 .study-grid button{align-items:start;flex-direction:column;color:#ffebc6;padding:16px;background:linear-gradient(0deg,#0c0d10ef,transparent),var(--view) center/cover;height:125px;justify-content:end;gap:3px;text-align:left;text-shadow:0 1px 5px #000}
 .study-grid b{font:700 21px var(--serif)}
 .study-grid button:hover{color:white;filter:brightness(1.15)}
-.verseEntry{display:flex;align-items:center;gap:9px;padding:8px 0;margin-top:1.25vh;font-size:15px;color:#ffe1ad;letter-spacing:.09em}
-.verseEntry:before{content:"";background:#f95035;width:19px;height:2px}
+.historyEntry{display:flex;align-items:center;gap:9px;padding:8px 0;margin-top:1.25vh;font-size:15px;color:#ffe1ad;letter-spacing:.09em}
+.historyEntry:before{content:"";background:#f95035;width:19px;height:2px}
 .teach{border-left:3px solid #ad3926;background:#9038160c;padding:9px 14px;line-height:1.8;font:500 16px/1.78 var(--serif)}
 .teach b{color:#9b311c}
 @keyframes filmFade{from{opacity:0}to{opacity:1}}
 @media(max-width:1000px){.chronBody{width:63vw}.chronShade{background:linear-gradient(90deg,#101016f2,#0e1018ba 56%,transparent),linear-gradient(#0b102075,transparent)}}
 @media(max-width:700px){
- .verseEntry{margin:1vh auto 0;font-size:14px}
+ .historyEntry{margin:1vh auto 0;font-size:14px}
  .chronHead{font-size:13px;letter-spacing:0;gap:4px;padding:10px 0}.chronHead button{font-size:13px}
  .sceneStill{bottom:62%;background-position:center 56%}
  .chronContent{padding:0 5.6vw 3vh}
@@ -62,9 +58,6 @@
  #chronicle .chronBottom button{margin:0}
  #chronicle .cta{font-size:15px;height:46px;padding:0 1em;min-width:0}
  .honour{gap:1.4em}.dispatch{font-size:18px}
- .verse{padding-left:11px;margin:1.4vh 0}
- .verse b{font-size:clamp(16px,4.7vw,21px);letter-spacing:.02em}
- .verse div,.verse div small{font-size:12px}
  .turns button{font-size:15px;padding:.35em .7em}
  .plans button{width:100%}
  .chronBody .credit{font-size:11px}
@@ -73,7 +66,7 @@
 @media(max-height:510px) and (orientation:landscape){
  .chronHead{padding:5px 0;font-size:13px}.chronBody{width:72vw;padding-top:4px}
  #chronicle h2{font-size:34px}#chronicle .chronBody p,.unfold{font-size:15px;line-height:1.6}
- .verseEntry{margin:0;font-size:13px;padding:3px}
+ .historyEntry{margin:0;font-size:13px;padding:3px}
 }
 @media(prefers-reduced-motion:reduce){#chronicle *{animation:none!important}}
 .crossings{position:absolute;top:50%;right:5vw;transform:translateY(-50%);width:min(39vw,520px);padding:24px 20px;background:linear-gradient(90deg,#11191cfa,#221f20eb);border:1px solid #ebd7a15e;box-shadow:0 14px 60px #15111377}
@@ -86,22 +79,6 @@
 @media(min-width:701px){
  #chronicle .chronBody h2{font-size:min(4.85vw,65px)}
 }
-.verseMore summary{cursor:pointer;width:fit-content;padding:8px 0;color:#ffdb9c;font:500 15px system-ui}
-.verseMore .readType,.verseMore .unfold:empty{display:none}
-.verseMore .turns{margin-top:10px}
-#chronicle.readingVerse:not(.illustrated) .chronBottom{margin-top:1.3vh}
-@media(orientation:landscape) and (max-height:500px){
- #chronicle.readingVerse:not(.illustrated) .chronContent{padding-bottom:5px}
- #chronicle.readingVerse:not(.illustrated) .chronBody{padding-top:0}
- #chronicle.readingVerse:not(.illustrated) h2{font-size:clamp(25px,8.4vh,40px);margin:2px 0}
- #chronicle.readingVerse .verse{margin:5px 0}
- #chronicle.readingVerse .verse div{margin:0 0 3px;font-size:13px}
- #chronicle.readingVerse .verse b{font-size:17px;line-height:1.4}
- #chronicle.readingVerse .chronDate{font-size:13px}
- #chronicle.readingVerse .chronBottom{margin:3px 0}
- #chronicle.readingVerse .cta{height:40px}
-}
-
 .chronBottom:has(.crossingEntry){flex-wrap:wrap;gap:10px 18px}
 #chronicle .crossingEntry{order:2;font:bold 17px var(--serif);padding:0 1.3em;min-height:48px;background:#922b1f;border:1px solid #db9663;border-radius:4px;color:#fff3d7}
 #chronicle .crossingEntry:hover{background:#b23724}
@@ -119,3 +96,11 @@
  #chronicle.battle:has(.crossingEntry) .turns{margin:5px 0}
  #chronicle.battle:has(.crossingEntry) .chronBottom{margin:5px 0}
 }
+.marchTimeline{background:#963e1810;border:1px solid #94371740;border-radius:6px;margin:12px 0;padding:0 14px}
+.marchTimeline summary{color:#8a2e1d;cursor:pointer;padding:12px 0;font:700 16px/1.5 var(--serif)}
+.marchTimeline ol{border-left:1px solid #9a382350;list-style:none;padding-left:16px;margin:4px 0 0 5px}
+.marchTimeline li{position:relative;margin-bottom:16px;font:15px/1.75 var(--serif)}
+.marchTimeline li:before{content:'';position:absolute;top:9px;left:-21px;width:9px;height:9px;border-radius:50%;background:#9b311c}
+.marchTimeline li b{display:block;color:#842f20}
+.marchTimeline small{display:block;margin-bottom:14px;line-height:1.8}
+.marchTimeline a{color:#80341c}
